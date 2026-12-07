@@ -6,7 +6,7 @@
  * regenerate the .html files after editing the CONTENT block below.
  *
  * Paste each generated file into Supabase Dashboard → Authentication →
- * Email Templates. Supabase template variables ({{ .ConfirmationURL }} etc.)
+ * Email Templates. Supabase template variables ({{ .TokenHash }} etc.)
  * are preserved verbatim.
  */
 import { writeFileSync } from "node:fs";
@@ -17,23 +17,37 @@ const OUT_DIR = dirname(fileURLToPath(import.meta.url));
 
 // Brand constants — mirrors app/globals.css and the live site.
 const LOGO = "https://bridalteam.com/icon-192.png";
+
+/**
+ * Email links go to our own /auth/confirm route with the token hash, instead of
+ * {{ .ConfirmationURL }} (Supabase's /verify, which redirects to /auth/callback
+ * with a PKCE ?code=). That code only works in the browser the person signed up
+ * in, and the token is spent by whatever opens the link first. /auth/confirm
+ * verifies the hash server-side, so it works in any browser or device.
+ * {{ .RedirectTo }} carries the app's emailRedirectTo, whose `next` param says
+ * where to go afterwards.
+ */
+const SITE = "https://bridalteam.com";
+function confirmUrl(type) {
+  return `${SITE}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=${type}&amp;redirect_to={{ .RedirectTo }}`;
+}
 const FONT_DISPLAY =
   "'Jost','Futura','Century Gothic','Segoe UI',Helvetica,Arial,sans-serif";
 const FONT_BODY =
   "'Raleway',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
 
 /** The bulletproof CTA button (gradient + Outlook VML fallback). */
-function button(label) {
+function button(label, href) {
   return `          <tr>
             <td class="bt-pad" align="center" style="padding:0 48px 8px 48px;">
               <!--[if mso]>
-              <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ .ConfirmationURL }}" style="height:52px;v-text-anchor:middle;width:300px;" arcsize="50%" strokecolor="#f36705" fillcolor="#f36705">
+              <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${href}" style="height:52px;v-text-anchor:middle;width:300px;" arcsize="50%" strokecolor="#f36705" fillcolor="#f36705">
                 <w:anchorlock/>
                 <center style="color:#ffffff;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;font-weight:bold;">${label}</center>
               </v:roundrect>
               <![endif]-->
               <!--[if !mso]><!-- -->
-              <a href="{{ .ConfirmationURL }}" target="_blank" style="display:inline-block;background-color:#f36705;background-image:linear-gradient(120deg,#ff8c1c 0%,#f36705 100%);color:#ffffff;font-family:${FONT_DISPLAY};font-size:16px;font-weight:600;letter-spacing:0.3px;line-height:52px;text-align:center;text-decoration:none;padding:0 44px;border-radius:26px;box-shadow:0 12px 26px -10px rgba(243,103,5,0.7);">
+              <a href="${href}" target="_blank" style="display:inline-block;background-color:#f36705;background-image:linear-gradient(120deg,#ff8c1c 0%,#f36705 100%);color:#ffffff;font-family:${FONT_DISPLAY};font-size:16px;font-weight:600;letter-spacing:0.3px;line-height:52px;text-align:center;text-decoration:none;padding:0 44px;border-radius:26px;box-shadow:0 12px 26px -10px rgba(243,103,5,0.7);">
                 ${label}
               </a>
               <!--<![endif]-->
@@ -47,7 +61,7 @@ function button(label) {
                 Button not working? Copy and paste this link into your browser:
               </p>
               <p style="margin:0;font-family:${FONT_BODY};font-size:13px;line-height:1.5;word-break:break-all;">
-                <a href="{{ .ConfirmationURL }}" target="_blank" style="color:#f36705;text-decoration:underline;">{{ .ConfirmationURL }}</a>
+                <a href="${href}" target="_blank" style="color:#f36705;text-decoration:underline;">${href}</a>
               </p>
             </td>
           </tr>`;
@@ -74,7 +88,7 @@ function codePanel() {
  * mode: "button" (default) or "code".
  */
 function render(o) {
-  const action = o.mode === "code" ? codePanel() : button(o.cta);
+  const action = o.mode === "code" ? codePanel() : button(o.cta, confirmUrl(o.type));
   return `<!--
   Bridal Team — Supabase Auth "${o.title}" email template.
   Paste into Supabase Dashboard → Authentication → Email Templates.
@@ -231,6 +245,7 @@ const TEMPLATES = {
     h1: "Confirm your email address",
     body: "You're almost ready to start planning. Tap the button below to confirm this email address and finish setting up your Bridal Team account.",
     cta: "Confirm email address",
+    type: "signup",
     note: "If you didn't create a Bridal Team account, you can safely ignore this email. No account will be created without confirmation.",
   },
   "magic-link": {
@@ -240,6 +255,7 @@ const TEMPLATES = {
     h1: "Sign in to Bridal Team",
     body: "Tap the button below to sign in. No password needed. For your safety, this link works once and expires shortly.",
     cta: "Sign in to Bridal Team",
+    type: "email",
     note: "If you didn't request this link, you can safely ignore this email. Your account stays secure and no one can sign in without it.",
   },
   "reset-password": {
@@ -249,6 +265,7 @@ const TEMPLATES = {
     h1: "Reset your password",
     body: "We received a request to reset the password for your Bridal Team account. Tap the button below to choose a new one. This link expires shortly.",
     cta: "Reset password",
+    type: "recovery",
     note: "Didn't ask to reset your password? You can safely ignore this email. Your current password will stay the same.",
   },
   invite: {
@@ -258,6 +275,7 @@ const TEMPLATES = {
     h1: "Join your team on Bridal Team",
     body: "You've been invited to help plan on Bridal Team. Accept your invitation below to create your account and start collaborating with your team.",
     cta: "Accept invitation",
+    type: "invite",
     note: "If you weren't expecting this invitation, you can safely ignore this email. No account will be created without your action.",
   },
   "change-email": {
@@ -267,6 +285,7 @@ const TEMPLATES = {
     h1: "Confirm your email change",
     body: "You asked to change the email address on your Bridal Team account to <strong style=\"color:#222222;\">{{ .NewEmail }}</strong>. Tap the button below to confirm the switch.",
     cta: "Confirm email change",
+    type: "email_change",
     note: "If you didn't request this change, you can safely ignore this email. Your current email address will stay active until the new one is confirmed.",
   },
   reauthentication: {
