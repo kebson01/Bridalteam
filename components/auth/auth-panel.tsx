@@ -201,6 +201,12 @@ export default function AuthPanel({ mode, next }: { mode: Mode; next?: string })
               : "Resend the confirmation email"}
         </button>
 
+        {/* This tab can't tell when the link is opened elsewhere, so the
+            countdown keeps running after a successful confirmation. */}
+        <p className="mt-3 text-xs text-ink-soft/60">
+          Already confirmed in another tab? You can close this one.
+        </p>
+
         <p className="mt-6 text-sm text-ink-soft/70">
           Wrong address?{" "}
           <button
