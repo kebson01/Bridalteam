@@ -126,6 +126,12 @@ export default function AuthPanel({ mode, next }: { mode: Mode; next?: string })
 
       // With email confirmation on, there's a user but no session yet.
       if (!data.session) {
+        // Supabase sends at most one confirmation per address per 60 seconds,
+        // and the first one has just gone out. Without this the Resend button
+        // is live as soon as its captcha passes, a tap lands inside that
+        // window, and the user is told "Too many attempts" while the first
+        // email is still on its way.
+        setCooldown(60);
         setCheckEmail(true);
         setBusy(false);
         return;
