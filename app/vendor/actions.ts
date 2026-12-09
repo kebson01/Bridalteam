@@ -282,11 +282,26 @@ export async function closeVendorAccount(orgId: string) {
   const ctx = await ownedVendorOrg(orgId);
   if (!ctx) redirect("/vendor");
 
+  // Cancel billing first, and stop if it can't be cancelled: deleting the org
+  // anyway left a subscription charging a customer we no longer have any
+  // record of. One that's already over is fine to close over.
   if (stripe && ctx.org.stripe_subscription_id) {
+    let gone = false;
     try {
-      await stripe.subscriptions.cancel(ctx.org.stripe_subscription_id);
+      const sub = await stripe.subscriptions.retrieve(ctx.org.stripe_subscription_id);
+      gone = ["canceled", "incomplete_expired"].includes(sub.status);
     } catch (err) {
-      console.error("close: cancel subscription failed:", err);
+      // Deleted on Stripe's side: nothing left to bill. Any other failure is
+      // treated as "still live" and the cancel below decides.
+      gone = (err as { code?: string }).code === "resource_missing";
+    }
+    if (!gone) {
+      try {
+        await stripe.subscriptions.cancel(ctx.org.stripe_subscription_id);
+      } catch (err) {
+        console.error("close: cancel subscription failed, account left open:", err);
+        redirect("/vendor?tab=plan&billing=close_failed");
+      }
     }
   }
 
