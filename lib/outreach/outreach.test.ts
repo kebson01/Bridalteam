@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { createHash, createHmac } from "node:crypto";
 import { claimToken, tokenHash, verifyUnsubscribe, unsubscribeSignature, bearerMatches } from "./tokens";
-import { finalEmail, firstEmail, followUpEmail, type VendorForEmail } from "./templates";
+import { finalEmail, firstEmail, followUpEmail, postalLine, type VendorForEmail } from "./templates";
 import { findTells } from "../../scripts/human-voice.mjs";
 import { planToday, pauseReason, warmupCap, type Candidate } from "./plan";
 import { classifyResendEvent, domainAcceptsMail, failureScope, verifyResendWebhook } from "./delivery";
@@ -240,5 +240,25 @@ describe("send failures", () => {
     expect(failureScope(429)).toBe("temporary");
     expect(failureScope(503)).toBe("temporary");
     expect(failureScope(422)).toBe("address");
+  });
+});
+
+describe("postal address line", () => {
+  it("prefixes the business name when the address lacks it", () => {
+    expect(postalLine("123 Main St, Fort Lauderdale, FL")).toBe("Bridal Team, 123 Main St, Fort Lauderdale, FL");
+  });
+  it("doesn't double the name when the address already starts with it", () => {
+    expect(postalLine("Bridal Team, 2139 N University Dr #2055, Coral Springs, FL 33071")).toBe(
+      "Bridal Team, 2139 N University Dr #2055, Coral Springs, FL 33071",
+    );
+  });
+  it("puts a single 'Bridal Team,' in every email footer", () => {
+    const v: VendorForEmail = { businessName: "Acme", category: null, city: null, published: true, orgId: "o1", email: "a@acme.com" };
+    const l = { claimUrl: "https://x/c", unsubscribeUrl: "https://x/u" };
+    const s = { senderName: "K", mailingAddress: "Bridal Team, 1 Main St", offerPro: false };
+    for (const e of [firstEmail(v, l, s), followUpEmail(v, l, s), finalEmail(v, l, s)]) {
+      expect(e.text).not.toContain("Bridal Team, Bridal Team");
+      expect(e.html).not.toContain("Bridal Team, Bridal Team");
+    }
   });
 });

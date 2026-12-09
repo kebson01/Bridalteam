@@ -30,6 +30,82 @@ type Result = {
   contact_email: string | null;
 };
 
+/**
+ * For a vendor who replies "no" / "not interested" / "delete it" to a campaign
+ * email instead of clicking unsubscribe. The follow-up and final note are
+ * automatic, so this has to be done the day the reply arrives.
+ */
+function ReplyOptOut() {
+  const { expired } = useAdmin();
+  const [email, setEmail] = useState("");
+  const [remove, setRemove] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ tone: "success" | "error"; text: string } | null>(null);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setMsg(null);
+    try {
+      const res = await fetch("/api/admin/outreach-optout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, remove, note: remove ? "replied: remove listing" : "replied no" }),
+      });
+      if (res.status === 401) return expired();
+      const body = await res.json();
+      if (!res.ok) {
+        setMsg({ tone: "error", text: body.error ?? "Couldn't save that." });
+      } else {
+        const n = body.orgIds.length;
+        setMsg({
+          tone: "success",
+          text:
+            `${body.email} will get no more emails` +
+            (n ? ` (${n} listing${n === 1 ? "" : "s"})` : " (no listing found, address blocked anyway)") +
+            (body.removed.length ? `; ${body.removed.length} taken off the site.` : "."),
+        });
+        setEmail("");
+        setRemove(false);
+      }
+    } catch {
+      setMsg({ tone: "error", text: "Couldn't save that." });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Card className="space-y-4">
+      <CardTitle>Vendor replied &ldquo;no&rdquo;</CardTitle>
+      <p className="text-sm text-ink-soft/75">
+        Paste the address they replied from. They get no follow-up or final note, now or later.
+      </p>
+      <form onSubmit={submit} className="space-y-3">
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <input
+            type="email"
+            aria-label="Address the vendor replied from"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="info@example.com"
+            disabled={busy}
+            className={field}
+          />
+          <button type="submit" disabled={busy || !email.trim()} className={`${btn.secondary} shrink-0`}>
+            {busy ? "…" : "Stop emails"}
+          </button>
+        </div>
+        <label className="flex items-center gap-2 text-sm text-ink-soft/75">
+          <input type="checkbox" checked={remove} onChange={(e) => setRemove(e.target.checked)} disabled={busy} />
+          They also asked us to take their listing down
+        </label>
+      </form>
+      {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
+    </Card>
+  );
+}
+
 export default function AdminClaimsPage() {
   const { expired } = useAdmin();
   const [q, setQ] = useState("");
@@ -188,6 +264,8 @@ export default function AdminClaimsPage() {
           </ul>
         </Card>
       )}
+
+      <ReplyOptOut />
     </div>
   );
 }

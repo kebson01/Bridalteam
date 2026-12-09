@@ -334,7 +334,12 @@ above), fix it, then resume:
 insert into outreach_events (kind, detail) values ('resumed', '{"note":"<what was fixed>"}');
 ```
 
-**Someone replies "no" or "delete".** Do it by hand the same day:
+**Someone replies "no", "not interested" or "delete".** Do it the same day:
+the follow-up and final note are automatic and will still go out otherwise.
+In the admin, **Claims by phone → Vendor replied "no"**: paste the address
+they replied from, tick the box if they asked for the listing to come down.
+That suppresses the address and marks every listing sent to it unsubscribed.
+The SQL equivalent:
 
 ```sql
 insert into outreach_suppressions (email, reason, note) values (lower('<address>'), 'manual', 'replied no');

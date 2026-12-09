@@ -103,6 +103,17 @@ export default async function ClaimPage({ params }: { params: Promise<{ token: s
   const {
     data: { user },
   } = await supabase.auth.getUser();
+  // Most campaign listings are already published, and their email says
+  // "here's your page as couples see it". Telling those vendors "it isn't
+  // live" contradicts the email. Same read the public page uses: a published
+  // row is visible to anyone, a draft to no one.
+  const { data: liveRow } = await supabase
+    .from("vendor_profiles")
+    .select("org_id")
+    .eq("org_id", preview.org_id)
+    .eq("status", "published")
+    .maybeSingle();
+  const live = Boolean(liveRow);
   const location = [preview.city, preview.region].filter(Boolean).join(", ");
   const next = encodeURIComponent(`/claim/${token}`);
 
@@ -111,7 +122,7 @@ export default async function ClaimPage({ params }: { params: Promise<{ token: s
       <div className="space-y-6">
         <div className="rounded-2xl border border-stone-2 bg-white p-8 shadow-card">
           <p className="text-xs uppercase tracking-wide text-ink-soft/50">
-            We prepared this for you
+            {live ? "Your page on Bridal Team" : "We prepared this for you"}
           </p>
           <h2 className="mt-2 text-xl font-medium text-ink">{preview.business_name}</h2>
           <dl className="mt-4 space-y-2 text-sm">
@@ -140,9 +151,22 @@ export default async function ClaimPage({ params }: { params: Promise<{ token: s
             </p>
           )}
           <p className="mt-5 rounded-lg bg-stone-4 px-4 py-3 text-xs leading-relaxed text-ink-soft/75">
-            It isn&rsquo;t live. Nothing here is visible to anyone until you claim it and
-            choose to publish — and we may well have got details wrong, which is rather
-            the point of handing it to you.
+            {live ? (
+              <>
+                This page is live in our directory, built from your public details. We may
+                well have got some wrong: claim it to correct them, add photos, or{" "}
+                <Link href={`/v/${preview.org_id}`} className="text-brand-text hover:underline">
+                  see it as couples do
+                </Link>
+                . If you&rsquo;d rather not be listed, use the link at the bottom of our email.
+              </>
+            ) : (
+              <>
+                It isn&rsquo;t live. Nothing here is visible to anyone until you claim it and
+                choose to publish — and we may well have got details wrong, which is rather
+                the point of handing it to you.
+              </>
+            )}
           </p>
         </div>
 
