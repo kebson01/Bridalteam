@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { listVendorReviews } from "@/app/vendor/review-actions";
 import VendorProfileView from "@/components/vendor/profile-view";
 import { supabaseServer } from "@/lib/supabase/server";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { listingHasOwner } from "@/lib/vendor-owner";
 import { SITE_URL } from "@/lib/site";
 import { hasIndexableContent } from "@/lib/vendor-content";
 import { entitlements, publicPlan, PUBLIC_PLAN_COLUMN } from "@/lib/tiers";
@@ -68,7 +70,11 @@ export default async function VendorPublicPage({ params }: { params: Promise<{ i
   const { vendor, media, plan } = await getVendor(id);
   if (!vendor) notFound();
 
-  const ent = entitlements(plan);
+  // Inquiries only on a listing someone can answer (lib/vendor-owner.ts).
+  const planEnt = entitlements(plan);
+  const ent = planEnt.canReceiveInquiries && !(await listingHasOwner(supabaseAdmin(), id))
+    ? { ...planEnt, canReceiveInquiries: false }
+    : planEnt;
 
   const supabase = await supabaseServer();
   const [
