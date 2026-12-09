@@ -72,17 +72,23 @@ function proOffer(s: EmailSettings): string | null {
   );
 }
 
+/** "Bridal Team, <address>", without doubling the name when the address already starts with it. */
+export function postalLine(mailingAddress: string): string {
+  const a = mailingAddress.trim();
+  return /^bridal team\b/i.test(a) ? a : `Bridal Team, ${a}`;
+}
+
 function footer(v: VendorForEmail, l: EmailLinks, s: EmailSettings): { text: string; html: string } {
   const why =
     `You're getting this because ${v.email} is the public contact address for ${v.businessName}. ` +
     `We send one email and at most two follow-ups.`;
   return {
-    text: `--\n${why}\nUnsubscribe or remove your listing: ${l.unsubscribeUrl}\nBridal Team, ${s.mailingAddress}`,
+    text: `--\n${why}\nUnsubscribe or remove your listing: ${l.unsubscribeUrl}\n${postalLine(s.mailingAddress)}`,
     html:
       `<hr style="border:none;border-top:1px solid #ddd;margin:28px 0 12px">` +
       `<p style="font-size:12px;color:#777;line-height:1.5">${esc(why)}<br>` +
       `<a href="${esc(l.unsubscribeUrl)}" style="color:#777">Unsubscribe or remove your listing</a><br>` +
-      `Bridal Team, ${esc(s.mailingAddress)}</p>`,
+      `${esc(postalLine(s.mailingAddress))}</p>`,
   };
 }
 
