@@ -36,13 +36,21 @@ export default async function InvitePage({
   });
 
   if (error || !weddingId) {
+    // Invite links are single-use (migration 20261209150000): once someone has
+    // accepted, the link works only for them. Say so, rather than calling a
+    // link that was real a moment ago "invalid".
+    const used = /already been used/i.test(error?.message ?? "");
     return (
       <>
-        <PageHero eyebrow="Invitation" title="This invite isn't valid" />
+        <PageHero
+          eyebrow="Invitation"
+          title={used ? "This invite has already been accepted" : "This invite isn't valid"}
+        />
         <section className="mx-auto max-w-md px-5 py-16 text-center text-ink-soft/75">
           <p>
-            This invitation link is invalid or has expired. Ask the couple to send
-            you a fresh one.
+            {used
+              ? "Each invite link can only be used by one person, and someone has already joined with this one. If that wasn't you, ask the couple to send you your own invite."
+              : "This invitation link is invalid or has expired. Ask the couple to send you a fresh one."}
           </p>
         </section>
       </>
