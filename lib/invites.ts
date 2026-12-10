@@ -1,5 +1,5 @@
 import { supabaseServer } from "@/lib/supabase/server";
-import { sendEmail, emailLayout } from "@/lib/email";
+import { sendEmail, emailLayout, escapeHtml } from "@/lib/email";
 import { SITE_URL } from "@/lib/site";
 import { INVITE_ROLES, isEmailish, normalizeEmail } from "@/lib/invite-roles";
 
@@ -131,12 +131,14 @@ export async function createInvite(
   if (!opts.send) return { ok: true, email, link, emailed: false, resent };
 
   const couple = opts.coupleName ?? (await coupleNameFor(weddingId));
+  // The couple's names are typed by the couple; the body is HTML.
+  const coupleHtml = escapeHtml(couple);
   const { sent } = await sendEmail({
     to: email,
     subject: `You're invited to help plan ${couple}'s wedding`,
     html: emailLayout(
-      `You're invited to help plan ${couple}'s wedding`,
-      `You've been invited to join <strong>${couple}</strong>'s wedding on Bridal Team. Click below to accept and start helping with the plan, budget and vendors.`,
+      `You're invited to help plan ${coupleHtml}'s wedding`,
+      `You've been invited to join <strong>${coupleHtml}</strong>'s wedding on Bridal Team. Click below to accept and start helping with the plan, budget and vendors.`,
       { label: "Accept the invitation", url: link },
     ),
   });

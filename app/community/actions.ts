@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { supabaseServer } from "@/lib/supabase/server";
 import { moderateImage } from "@/lib/moderation";
-import { sendEmail, emailLayout } from "@/lib/email";
+import { sendEmail, emailLayout, escapeHtml } from "@/lib/email";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 import { SITE_URL } from "@/lib/site";
 import { VALID_GROUP_KINDS } from "@/lib/community";
 import { overRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
@@ -244,37 +245,53 @@ export async function listGroupMembers(groupId: string): Promise<GroupMember[] |
  * Owner adds people to a group by email — one or many at once. Emails that
  * already have an account are added immediately; the rest get an invite email
  * with the group's join code.
+ *
+ * Runs through add_group_members_for_owner() (migration 20261210150000),
+ * which only the server can call: it caps a request at 10 addresses and an
+ * owner at 25 invite emails a day, so this can't be used to mail strangers in
+ * bulk from bridalteam.com. The caller gets one combined count back, never
+ * which addresses already had accounts.
  */
 export async function addGroupMembers(
   groupId: string,
   emailsRaw: string,
-): Promise<{ ok: boolean; added?: number; invited?: number; error?: string }> {
+): Promise<{ ok: boolean; handled?: number; overLimit?: number; error?: string }> {
   if (!groupId) return { ok: false, error: "Missing group." };
-  const emails = emailsRaw
-    .split(/[\s,;]+/)
-    .map((e) => e.trim().toLowerCase())
-    .filter((e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e));
+  const emails = [
+    ...new Set(
+      emailsRaw
+        .split(/[\s,;]+/)
+        .map((e) => e.trim().toLowerCase())
+        .filter((e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)),
+    ),
+  ];
   if (emails.length === 0) return { ok: false, error: "Enter at least one valid email." };
+  if (emails.length > 10) return { ok: false, error: "Add up to 10 people at a time." };
 
   const { supabase, user } = await authed();
   if (!user) return { ok: false, error: "sign_in" };
+  const admin = supabaseAdmin();
+  if (!admin) return { ok: false, error: "Couldn't add members. Please try again." };
 
-  const { data, error } = await supabase.rpc("add_group_members_by_email", {
+  const { data, error } = await admin.rpc("add_group_members_for_owner", {
+    p_owner: user.id,
     gid: groupId,
     emails,
   });
   if (error) {
     const msg = /not_owner/.test(error.message)
       ? "Only the group's owner can add members."
-      : "Couldn't add members. Please try again.";
+      : /too_many/.test(error.message)
+        ? "Add up to 10 people at a time."
+        : "Couldn't add members. Please try again.";
     return { ok: false, error: msg };
   }
 
-  const result = (data ?? {}) as { added?: number; not_found?: string[] };
-  const notFound = result.not_found ?? [];
+  const result = (data ?? {}) as { added?: number; to_invite?: string[]; over_limit?: number };
+  const toInvite = result.to_invite ?? [];
 
   // Invite the ones who don't have an account yet, with the group's join code.
-  if (notFound.length > 0) {
+  if (toInvite.length > 0) {
     const { data: group } = await supabase
       .from("post_groups")
       .select("name, join_code")
@@ -285,19 +302,23 @@ export async function addGroupMembers(
         (user.user_metadata?.full_name as string | undefined)?.trim() ||
         user.email?.split("@")[0] ||
         "A friend";
+      // Subjects are plain text (no HTML), but keep them short and line-free.
+      const plain = (s: string, max: number) => s.replace(/[\r\n]+/g, " ").slice(0, max);
+      const name = escapeHtml(plain(group.name, 80));
+      const inviter = escapeHtml(plain(inviterName, 60));
       await Promise.all(
-        notFound.map((to) =>
+        toInvite.map((to) =>
           sendEmail({
             to,
             // Names the feature in the subject. Couples were creating a group
             // called "Invitees" and mailing their wedding guests this, which
             // asks for a signup — wedding guests never need an account.
-            subject: `${inviterName} added you to the “${group.name}” group on Bridal Team`,
+            subject: `${plain(inviterName, 60)} added you to the “${plain(group.name, 80)}” group on Bridal Team`,
             html: emailLayout(
-              `Join the “${group.name}” group`,
-              `${inviterName} added you to their private group on Bridal Team — a place to ` +
+              `Join the “${name}” group`,
+              `${inviter} added you to their private group on Bridal Team — a place to ` +
                 `share updates and photos. Create a free account, then join with code ` +
-                `<strong>${group.join_code}</strong>.` +
+                `<strong>${escapeHtml(String(group.join_code))}</strong>.` +
                 `<br><br><span style="font-size:13px;color:#666">This is a community group, ` +
                 `not a wedding invitation. If you were expecting to RSVP, look for a separate ` +
                 `email with an “RSVP now” button — that one needs no account.</span>`,
@@ -310,7 +331,7 @@ export async function addGroupMembers(
   }
 
   revalidatePath("/community");
-  return { ok: true, added: result.added ?? 0, invited: notFound.length };
+  return { ok: true, handled: (result.added ?? 0) + toInvite.length, overLimit: result.over_limit ?? 0 };
 }
 
 /** Owner removes a member, or a member removes themselves. */

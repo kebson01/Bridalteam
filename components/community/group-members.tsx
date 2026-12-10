@@ -54,10 +54,12 @@ export default function GroupMembers({
         return;
       }
       setEmails("");
+      // One combined count: saying who was "added" vs "invited" would tell the
+      // owner which addresses already have Bridal Team accounts.
       const parts: string[] = [];
-      if (res.added) parts.push(`Added ${res.added}`);
-      if (res.invited) parts.push(`Invited ${res.invited} by email`);
-      setMsg(parts.length ? `${parts.join(" · ")}.` : "No one to add.");
+      if (res.handled) parts.push(`Added or invited ${res.handled}`);
+      if (res.overLimit) parts.push(`${res.overLimit} not invited: you've hit today's limit of 25 invite emails`);
+      setMsg(parts.length ? `${parts.join(". ")}.` : "No one to add.");
       refresh();
     });
   }

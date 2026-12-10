@@ -49,7 +49,17 @@ export async function sendEmail(opts: {
   }
 }
 
-/** A simple branded wrapper for transactional emails. */
+/**
+ * Escapes text a user typed (a name, a group name) for an email body.
+ * emailLayout() inserts `body` as HTML, so anything user-supplied must go
+ * through this first, or a group named `<a href=…>Verify</a>` becomes a
+ * working link in an email sent from bridalteam.com.
+ */
+export function escapeHtml(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+/** A simple branded wrapper for transactional emails. Escape user text in `heading` and `body` with escapeHtml(). */
 export function emailLayout(heading: string, body: string, cta?: { label: string; url: string }) {
   return `<!doctype html><html><body style="margin:0;background:#f6f4f1;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
     <div style="max-width:520px;margin:0 auto;padding:32px 20px;">
