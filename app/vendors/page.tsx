@@ -1,5 +1,6 @@
 import Link from "next/link";
 import VendorDirectoryHeader from "@/components/vendor-directory-header";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 import RecommendVendor from "@/components/recommend-vendor";
 import VendorDirectoryList, { type DirectoryVendor } from "@/components/vendor-directory-list";
 import { supabaseServer } from "@/lib/supabase/server";
@@ -26,16 +27,21 @@ export default async function VendorsPage({ searchParams }: { searchParams: Prom
   // Only published vendor profiles are visible (RLS enforces this too). We pull
   // the org's plan so Featured vendors can be surfaced first.
   const [{ data: vendors }, { data: auth }, { data: reviewRows }] = await Promise.all([
-    supabase
-      .from("vendor_profiles")
-      .select(
-        `org_id, business_name, category, description, city, region, logo_url, cover_url, price_tier, packages, highlights, ${PUBLIC_PLAN_COLUMN}`,
-      )
-      .eq("status", "published")
-      .order("business_name"),
+    // Paged: one request stops at 1,000 rows without saying so (lib/supabase/fetch-all.ts).
+    fetchAll((from, to) =>
+      supabase
+        .from("vendor_profiles")
+        .select(
+          `org_id, business_name, category, description, city, region, logo_url, cover_url, price_tier, packages, highlights, ${PUBLIC_PLAN_COLUMN}`,
+        )
+        .eq("status", "published")
+        .order("business_name")
+        .order("org_id")
+        .range(from, to),
+    ),
     supabase.auth.getUser(),
     // Ratings for the cards. Reviews are public, as on each profile.
-    supabase.from("vendor_reviews").select("vendor_org_id, rating"),
+    fetchAll((from, to) => supabase.from("vendor_reviews").select("vendor_org_id, rating").order("id").range(from, to)),
   ]);
 
   const ratings = new Map<string, { sum: number; count: number }>();

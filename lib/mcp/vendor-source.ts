@@ -1,5 +1,6 @@
 import { supabasePublic } from "@/lib/supabase";
 import { entitlements, publicPlan, PUBLIC_PLAN_COLUMN } from "@/lib/tiers";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 import type { DirectoryVendor, VendorDetail, VendorReview, VendorSource } from "@/lib/mcp/tools";
 import { lowestPrice, readFaqs, readHighlights, readPackages } from "@/lib/vendor-extras";
 
@@ -16,10 +17,14 @@ export function supabaseVendorSource(): VendorSource {
 
   return {
     async listPublished(): Promise<DirectoryVendor[]> {
-      const { data, error } = await db
-        .from("vendor_profiles")
-        .select(`org_id, business_name, category, description, city, region, price_tier, packages, ${PUBLIC_PLAN_COLUMN}`)
-        .eq("status", "published");
+      const { data, error } = await fetchAll((from, to) =>
+        db
+          .from("vendor_profiles")
+          .select(`org_id, business_name, category, description, city, region, price_tier, packages, ${PUBLIC_PLAN_COLUMN}`)
+          .eq("status", "published")
+          .order("org_id")
+          .range(from, to),
+      );
       if (error) {
         console.error("mcp listPublished failed:", error.code, error.message);
         return [];

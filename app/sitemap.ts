@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 import { POSTS } from "@/lib/blog";
 import { GUIDES } from "@/lib/guides";
 import { supabasePublic } from "@/lib/supabase";
@@ -60,10 +61,15 @@ export const revalidate = 3600;
  */
 async function vendorRoutes(): Promise<MetadataRoute.Sitemap> {
   try {
-    const { data, error } = await supabasePublic()
-      .from("vendor_profiles")
-      .select("org_id, updated_at, description, logo_url, cover_url")
-      .eq("status", "published");
+    const db = supabasePublic();
+    const { data, error } = await fetchAll((from, to) =>
+      db
+        .from("vendor_profiles")
+        .select("org_id, updated_at, description, logo_url, cover_url")
+        .eq("status", "published")
+        .order("org_id")
+        .range(from, to),
+    );
     if (error) throw new Error(`${error.code}: ${error.message}`);
     return (data ?? []).filter((v) => hasIndexableContent(v)).map((v) => ({
       url: `${SITE_URL}/v/${v.org_id}`,

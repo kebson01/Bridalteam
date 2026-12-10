@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { supabaseServer } from "@/lib/supabase/server";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { listingHasOwner, ownerEmails } from "@/lib/vendor-owner";
 import { sendEmail, emailLayout } from "@/lib/email";
 import { SITE_URL } from "@/lib/site";
 
@@ -49,6 +51,16 @@ export async function sendInquiry(_prev: InquiryState, formData: FormData): Prom
   } = await supabase.auth.getUser();
   if (!user) return { error: "Please log in to send an inquiry.", sent: false };
 
+  // The form is only shown on claimed listings; this covers a stale page or a
+  // hand-made request, so nothing lands in an inbox nobody can open.
+  const admin = supabaseAdmin();
+  if (!(await listingHasOwner(admin, vendorOrgId))) {
+    return {
+      error: "This vendor isn't taking messages through Bridal Team yet. Their phone, email and website are on their page.",
+      sent: false,
+    };
+  }
+
   const { error } = await supabase.from("vendor_inquiries").insert({
     vendor_org_id: vendorOrgId,
     from_user_id: user.id,
@@ -62,21 +74,31 @@ export async function sendInquiry(_prev: InquiryState, formData: FormData): Prom
     return { error: "Couldn't send your inquiry. This vendor may not be accepting inquiries.", sent: false };
   }
 
+  // The inquiry is saved in their dashboard inbox either way; the email is how
+  // they find out. It goes to the people who log in to the listing (the
+  // public listing address is often an old import), and Reply goes to the
+  // couple rather than noreply@.
   const { data: profile } = await supabase
     .from("vendor_profiles")
     .select("business_name, email")
     .eq("org_id", vendorOrgId)
     .maybeSingle();
-  if (profile?.email) {
-    await sendEmail({
-      to: profile.email,
-      subject: `New inquiry from ${name} on Bridal Team`,
-      html: emailLayout(
-        "You have a new inquiry",
-        `<strong>${escapeHtml(name)}</strong> (${escapeHtml(email)}) sent you a message:<br/><br/>${escapeHtml(message)}`,
-        { label: "View in your dashboard", url: `${SITE_URL}/vendor` },
-      ),
-    }).catch(() => undefined);
+  const owners = admin ? await ownerEmails(admin, vendorOrgId) : [];
+  const recipients = [...new Set([...owners, profile?.email].filter(Boolean).map((e) => (e as string).toLowerCase()))];
+  const html = emailLayout(
+    "You have a new inquiry",
+    `<strong>${escapeHtml(name)}</strong> (${escapeHtml(email)}) sent you a message:<br/><br/>${escapeHtml(message)}<br/><br/>Reply to this email to answer them directly.`,
+    { label: "View in your dashboard", url: `${SITE_URL}/vendor` },
+  );
+  let notified = false;
+  for (const to of recipients) {
+    const r = await sendEmail({ to, subject: `New inquiry from ${name} on Bridal Team`, html, replyTo: email });
+    notified ||= r.sent;
+  }
+  if (!notified) {
+    // Still in their inbox, so the couple's message isn't lost; logged so a
+    // vendor who never hears about inquiries shows up somewhere.
+    console.error(`sendInquiry: notice for ${vendorOrgId} not emailed (recipients: ${recipients.length})`);
   }
 
   return { error: null, sent: true };

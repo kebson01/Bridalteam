@@ -7,7 +7,7 @@ import {
   cancelSubscription,
   resumeSubscription,
 } from "@/app/vendor/billing/actions";
-import { normalizePlan, TIERS, type Plan } from "@/lib/tiers";
+import { normalizePlan, PLAN_RANK, TIERS, type Plan } from "@/lib/tiers";
 
 /**
  * Vendor billing panel. Server component: upgrade/manage buttons are plain
@@ -36,6 +36,8 @@ export default function VendorBilling({
   cancelAtPeriodEnd?: boolean;
 }) {
   const current = normalizePlan(plan);
+  /** A tier this vendor already gets free: show it as included, never sell it. */
+  const includedFree = (tier: Plan) => Boolean(granted && PLAN_RANK[granted.plan] >= PLAN_RANK[tier]);
   const anyPaidConfigured = proConfigured || featuredConfigured;
   const grantedUntil = granted?.expiresAt
     ? // expiresAt is the instant after the last day, so step back to that day.
@@ -46,6 +48,7 @@ export default function VendorBilling({
         timeZone: "America/New_York",
       })
     : null;
+  const includedLabel = `Included free${grantedUntil ? ` through ${grantedUntil}` : ""}`;
 
   return (
     <div className="rounded-2xl border border-stone-2 bg-white p-6 shadow-card">
@@ -65,6 +68,21 @@ export default function VendorBilling({
       {flash === "cancel_scheduled" && (
         <p className="mb-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
           Done — your plan won&rsquo;t renew. You keep your current features until the period ends.
+        </p>
+      )}
+      {flash === "already_included" && (
+        <p className="mb-4 rounded-lg bg-stone-4 px-4 py-3 text-sm text-ink-soft">
+          You already have that plan free, so there&rsquo;s nothing to pay for yet.
+        </p>
+      )}
+      {flash === "already_subscribed" && (
+        <p className="mb-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          You already have a subscription. Use Manage billing to change or fix it, so you&rsquo;re not charged twice.
+        </p>
+      )}
+      {flash === "close_failed" && (
+        <p className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
+          We couldn&rsquo;t cancel your subscription, so your account is still open and nothing was deleted. Please try again, or email us and we&rsquo;ll sort it out.
         </p>
       )}
       {flash === "resumed" && (
@@ -91,9 +109,18 @@ export default function VendorBilling({
         <div>
           <h2 className="text-lg font-medium text-ink">Grow your business</h2>
           <p className="mt-1 text-sm text-ink-soft/75">
-            You&rsquo;re on the Free plan &mdash; your listing stays live at no cost, for as
-            long as you like. Upgrade any time for an unlimited gallery, direct inquiries,
-            stats and more.
+            {granted ? (
+              <>
+                Your paid plan is Free, so nothing is billed. While {TIERS[granted.plan].name} is on us you
+                don&rsquo;t need to buy it; the options below are for after that, or to go higher.
+              </>
+            ) : (
+              <>
+                You&rsquo;re on the Free plan &mdash; your listing stays live at no cost, for as
+                long as you like. Upgrade any time for an unlimited gallery, direct inquiries,
+                stats and more.
+              </>
+            )}
           </p>
           {anyPaidConfigured ? (
             <>
@@ -112,7 +139,9 @@ export default function VendorBilling({
                   action={startProCheckout}
                   cta="Upgrade to Pro"
                   disabled={!proConfigured}
-                  highlight
+                  highlight={!includedFree("pro")}
+                  current={includedFree("pro")}
+                  currentLabel={includedFree("pro") ? includedLabel : undefined}
                 />
                 <TierCard
                   name={TIERS.featured.name}
@@ -121,6 +150,9 @@ export default function VendorBilling({
                   action={startFeaturedCheckout}
                   cta="Go Featured"
                   disabled={!featuredConfigured}
+                  highlight={includedFree("pro") && !includedFree("featured")}
+                  current={includedFree("featured")}
+                  currentLabel={includedFree("featured") ? includedLabel : undefined}
                 />
               </div>
               {/* Auto-renewal disclosure at the point of sale (CA ARL and

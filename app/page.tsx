@@ -1,5 +1,6 @@
 import AIPlanner from "@/components/ai-planner";
 import GetTheApp from "@/components/get-the-app";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 import { HomeHero, HomeVendors, HowItWorks, RealWeddings, WholeTeam } from "@/components/home-sections";
 import { summarizeVendors, type HomeVendorSummary } from "@/lib/home-vendors";
 import { supabasePublic } from "@/lib/supabase";
@@ -41,11 +42,16 @@ export const revalidate = 3600;
 async function homeVendors(): Promise<HomeVendorSummary> {
   if (!SHOW_VENDOR_DIRECTORY) return { count: 0, types: [], picks: [] };
   try {
-    const { data, error } = await supabasePublic()
-      .from("vendor_profiles")
-      .select(`org_id, business_name, category, city, region, description, logo_url, cover_url, packages, ${PUBLIC_PLAN_COLUMN}`)
-      .eq("status", "published")
-      .order("business_name");
+    const db = supabasePublic();
+    const { data, error } = await fetchAll((from, to) =>
+      db
+        .from("vendor_profiles")
+        .select(`org_id, business_name, category, city, region, description, logo_url, cover_url, packages, ${PUBLIC_PLAN_COLUMN}`)
+        .eq("status", "published")
+        .order("business_name")
+        .order("org_id")
+        .range(from, to),
+    );
     if (error) throw new Error(`${error.code}: ${error.message}`);
     return summarizeVendors(
       (data ?? []).map(({ packages, vendor_plan, ...v }) => ({

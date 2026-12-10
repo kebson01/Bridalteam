@@ -82,8 +82,27 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "bad signature" }, { status: 400 });
   }
 
-  async function applyByCustomer(customerId: string, patch: Record<string, unknown>) {
-    await admin!.from("organizations").update(patch).eq("stripe_customer_id", customerId);
+  /**
+   * Applies a patch to the org(s) with this Stripe customer. Throws when the
+   * write fails, so the handler answers 500 and Stripe retries the event:
+   * swallowing it meant a vendor could pay and stay on Free with nobody told.
+   *
+   * With `subscriptionId`, only orgs whose stored subscription is that one (or
+   * none yet) change, so a late event about an old, replaced subscription
+   * can't downgrade a vendor whose current subscription is fine.
+   */
+  async function applyByCustomer(customerId: string, patch: Record<string, unknown>, subscriptionId?: string) {
+    let q = admin!.from("organizations").update(patch).eq("stripe_customer_id", customerId);
+    if (subscriptionId) q = q.or(`stripe_subscription_id.is.null,stripe_subscription_id.eq.${subscriptionId}`);
+    const { data: changed, error } = await q.select("id");
+    if (error) throw new Error(`organizations update failed for ${customerId}: ${error.code} ${error.message}`);
+    if (!changed?.length) {
+      // Not an error: no org yet (Stripe can deliver an event before our
+      // checkout write lands) or the event is about a superseded subscription.
+      // Logged so a real mismatch is visible.
+      console.warn(`stripe webhook: ${event.type} matched no org for customer ${customerId}${subscriptionId ? ` / ${subscriptionId}` : ""}`);
+      return;
+    }
     // Keep the vendor's gallery in/out of the public Inspiration feed in step
     // with their plan: Pro/Featured media shows in the feed, Free does not.
     if (typeof patch.plan === "string") {
@@ -126,22 +145,31 @@ export async function POST(req: Request) {
       }
       case "customer.subscription.updated": {
         const sub = event.data.object as Stripe.Subscription;
-        const active = sub.status === "active" || sub.status === "trialing";
-        await applyByCustomer(String(sub.customer), {
-          stripe_subscription_id: sub.id,
-          subscription_status: sub.status,
-          plan: active ? planForSubscription(sub) : "free",
-          cancel_at_period_end: sub.cancel_at_period_end,
-        });
+        // past_due: a renewal failed and Stripe is retrying the card. Keep their
+        // plan while it does; dropping to Free at the first decline punished
+        // a temporary card problem and put "Upgrade" buttons in front of
+        // someone who still has a subscription. If the retries run out, Stripe
+        // moves it to unpaid or canceled, and that downgrades.
+        const active = sub.status === "active" || sub.status === "trialing" || sub.status === "past_due";
+        await applyByCustomer(
+          String(sub.customer),
+          {
+            stripe_subscription_id: sub.id,
+            subscription_status: sub.status,
+            plan: active ? planForSubscription(sub) : "free",
+            cancel_at_period_end: sub.cancel_at_period_end,
+          },
+          sub.id,
+        );
         break;
       }
       case "customer.subscription.deleted": {
         const sub = event.data.object as Stripe.Subscription;
-        await applyByCustomer(String(sub.customer), {
-          subscription_status: "canceled",
-          plan: "free",
-          cancel_at_period_end: false,
-        });
+        await applyByCustomer(
+          String(sub.customer),
+          { subscription_status: "canceled", plan: "free", cancel_at_period_end: false },
+          sub.id,
+        );
         break;
       }
       default:

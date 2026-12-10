@@ -5,6 +5,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { stripe, priceForPlan, billingConfigured, type PaidPlan } from "@/lib/stripe";
 import { SITE_URL } from "@/lib/site";
+import { planGrant, PLAN_COLUMNS, PLAN_RANK } from "@/lib/tiers";
 
 /**
  * Resolves the signed-in user's vendor org, or null.
@@ -25,7 +26,7 @@ async function vendorOrg() {
   if (!user) return null;
   const { data: org } = await supabase
     .from("organizations")
-    .select("id, name, stripe_customer_id, stripe_subscription_id")
+    .select(`id, name, stripe_customer_id, stripe_subscription_id, ${PLAN_COLUMNS}`)
     .eq("type", "vendor")
     .limit(1)
     .maybeSingle();
@@ -40,6 +41,25 @@ async function startCheckoutFor(tier: PaidPlan) {
   if (!priceId) redirect("/vendor?billing=unavailable");
   const ctx = await vendorOrg();
   if (!ctx) redirect("/vendor");
+
+  // Already getting this tier (or better) free from a promotion or comp:
+  // paying now would charge every month for nothing until the grant ends.
+  // The billing page hides the button; this stops a stale page or a replayed
+  // form from doing it anyway.
+  const grant = planGrant(ctx.org);
+  if (grant.source !== "paid" && PLAN_RANK[grant.plan] >= PLAN_RANK[tier]) {
+    redirect("/vendor?billing=already_included");
+  }
+
+  // One subscription per vendor. A second checkout while one is still live
+  // (active, trialing, or past_due while Stripe retries a failed card) would
+  // bill them twice; send them to manage the one they have instead.
+  if (ctx.org.stripe_subscription_id) {
+    const existing = await stripe.subscriptions.retrieve(ctx.org.stripe_subscription_id).catch(() => null);
+    if (existing && !["canceled", "incomplete_expired"].includes(existing.status)) {
+      redirect("/vendor?billing=already_subscribed");
+    }
+  }
 
   // Reuse or create the Stripe customer for this org.
   let customerId = ctx.org.stripe_customer_id ?? undefined;

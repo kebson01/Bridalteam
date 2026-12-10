@@ -16,7 +16,14 @@ vi.mock("@/lib/supabase", () => ({
   SUPABASE_URL: "https://example.supabase.co",
   SUPABASE_ANON_KEY: "anon",
   supabasePublic: () => ({
-    from: () => ({ select: () => ({ eq: select }) }),
+    // The vendor query is paged (lib/supabase/fetch-all.ts):
+    // .eq(...).order(...).range(...). `select` receives the .eq() arguments
+    // and its resolved value is the page.
+    from: () => ({
+      select: () => ({
+        eq: (...args: unknown[]) => ({ order: () => ({ range: () => select(...args) }) }),
+      }),
+    }),
   }),
 }));
 
