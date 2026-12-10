@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 
 const ERROR_COPY: Record<string, string> = {
   expired:
-    "That link has expired or was already used. Log in below — or request a fresh link if you still need it.",
-  missing_code: "That link didn't work. Try logging in below, or request a new link.",
-  invalid_code: "That link didn't work. Try logging in below, or request a new link.",
+    "That link has expired or was already used. Log in below. If your account isn't confirmed yet, we'll offer to send a fresh link.",
+  missing_code: "That link didn't work. Log in below. If your account isn't confirmed yet, we'll offer to send a fresh link.",
+  invalid_code: "That link didn't work. Log in below. If your account isn't confirmed yet, we'll offer to send a fresh link.",
   unavailable: "We couldn't check your session just now. Please log in again.",
 };
 

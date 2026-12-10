@@ -49,7 +49,7 @@ export function authErrorMessage(
   }
 
   if (code === "email_not_confirmed" || has("email not confirmed", "not confirmed")) {
-    return "Please confirm your email first — open the link we sent you. If it never arrived, use the resend button on the signup screen.";
+    return "Please confirm your email first — open the link we sent you. If it never arrived, log in with your email and password and we'll offer to send a new one.";
   }
 
   if (code === "user_already_exists" || has("already registered", "already been registered")) {
