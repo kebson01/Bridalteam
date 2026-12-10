@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabaseServer } from "@/lib/supabase/server";
 import { SITE_URL } from "@/lib/site";
+import { loginErrorPath, safeNext } from "@/lib/auth-next";
 
 export const dynamic = "force-dynamic";
 
@@ -19,16 +20,14 @@ export async function GET(request: Request) {
 
   // Only ever redirect to a path on our own site — an open redirect here would
   // let a crafted email bounce a freshly-authenticated user to any site.
-  const requested = url.searchParams.get("next") ?? "/onboarding";
-  const next =
-    requested.startsWith("/") && !requested.startsWith("//") ? requested : "/onboarding";
+  const next = safeNext(url.searchParams.get("next"), "/onboarding");
 
   if (!code) {
     // Supabase redirects here with error params when a link is invalid or
     // already used — surface that instead of a generic "missing code".
     const errCode = url.searchParams.get("error_code") ?? "";
     const kind = /expired/i.test(errCode) ? "expired" : "missing_code";
-    return NextResponse.redirect(new URL(`/auth/login?error=${kind}`, SITE_URL));
+    return NextResponse.redirect(new URL(loginErrorPath(kind, next), SITE_URL));
   }
 
   const supabase = await supabaseServer();
@@ -36,7 +35,7 @@ export async function GET(request: Request) {
 
   if (error) {
     console.error("auth callback failed:", error.message);
-    return NextResponse.redirect(new URL("/auth/login?error=invalid_code", SITE_URL));
+    return NextResponse.redirect(new URL(loginErrorPath("invalid_code", next), SITE_URL));
   }
 
   return NextResponse.redirect(new URL(next, SITE_URL));

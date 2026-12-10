@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { supabaseServer } from "@/lib/supabase/server";
 import { SITE_URL } from "@/lib/site";
-import { resolveNext } from "@/lib/auth-next";
+import { loginErrorPath, resolveNext } from "@/lib/auth-next";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +29,7 @@ export async function GET(request: Request) {
   const next = resolveNext(url.searchParams);
 
   if (!tokenHash || !type) {
-    return NextResponse.redirect(new URL("/auth/login?error=missing_code", SITE_URL));
+    return NextResponse.redirect(new URL(loginErrorPath("missing_code", next), SITE_URL));
   }
 
   const supabase = await supabaseServer();
@@ -38,7 +38,7 @@ export async function GET(request: Request) {
   if (error) {
     console.error("auth confirm failed:", error.message);
     const kind = /expired/i.test(error.message) ? "expired" : "invalid_code";
-    return NextResponse.redirect(new URL(`/auth/login?error=${kind}`, SITE_URL));
+    return NextResponse.redirect(new URL(loginErrorPath(kind, next), SITE_URL));
   }
 
   // Recovery links go to the reset screen regardless of `next`.

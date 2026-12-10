@@ -11,12 +11,17 @@ import { gaEvent } from "@/lib/google-analytics";
 import { savePendingNext } from "@/lib/pending-next";
 import { CAPTCHA_REQUIRED } from "@/lib/captcha";
 import { authErrorMessage } from "@/lib/auth-errors";
+import { safeNext } from "@/lib/auth-next";
 
 type Mode = "login" | "signup";
 
 /** Real authentication against Supabase Auth: logs in and creates accounts. */
-export default function AuthPanel({ mode, next }: { mode: Mode; next?: string }) {
+export default function AuthPanel({ mode, next: rawNext }: { mode: Mode; next?: string }) {
   const isSignup = mode === "signup";
+  // `next` comes from the URL, so anyone can write it: only ever a path here.
+  const next = safeNext(rawNext, "") || undefined;
+  /** Carries the destination to the other auth page, so a claim or invite isn't dropped. */
+  const withNext = (path: string) => (next ? `${path}?next=${encodeURIComponent(next)}` : path);
   const router = useRouter();
 
   const [email, setEmail] = useState("");
@@ -142,6 +147,17 @@ export default function AuthPanel({ mode, next }: { mode: Mode; next?: string })
         password,
         options: { captchaToken: captchaToken ?? undefined },
       });
+      if (error && (error.code === "email_not_confirmed" || /not confirmed/i.test(error.message))) {
+        // Their account exists but was never confirmed. Show the same
+        // "check your email" screen signup does, with its resend button,
+        // instead of telling them to find a button on another page.
+        savePendingNext(next);
+        setCooldown(0);
+        setCheckEmail(true);
+        resetCaptcha();
+        setBusy(false);
+        return;
+      }
       if (error) {
         console.error("signInWithPassword failed:", error.code, error.message);
         setError(authErrorMessage(error, "login"));
@@ -161,9 +177,10 @@ export default function AuthPanel({ mode, next }: { mode: Mode; next?: string })
       <div className="rounded-2xl border border-stone-2 bg-white p-8 text-center shadow-card">
         <h2 className="text-xl font-medium text-ink">Check your email</h2>
         <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-soft/75">
-          We sent a confirmation link to{" "}
+          {isSignup ? "We sent" : "Your account isn\u2019t confirmed yet. We sent"} a confirmation link to{" "}
           <span className="font-medium text-ink">{email}</span>. Open it and
-          you&rsquo;ll land straight in your planner.
+          you&rsquo;ll land straight in your planner.{" "}
+          {!isSignup && "If it\u2019s expired or lost, send a new one below."}
         </p>
 
         <p className="mx-auto mt-5 max-w-sm text-xs leading-relaxed text-ink-soft/60">
@@ -309,14 +326,14 @@ export default function AuthPanel({ mode, next }: { mode: Mode; next?: string })
         {isSignup ? (
           <>
             Already have an account?{" "}
-            <Link href="/auth/login" className="font-semibold text-brand-text">
+            <Link href={withNext("/auth/login")} className="font-semibold text-brand-text">
               Log in
             </Link>
           </>
         ) : (
           <>
             New here?{" "}
-            <Link href="/auth/signup" className="font-semibold text-brand-text">
+            <Link href={withNext("/auth/signup")} className="font-semibold text-brand-text">
               Create an account
             </Link>
           </>

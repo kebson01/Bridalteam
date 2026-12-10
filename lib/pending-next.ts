@@ -27,10 +27,10 @@
  * primary path. This is the fallback for when it does not arrive.
  *
  * ── Limits, stated plainly ──────────────────────────────────────────────────
- * sessionStorage is per-tab and per-browser. Someone who confirms their email
- * on their phone, having signed up on a laptop, is not helped by this — only
- * the email template carrying `next` fixes that case. It covers the common
- * one: same browser, confirmation link opened from the same device.
+ * Storage is per-browser. Someone who confirms their email on their phone,
+ * having signed up on a laptop, is not helped by this — only the email
+ * template carrying `next` fixes that case. It covers the common one: same
+ * browser, confirmation link opened from the mail app (in a new tab).
  */
 
 const KEY = "bt_pending_next";
@@ -61,11 +61,26 @@ export function isResumable(path: string): boolean {
   return RESUMABLE.some((prefix) => path.startsWith(prefix));
 }
 
-/** Stores the destination, if it is one we would resume. Never throws. */
+/**
+ * How long a stored destination is resumed. A confirmation link is valid for
+ * an hour; a day covers someone who confirms the next morning without leaving
+ * a stale claim link to hijack an unrelated visit weeks later.
+ */
+export const PENDING_TTL_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Stores the destination, if it is one we would resume. Never throws.
+ *
+ * localStorage, not sessionStorage: sessionStorage belongs to one tab, and the
+ * confirmation link opens from the mail app in a NEW tab, where it was always
+ * empty. That made this fallback a no-op in exactly the case it was written
+ * for. localStorage is shared by every tab of the same browser; the TTL and
+ * read-once clearing keep it from lingering.
+ */
 export function savePendingNext(path: string | null | undefined): void {
   if (typeof window === "undefined" || !path || !isResumable(path)) return;
   try {
-    sessionStorage.setItem(KEY, path);
+    localStorage.setItem(KEY, JSON.stringify({ path, at: Date.now() }));
   } catch {
     // Private mode, storage disabled, quota gone. The URL path still works.
   }
@@ -75,16 +90,20 @@ export function savePendingNext(path: string | null | undefined): void {
  * Returns the stored destination and clears it, or null.
  *
  * Reads once and removes, so a stale destination cannot redirect a later,
- * unrelated visit in the same tab. Re-validates on the way out rather than
- * trusting what was written: the value may have been edited in storage since.
+ * unrelated visit. Re-validates on the way out rather than trusting what was
+ * written: the value may have been edited in storage since.
  */
-export function takePendingNext(): string | null {
+export function takePendingNext(now: number = Date.now()): string | null {
   if (typeof window === "undefined") return null;
   try {
-    const raw = sessionStorage.getItem(KEY);
-    sessionStorage.removeItem(KEY);
-    if (!raw || !isResumable(raw)) return null;
-    return raw;
+    const raw = localStorage.getItem(KEY);
+    localStorage.removeItem(KEY);
+    sessionStorage.removeItem(KEY); // anything left by the old per-tab version
+    if (!raw) return null;
+    const { path, at } = JSON.parse(raw) as { path?: unknown; at?: unknown };
+    if (typeof path !== "string" || typeof at !== "number") return null;
+    if (now - at > PENDING_TTL_MS || at > now + 60_000) return null;
+    return isResumable(path) ? path : null;
   } catch {
     return null;
   }
