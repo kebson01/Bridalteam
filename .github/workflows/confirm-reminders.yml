@@ -1,0 +1,40 @@
+name: Confirm-email reminders
+
+# Once a day: one reminder to anyone who signed up 1–30 days ago and never
+# confirmed their email. The work happens in app/api/cron/confirm-reminders
+# (lib/confirm-reminder.ts). Each person gets at most one reminder.
+#
+# Needs the CRON_SECRET repository secret (same value as the app's
+# CRON_SECRET), and the app's RESEND_API_KEY and SUPABASE_SERVICE_ROLE_KEY.
+
+on:
+  schedule:
+    - cron: "37 15 * * *" # 15:37 UTC daily (late morning in Florida)
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: confirm-reminders
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: Send confirm-email reminders
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Call the confirm-reminders endpoint
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://bridalteam.com' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::notice::CRON_SECRET is not set; skipping confirm reminders."
+            exit 0
+          fi
+          # No --retry: a retry after a timeout could not double-send (each
+          # person is marked before sending), but one call a day is plenty.
+          curl --fail-with-body --silent --show-error --max-time 300 \
+            -X POST -H "Authorization: Bearer $CRON_SECRET" \
+            "$SITE_URL/api/cron/confirm-reminders"
