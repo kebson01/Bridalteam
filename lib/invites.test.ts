@@ -18,6 +18,7 @@ const selectToken = vi.fn();
 vi.mock("@/lib/email", () => ({
   sendEmail: (...args: unknown[]) => sendEmail(...args),
   emailLayout: () => "<html></html>",
+  escapeHtml: (s: string) => s,
 }));
 
 vi.mock("@/lib/site", () => ({ SITE_URL: "https://bridalteam.com" }));
