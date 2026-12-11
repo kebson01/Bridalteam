@@ -24,7 +24,8 @@ Three workflows:
   posts on `main` are ever published. Never publish from a branch.
 - **`scripts/facebook-queue.mjs`** is the exact part: `check` validates the
   queue, `next` picks the one due post (with public image URLs), and `done`
-  records it as posted and moves it to `marketing/facebook/posted/`.
+  records it as posted and moves it to `marketing/facebook/posted/`, and
+  `skip` takes a stale post out to `marketing/facebook/skipped/` with the reason.
 - **Zapier** does the posting, with the Facebook Pages actions. The exact
   calls are in `references/zapier.md`.
 
@@ -95,6 +96,16 @@ One post per run, so a missed day drains slowly instead of flooding the Page.
 1. Get the latest `main`: `git checkout main && git pull origin main`.
 2. Run `node scripts/facebook-queue.mjs next`. If it prints `null`, nothing is
    due: stop, and don't report anything.
+   - **Late is not stale.** A post that's simply overdue (an evergreen tip, a
+     tool, a question) still goes out. Skip a post only when its content no
+     longer holds: a holiday or month that has passed, a broken link, a fact
+     that changed.
+   - **To skip a stale post,** run
+     `node scripts/facebook-queue.mjs skip <name> <reason>`, commit it
+     ("Skip Facebook post <name>"), push it the same way as a posting record,
+     and report it in one line. Then run `next` again and carry on with the
+     post it gives, in the same run. Never leave a skipped post in the
+     queue: `next` would return it to every later run and posting would stop.
 3. Publish it with Zapier, following `references/zapier.md`. That includes
    checking that the Page is Bridal Team and that the post isn't already up.
 4. With the post id Zapier returns, run

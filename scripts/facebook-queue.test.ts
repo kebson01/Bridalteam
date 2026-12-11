@@ -2,7 +2,7 @@ import { mkdtemp, mkdir, writeFile, rm, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { markDone, nextDue, parsePost, publicImageUrl, readQueue } from "./facebook-queue.mjs";
+import { markDone, markSkipped, nextDue, parsePost, publicImageUrl, readQueue } from "./facebook-queue.mjs";
 
 // parsePost only accepts images inside the repository, so the fixtures live
 // in a temp folder under it rather than in the system temp directory.
@@ -120,5 +120,34 @@ describe("markDone", () => {
   ])("refuses %s", async (name, id, message) => {
     const queue = await queueWith("q5", [["post", queued]]);
     await expect(markDone(name, id, { queueDir: queue, postedDir: path.join(dir, "posted5") })).rejects.toThrow(message);
+  });
+});
+
+describe("markSkipped", () => {
+  it("writes skipped.json, moves the post to skipped/ and lets the next post through", async () => {
+    const queue = await queueWith("q6", [
+      ["stale", queued],
+      ["later", { ...queued, publish_at: "2026-11-05T12:13:00-05:00" }],
+    ]);
+    const skipped = path.join(dir, "skipped6");
+    const now = new Date("2026-11-06T00:00:00Z");
+
+    expect((await nextDue(now, queue))?.name).toBe("stale");
+    const result = await markSkipped("stale", "  holiday has passed ", { queueDir: queue, skippedDir: skipped, now });
+
+    expect(result).toEqual({ skipped_at: "2026-11-06T00:00:00.000Z", reason: "holiday has passed" });
+    expect(existsSync(path.join(queue, "stale"))).toBe(false);
+    const saved = JSON.parse(await readFile(path.join(skipped, "stale", "skipped.json"), "utf8"));
+    expect(saved).toEqual(result);
+    expect((await nextDue(now, queue))?.name).toBe("later");
+  });
+
+  it.each([
+    ["../escape", "why", /not a post name/],
+    ["missing", "why", /no queued post/],
+    ["post", " ", /say why/],
+  ])("refuses %s", async (name, why, message) => {
+    const queue = await queueWith("q7", [["post", queued]]);
+    await expect(markSkipped(name, why, { queueDir: queue, skippedDir: path.join(dir, "skipped7") })).rejects.toThrow(message);
   });
 });

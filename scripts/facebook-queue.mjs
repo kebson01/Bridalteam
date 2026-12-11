@@ -8,6 +8,7 @@
 //   node scripts/facebook-queue.mjs check             list the queue, fail on any broken post
 //   node scripts/facebook-queue.mjs next              print the oldest due post as JSON, or null
 //   node scripts/facebook-queue.mjs done <name> <id>  record a post as published and move it to posted/
+//   node scripts/facebook-queue.mjs skip <name> <why> take a post out without publishing it, into skipped/
 //
 // Only Node built-ins, so it runs without `npm ci`.
 
@@ -20,6 +21,7 @@ import { findTells, formatTells } from "./human-voice.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const QUEUE_DIR = path.join(root, "marketing", "facebook", "queue");
 export const POSTED_DIR = path.join(root, "marketing", "facebook", "posted");
+export const SKIPPED_DIR = path.join(root, "marketing", "facebook", "skipped");
 
 // Zapier fetches images from a public URL. The repository is public and the
 // queue is posted from main, so an image's URL is its path on main.
@@ -138,6 +140,26 @@ export async function markDone(name, postId, { queueDir = QUEUE_DIR, postedDir =
   return result;
 }
 
+/**
+ * Takes a post out of the queue without publishing it, for a post that's
+ * stale (a holiday that's passed) or otherwise wrong at posting time.
+ * Without this, a skipped post stays first in the queue and every later run
+ * stops at it: that froze the Page from 2026-11-26 to 2026-12-11.
+ */
+export async function markSkipped(name, reason, { queueDir = QUEUE_DIR, skippedDir = SKIPPED_DIR, now = new Date() } = {}) {
+  if (!name || name.includes("/") || name.includes("\\") || name.startsWith(".")) throw new Error(`not a post name: ${name}`);
+  if (!reason || !reason.trim()) throw new Error("say why the post is skipped");
+  const dir = path.join(queueDir, name);
+  if (!existsSync(path.join(dir, "post.json"))) throw new Error(`no queued post named ${name}`);
+
+  const result = { skipped_at: now.toISOString(), reason: reason.trim() };
+  await writeFile(path.join(dir, "skipped.json"), JSON.stringify(result, null, 2) + "\n");
+  await mkdir(skippedDir, { recursive: true });
+  // Same depth as queue/, so relative image paths in post.json still resolve.
+  await rename(dir, path.join(skippedDir, name));
+  return result;
+}
+
 async function main() {
   const [command, ...args] = process.argv.slice(2);
 
@@ -161,8 +183,11 @@ async function main() {
   } else if (command === "done") {
     const [name, postId] = args;
     console.log(JSON.stringify(await markDone(name, postId), null, 2));
+  } else if (command === "skip") {
+    const [name, ...why] = args;
+    console.log(JSON.stringify(await markSkipped(name, why.join(" ")), null, 2));
   } else {
-    console.error("usage: node scripts/facebook-queue.mjs check | next | done <name> <post_id>");
+    console.error("usage: node scripts/facebook-queue.mjs check | next | done <name> <post_id> | skip <name> <reason>");
     process.exit(1);
   }
 }
