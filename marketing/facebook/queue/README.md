@@ -8,7 +8,7 @@ schedule. Each published post moves to `marketing/facebook/posted/` with a
 
 - **Approve** a month's posts by merging its pull request. Only posts on
   `main` are published.
-- **Cancel** a post by deleting its folder before its time.
+- **Cancel** a post by deleting its folder before its time, or with `skip`.
 - **Change** a post by editing its `post.json` on `main`.
 
 ## A post
@@ -52,4 +52,9 @@ Facebook app.
 node scripts/facebook-queue.mjs check             list the queue, fail on any broken post
 node scripts/facebook-queue.mjs next              the one post due now, as JSON (or null)
 node scripts/facebook-queue.mjs done <name> <id>  record a post as published
+node scripts/facebook-queue.mjs skip <name> <why> take a stale post out, into skipped/
 ```
+
+A post that isn't published because it went stale (a holiday that passed)
+moves to `marketing/facebook/skipped/` with a `skipped.json` saying why, so the
+queue keeps moving.
