@@ -10,7 +10,7 @@ const good = () => ({
   city: "Miami",
   venue: "Vizcaya",
   title: "",
-  story: "We met at a friend's barbecue. ".repeat(10),
+  story: "We met at a friend's barbecue. ".repeat(20),
   photographer: "Lens & Light",
   vendors: [{ role: "Florist", name: "Bloom", url: "https://bloom.example.com" }, { role: "", name: "", url: "" }],
   video_url: "",
@@ -30,7 +30,7 @@ describe("checkSubmission", () => {
   });
 
   it("keeps paragraph breaks but squeezes extra blank lines", () => {
-    const story = "First paragraph that is long enough. ".repeat(3) + "\r\n\r\n\r\n\r\n" + "Second paragraph. ".repeat(6);
+    const story = "First paragraph that is long enough. ".repeat(8) + "\r\n\r\n\r\n\r\n" + "Second paragraph. ".repeat(14);
     const { input } = checkSubmission({ ...good(), story }, USER, NOW);
     expect(input.story.split("\n\n")).toHaveLength(2);
   });
