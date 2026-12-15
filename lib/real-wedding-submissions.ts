@@ -13,7 +13,7 @@ export const SUBMISSION_BUCKET = "real-wedding-submissions";
 export const PUBLIC_BUCKET = "real-weddings";
 export const MAX_PHOTOS = 12;
 export const MAX_VENDORS = 15;
-export const STORY_MIN = 500;
+export const STORY_MIN = 150;
 export const STORY_MAX = 8000;
 
 export interface SubmissionPhoto {
