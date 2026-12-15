@@ -3,21 +3,7 @@
 import { supabaseServer } from "@/lib/supabase/server";
 import { createInvite, type InviteOutcome } from "@/lib/invites";
 import { parseInviteRows } from "@/lib/invite-roles";
-
-export type InviteTeamState = {
-  /** A problem with the submission as a whole, not with one row. */
-  error: string | null;
-  /** Per-person results, in the order submitted. Empty until something is sent. */
-  outcomes: InviteOutcome[];
-  /** True once a submit has been processed, even if every row was blank. */
-  submitted: boolean;
-};
-
-export const EMPTY_INVITE_TEAM_STATE: InviteTeamState = {
-  error: null,
-  outcomes: [],
-  submitted: false,
-};
+import type { InviteTeamState } from "@/lib/invite-team-state";
 
 /**
  * Creates the first batch of wedding-party invites, from the onboarding step.
