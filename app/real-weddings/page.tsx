@@ -63,6 +63,19 @@ export default async function RealWeddingsPage() {
             ))}
           </div>
         )}
+
+        <div className="mt-14 rounded-3xl bg-brand-soft px-6 py-10 text-center">
+          <h2 className="text-2xl font-light uppercase tracking-wide text-ink">Married in Florida?</h2>
+          <p className="mx-auto mt-3 max-w-xl text-ink-soft/80">
+            We&apos;d love to hear about your day. Send us your story and photos, and we may feature your wedding here.
+          </p>
+          <Link
+            href="/real-weddings/share"
+            className="mt-6 inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-7 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+          >
+            Share your wedding
+          </Link>
+        </div>
       </section>
     </>
   );

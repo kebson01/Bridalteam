@@ -33,6 +33,7 @@ const NAV: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/admin/sites", label: "Guest websites", icon: "sites" },
       { href: "/admin/venues", label: "Venues", icon: "building" },
+      { href: "/admin/real-weddings", label: "Real Weddings", icon: "heart" },
     ],
   },
   { title: "Insights", items: [{ href: "/admin/analytics", label: "Analytics", icon: "chart" }] },
