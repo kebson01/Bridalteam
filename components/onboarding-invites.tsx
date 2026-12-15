@@ -2,11 +2,8 @@
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import {
-  inviteTeam,
-  EMPTY_INVITE_TEAM_STATE,
-  type InviteTeamState,
-} from "@/app/onboarding/invite/actions";
+import { inviteTeam } from "@/app/onboarding/invite/actions";
+import { EMPTY_INVITE_TEAM_STATE, type InviteTeamState } from "@/lib/invite-team-state";
 import {
   FIRST_INVITE_ROLES,
   INVITE_ROLE_LABELS,
