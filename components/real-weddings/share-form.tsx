@@ -333,25 +333,53 @@ export default function ShareWeddingForm({ userId }: { userId: string }) {
         </div>
       </fieldset>
 
-      <fieldset className="space-y-3 rounded-xl border border-brand/30 bg-brand/[0.06] p-5" disabled={busy}>
-        <legend className="px-1 text-sm font-semibold text-ink">Permission</legend>
-        {[
-          [consentCouple, setConsentCouple, "We're the couple, and we both agree to Bridal Team publishing our story and these photos on bridalteam.com and sharing it on social media."],
-          [consentPhotographer, setConsentPhotographer, "Our photographer has given permission to share these photos, credited to them."],
-          [consentPeople, setConsentPeople, "Everyone clearly shown in the photos is happy to appear on the site."],
-        ].map(([checked, set, text], i) => (
-          <label key={i} className="flex items-start gap-3 text-sm text-ink-soft">
-            <input
-              type="checkbox"
-              checked={checked as boolean}
-              onChange={(e) => (set as (v: boolean) => void)(e.target.checked)}
-              className="mt-0.5 h-4 w-4 flex-none accent-[var(--color-brand)]"
-            />
-            <span>{text as string}</span>
-          </label>
-        ))}
-        <p className="text-xs text-ink-soft/65">
-          We may lightly edit your story for length and spelling. You can ask us to take it down at any time.
+      <fieldset disabled={busy}>
+        <legend className="mb-2 text-lg font-medium text-ink">Permission</legend>
+        <p className={hint}>Tick all three so we can feature your story.</p>
+        <div className="mt-3 space-y-2">
+          {(
+            [
+              {
+                checked: consentCouple,
+                set: setConsentCouple,
+                title: "We both agree to share our story",
+                detail: "Bridal Team may publish it and these photos on bridalteam.com and its social media.",
+              },
+              {
+                checked: consentPhotographer,
+                set: setConsentPhotographer,
+                title: "Our photographer said yes",
+                detail: "They're happy for these photos to be shared, credited to them.",
+              },
+              {
+                checked: consentPeople,
+                set: setConsentPeople,
+                title: "Everyone pictured is OK with it",
+                detail: "Anyone clearly shown in the photos is happy to appear on the site.",
+              },
+            ] as const
+          ).map((c) => (
+            <label
+              key={c.title}
+              className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition-colors ${
+                c.checked ? "border-brand/50 bg-brand/[0.06]" : "border-stone-2 hover:border-brand/40"
+              }`}
+            >
+              <input
+                type="checkbox"
+                checked={c.checked}
+                onChange={(e) => c.set(e.target.checked)}
+                className="mt-0.5 h-4 w-4 flex-none accent-[var(--color-brand)]"
+              />
+              <span className="text-sm">
+                <span className="block font-semibold text-ink">{c.title}</span>
+                <span className="block text-ink-soft/75">{c.detail}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+        <p className={`${hint} mt-3`}>
+          We may lightly edit your story for length and spelling, and you can ask us to take it down at any time.
         </p>
       </fieldset>
 
