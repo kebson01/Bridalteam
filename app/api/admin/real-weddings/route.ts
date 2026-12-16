@@ -24,6 +24,8 @@ export const dynamic = "force-dynamic";
  *   POST { id, action: "accept", ... }    copy it into real_weddings (draft, or published)
  *   POST { id, action: "publish" }        publish the draft an earlier accept made
  *   POST { id, action: "decline", reason } decline it; the reason is shown to the couple
+ *   POST { id, action: "delete" }         remove it for good: the submission, the story made
+ *                                         from it (draft or published) and every photo copy
  *
  * Submitted photos sit in a private bucket. Accepting copies them into the
  * public real-weddings bucket under the story's slug; until then no URL to them
@@ -132,13 +134,15 @@ export async function POST(req: Request) {
   const id = typeof body.id === "string" && ID.test(body.id) ? body.id : "";
   const action = body.action;
   if (!id) return NextResponse.json({ error: "Missing submission." }, { status: 400 });
-  if (action !== "accept" && action !== "publish" && action !== "decline") {
+  if (action !== "accept" && action !== "publish" && action !== "decline" && action !== "delete") {
     return NextResponse.json({ error: "Unknown action." }, { status: 400 });
   }
 
   const row = await loadRow(admin, id);
   if (!row) return NextResponse.json({ error: "That submission no longer exists." }, { status: 404 });
   const reviewer = await adminUsername(admin, req);
+
+  if (action === "delete") return deleteSubmission(admin, row, reviewer);
 
   if (action === "decline") {
     if (row.status !== "pending") return NextResponse.json({ error: "Already reviewed." }, { status: 409 });
@@ -255,6 +259,68 @@ export async function POST(req: Request) {
 
   const emailed = publish ? await announce(row, slug) : false;
   return NextResponse.json({ ok: true, action, slug, published: publish, emailed });
+}
+
+/**
+ * Removes a submission and everything made from it: the story (draft or
+ * published, so this is also how a couple's take-down request is handled),
+ * its photos in the public bucket and the originals in the private one.
+ *
+ * Files go first. If storage fails, the rows are still there to show the
+ * admin what's left, and pressing Delete again finishes the job.
+ */
+async function deleteSubmission(admin: SupabaseClient, row: Row, reviewer: string) {
+  type Story = { id: string; slug: string; status: string };
+  let story: Story | null = null;
+  if (row.real_wedding_id) {
+    const { data } = await admin.from("real_weddings").select("id, slug, status").eq("id", row.real_wedding_id).maybeSingle();
+    story = (data as Story | null) ?? null;
+  }
+
+  if (story) {
+    // Accepting copies the photos to <slug>/01.webp, 02.jpg, …; take the whole folder.
+    const { data: files, error: listErr } = await admin.storage.from(PUBLIC_BUCKET).list(story.slug, { limit: 100 });
+    if (listErr) {
+      console.error("real wedding delete: list failed:", story.slug, listErr.message);
+      return NextResponse.json({ error: "Couldn't reach photo storage. Nothing was deleted." }, { status: 500 });
+    }
+    const paths = (files ?? []).map((f) => `${story.slug}/${f.name}`);
+    if (paths.length) {
+      const { error } = await admin.storage.from(PUBLIC_BUCKET).remove(paths);
+      if (error) {
+        console.error("real wedding delete: public photos failed:", story.slug, error.message);
+        return NextResponse.json({ error: "Couldn't delete the story's photos. Nothing else was deleted." }, { status: 500 });
+      }
+    }
+  }
+
+  const originals = row.photos.map((p) => p.path).filter(Boolean);
+  if (originals.length) {
+    const { error } = await admin.storage.from(SUBMISSION_BUCKET).remove(originals);
+    if (error) {
+      console.error("real wedding delete: originals failed:", row.id, error.message);
+      return NextResponse.json({ error: "Couldn't delete the original photos. Try again." }, { status: 500 });
+    }
+  }
+
+  if (story) {
+    const { error } = await admin.from("real_weddings").delete().eq("id", story.id);
+    if (error) {
+      console.error("real wedding delete: story row failed:", story.id, error.code, error.message);
+      return NextResponse.json({ error: "Photos are gone but the story couldn't be deleted. Try again." }, { status: 500 });
+    }
+  }
+
+  const { error } = await admin.from("real_wedding_submissions").delete().eq("id", row.id);
+  if (error) {
+    console.error("real wedding delete: submission row failed:", row.id, error.code, error.message);
+    return NextResponse.json({ error: "The story is gone but the submission couldn't be deleted. Try again." }, { status: 500 });
+  }
+
+  console.info(
+    `real wedding deleted by ${reviewer || "admin"}: ${row.couple_names}` + (story ? ` (/real-weddings/${story.slug}, ${story.status})` : ""),
+  );
+  return NextResponse.json({ ok: true, action: "delete", slug: story?.slug ?? null, was_published: story?.status === "published" });
 }
 
 /** Tells the couple their story is live. */
