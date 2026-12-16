@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
  * A small stand-in for the service-role client: query builders record their
  * filters and resolve to whatever the test queued for that table + operation.
  */
-type Op = "select" | "insert" | "update";
+type Op = "select" | "insert" | "update" | "delete";
 const results = new Map<string, unknown[]>();
 const calls: { table: string; op: Op; values?: unknown; filters: [string, unknown][] }[] = [];
 const queue = (table: string, op: Op, value: unknown) => results.set(`${table}:${op}`, [...(results.get(`${table}:${op}`) ?? []), value]);
@@ -26,6 +26,7 @@ function builder(table: string) {
   }
   b.insert = (v: unknown) => ((call.op = "insert"), (call.values = v), b);
   b.update = (v: unknown) => ((call.op = "update"), (call.values = v), b);
+  b.delete = () => ((call.op = "delete"), b);
   b.single = resolve;
   b.maybeSingle = resolve;
   b.then = (ok: (v: unknown) => unknown, bad: (e: unknown) => unknown) => resolve().then(ok, bad);
@@ -34,12 +35,16 @@ function builder(table: string) {
 
 const download = vi.fn();
 const upload = vi.fn();
+const list = vi.fn();
+const remove = vi.fn();
 const admin = {
   from: (t: string) => builder(t),
   storage: {
     from: (bucket: string) => ({
       download: (p: string) => download(bucket, p),
       upload: (p: string, f: unknown, o: unknown) => upload(bucket, p, f, o),
+      list: (folder: string, o: unknown) => list(bucket, folder, o),
+      remove: (paths: string[]) => remove(bucket, paths),
       getPublicUrl: (p: string) => ({ data: { publicUrl: `https://cdn.example/${bucket}/${p}` } }),
       createSignedUrls: async (paths: string[]) => ({ data: paths.map((p) => ({ path: p, signedUrl: `signed:${p}` })) }),
     }),
@@ -94,6 +99,8 @@ beforeEach(() => {
   calls.length = 0;
   download.mockReset().mockImplementation(async () => ({ data: new Blob(["x"], { type: "image/webp" }), error: null }));
   upload.mockReset().mockResolvedValue({ error: null });
+  list.mockReset().mockResolvedValue({ data: [{ name: "01.webp" }, { name: "02.jpg" }], error: null });
+  remove.mockReset().mockResolvedValue({ data: [], error: null });
   sendEmail.mockReset().mockResolvedValue({ sent: true });
   authorized = true;
 });
@@ -117,7 +124,7 @@ describe("/api/admin/real-weddings", () => {
 
   it("rejects unknown actions and ids", async () => {
     expect((await POST(post({ id: "nope", action: "accept" }))).status).toBe(400);
-    expect((await POST(post({ id: ID, action: "delete" }))).status).toBe(400);
+    expect((await POST(post({ id: ID, action: "archive" }))).status).toBe(400);
   });
 
   it("needs a reason to decline, then emails it to the couple", async () => {
@@ -176,5 +183,48 @@ describe("/api/admin/real-weddings", () => {
     const update = calls.find((c) => c.table === "real_weddings" && c.op === "update")!;
     expect(update.filters).toEqual(expect.arrayContaining([["id", STORY_ID], ["status", "draft"]]));
     expect(sendEmail.mock.calls[0][0].html).toContain("/real-weddings/ana-and-ben-miami-2024");
+  });
+
+  describe("delete", () => {
+    it("removes a pending submission and its original photos", async () => {
+      queue("real_wedding_submissions", "select", { data: row(), error: null });
+      const res = await POST(post({ id: ID, action: "delete" }));
+      expect(await res.json()).toEqual({ ok: true, action: "delete", slug: null, was_published: false });
+      expect(remove.mock.calls).toEqual([["real-wedding-submissions", [`${USER}/f/a.webp`, `${USER}/f/b.jpg`]]]);
+      expect(list).not.toHaveBeenCalled();
+      const del = calls.filter((c) => c.op === "delete");
+      expect(del.map((c) => [c.table, c.filters])).toEqual([["real_wedding_submissions", [["id", ID]]]]);
+      expect(sendEmail).not.toHaveBeenCalled();
+    });
+
+    it("also takes down the story made from it, and its public photos", async () => {
+      queue("real_wedding_submissions", "select", { data: row({ status: "accepted", real_wedding_id: STORY_ID }), error: null });
+      queue("real_weddings", "select", { data: { id: STORY_ID, slug: "ana-and-ben-miami-2024", status: "published" }, error: null });
+      const res = await POST(post({ id: ID, action: "delete" }));
+      expect(await res.json()).toEqual({ ok: true, action: "delete", slug: "ana-and-ben-miami-2024", was_published: true });
+      expect(list).toHaveBeenCalledWith("real-weddings", "ana-and-ben-miami-2024", { limit: 100 });
+      expect(remove.mock.calls[0]).toEqual(["real-weddings", ["ana-and-ben-miami-2024/01.webp", "ana-and-ben-miami-2024/02.jpg"]]);
+      expect(remove.mock.calls[1][0]).toBe("real-wedding-submissions");
+      const del = calls.filter((c) => c.op === "delete");
+      expect(del.map((c) => [c.table, c.filters])).toEqual([
+        ["real_weddings", [["id", STORY_ID]]],
+        ["real_wedding_submissions", [["id", ID]]],
+      ]);
+    });
+
+    it("deletes no rows if the photos can't be removed, so it can be retried", async () => {
+      queue("real_wedding_submissions", "select", { data: row(), error: null });
+      remove.mockResolvedValue({ data: null, error: { message: "storage down" } });
+      expect((await POST(post({ id: ID, action: "delete" }))).status).toBe(500);
+      expect(calls.filter((c) => c.op === "delete")).toEqual([]);
+    });
+
+    it("requires an admin and an existing submission", async () => {
+      authorized = false;
+      expect((await POST(post({ id: ID, action: "delete" }))).status).toBe(401);
+      authorized = true;
+      expect((await POST(post({ id: ID, action: "delete" }))).status).toBe(404);
+      expect(remove).not.toHaveBeenCalled();
+    });
   });
 });

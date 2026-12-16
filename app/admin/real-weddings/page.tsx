@@ -9,7 +9,9 @@ import type { AdminSubmission } from "@/app/api/admin/real-weddings/route";
 /**
  * Stories couples send in from /real-weddings/share. Nothing a couple sends is
  * public until it is accepted here: accepting copies the story and its photos
- * into Real Weddings, as a draft or straight to published.
+ * into Real Weddings, as a draft or straight to published. Delete removes a
+ * submission and anything made from it, which is also how a take-down request
+ * is handled.
  */
 
 type Draft = { slug: string; title: string; summary: string; story: string };
@@ -19,6 +21,7 @@ function SubmissionCard({ s, onDone }: { s: AdminSubmission; onDone: (msg: strin
   const [draft, setDraft] = useState<Draft>({ slug: s.suggested_slug, title: s.suggested_title, summary: "", story: s.story });
   const [reason, setReason] = useState("");
   const [declining, setDeclining] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -35,7 +38,13 @@ function SubmissionCard({ s, onDone }: { s: AdminSubmission; onDone: (msg: strin
       const out = await res.json();
       if (!res.ok) return setError(out.error ?? "That didn't work.");
       const mail = out.emailed ? " The couple has been emailed." : "";
-      if (out.action === "decline") onDone(`Declined ${s.couple_names}.${mail}`);
+      if (out.action === "delete") {
+        onDone(
+          `Deleted ${s.couple_names}` +
+            (out.slug ? `, including ${out.was_published ? "the published story at" : "the draft at"} /real-weddings/${out.slug}` : "") +
+            " and its photos.",
+        );
+      } else if (out.action === "decline") onDone(`Declined ${s.couple_names}.${mail}`);
       else if (out.action === "publish" || out.published) onDone(`Published /real-weddings/${out.slug}.${mail}`);
       else onDone(`Saved ${s.couple_names} as a draft at /real-weddings/${out.slug}. Publish it when it's ready.`);
     } catch {
@@ -151,6 +160,33 @@ function SubmissionCard({ s, onDone }: { s: AdminSubmission; onDone: (msg: strin
       )}
 
       {error && <Notice tone="error">{error}</Notice>}
+
+      <div className="border-t border-stone-2 pt-4">
+        {!confirmDelete ? (
+          <button className={btn.dangerQuiet} disabled={busy} onClick={() => setConfirmDelete(true)}>
+            Delete…
+          </button>
+        ) : (
+          <div className="space-y-3">
+            <Notice tone="warning">
+              {s.real_wedding?.status === "published"
+                ? `This takes the published story at /real-weddings/${s.real_wedding.slug} off the site and deletes it, the submission and every photo. It can't be undone.`
+                : s.real_wedding
+                  ? "This deletes the submission, its draft story and every photo. It can't be undone."
+                  : "This deletes the submission and its photos. It can't be undone."}{" "}
+              The couple isn&apos;t emailed.
+            </Notice>
+            <div className="flex gap-3">
+              <button className={btn.danger} disabled={busy} onClick={() => act({ action: "delete" })}>
+                {busy ? "Deleting…" : "Delete for good"}
+              </button>
+              <button className={btn.quiet} disabled={busy} onClick={() => setConfirmDelete(false)}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </Card>
   );
 }
