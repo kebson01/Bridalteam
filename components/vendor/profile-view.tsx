@@ -8,6 +8,7 @@ import VendorInquiryButton from "@/components/vendor/inquiry-button";
 import TrackView from "@/components/vendor/track-view";
 import VendorWebsiteLink from "@/components/vendor/website-link";
 import ShareButton from "@/components/vendor/share-button";
+import ClaimListingCta from "@/components/vendor/claim-listing-cta";
 import { CheckGlyph, HighlightGlyph, PinGlyph, StarGlyph } from "@/components/vendor/profile-icons";
 import { SITE_URL } from "@/lib/site";
 import { readSocialLinks } from "@/lib/social";
@@ -92,6 +93,7 @@ export default function VendorProfileView({
   reviews,
   ent,
   user,
+  claimOffer = null,
 }: {
   vendor: ProfileVendor;
   media: ProfileMedia[];
@@ -99,6 +101,8 @@ export default function VendorProfileView({
   reviews: VendorReview[];
   ent: Entitlements;
   user: { id: string; email?: string | null; user_metadata?: Record<string, unknown> } | null;
+  /** Set only on an unclaimed listing: shows the "Is this your business?" banner. */
+  claimOffer?: { maskedEmail: string | null } | null;
 }) {
   const id = vendor.org_id;
   const profileUrl = `${SITE_URL}/v/${vendor.org_id}`;
@@ -194,6 +198,14 @@ export default function VendorProfileView({
             <ShareButton url={profileUrl} title={vendor.business_name} />
           </div>
         </div>
+
+        {claimOffer && (
+          <ClaimListingCta
+            orgId={vendor.org_id}
+            businessName={vendor.business_name}
+            maskedEmail={claimOffer.maskedEmail}
+          />
+        )}
 
         <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="min-w-0">

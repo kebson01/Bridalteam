@@ -5,6 +5,7 @@ import VendorProfileView from "@/components/vendor/profile-view";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { listingHasOwner } from "@/lib/vendor-owner";
+import { getClaimOffer } from "@/lib/claim-link";
 import { SITE_URL } from "@/lib/site";
 import { hasIndexableContent } from "@/lib/vendor-content";
 import { entitlements, publicPlan, PUBLIC_PLAN_COLUMN } from "@/lib/tiers";
@@ -71,10 +72,14 @@ export default async function VendorPublicPage({ params }: { params: Promise<{ i
   if (!vendor) notFound();
 
   // Inquiries only on a listing someone can answer (lib/vendor-owner.ts).
+  // An unowned listing offers its owner a way to claim it instead.
+  const admin = supabaseAdmin();
+  const hasOwner = await listingHasOwner(admin, id);
   const planEnt = entitlements(plan);
-  const ent = planEnt.canReceiveInquiries && !(await listingHasOwner(supabaseAdmin(), id))
+  const ent = planEnt.canReceiveInquiries && !hasOwner
     ? { ...planEnt, canReceiveInquiries: false }
     : planEnt;
+  const claimOffer = hasOwner ? null : await getClaimOffer(admin, id);
 
   const supabase = await supabaseServer();
   const [
@@ -93,6 +98,7 @@ export default async function VendorPublicPage({ params }: { params: Promise<{ i
       reviews={reviews}
       ent={ent}
       user={user}
+      claimOffer={claimOffer}
     />
   );
 }
