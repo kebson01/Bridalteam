@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { momentsPool } from "./home-moments";
+import { momentsPool, rotationStep } from "./home-moments";
 
 const row = (image_url: string, title: string, media_type = "photo") => ({ image_url, title, media_type });
 
@@ -60,3 +60,24 @@ describe("momentsPool", () => {
   });
 });
 
+
+describe("rotationStep", () => {
+  it("gives every tile a turn each round and keeps about half on their own photo", () => {
+    const order = [3, 0, 10, 7, 1, 9, 5, 2, 8, 4, 6];
+    const away = new Set<number>();
+    const firstRound = new Set<number>();
+    for (let step = 0; step < 55; step++) {
+      const s = rotationStep(order, step);
+      if (s.home !== null) {
+        expect(away.has(s.home)).toBe(true);
+        away.delete(s.home);
+      }
+      expect(away.has(s.away)).toBe(false);
+      away.add(s.away);
+      if (step < order.length) firstRound.add(s.away);
+      expect(away.size).toBeLessThanOrEqual(6);
+      if (step >= 6) expect(away.size).toBe(6);
+    }
+    expect(firstRound.size).toBe(order.length);
+  });
+});

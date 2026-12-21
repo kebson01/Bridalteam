@@ -120,3 +120,15 @@ export function momentsPool(rows: FeedPhotoRow[], shown: Moment[] = []): Moment[
   }
   return pool;
 }
+
+/**
+ * Which tiles change at a given step of the mosaic's rotation. Tiles take turns
+ * in `order`: `away` swaps its own photo for a feed photo, and half a round
+ * later comes `home` to its own. So every tile changes once per round, and once
+ * going, about half of them show their own photo at any moment.
+ */
+export function rotationStep(order: number[], step: number): { away: number; home: number | null } {
+  const n = order.length;
+  const stay = Math.ceil(n / 2);
+  return { away: order[step % n], home: n > 1 && step >= stay ? order[(step - stay) % n] : null };
+}
