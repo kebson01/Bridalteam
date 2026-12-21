@@ -47,6 +47,11 @@ describe("momentsPool", () => {
     expect(pool.map((m) => m.caption)).toEqual(["White flowers and greenery cake"]);
   });
 
+  it("keeps the charter bus photos off even though they're people-free", () => {
+    const BUS = "https://yubcwyfhgxjnqydhgjit.supabase.co/storage/v1/object/public/vendor-media/x/4e37c74c-d1a7-4f15-9bd1-fc8c21bb6915.jpg";
+    expect(momentsPool([{ ...row(BUS, "Our Charter Bus Fleet"), has_people: false }])).toEqual([]);
+  });
+
   it("goes by the database's has_people when it's there", () => {
     const NEW = "https://yubcwyfhgxjnqydhgjit.supabase.co/storage/v1/object/public/vendor-media/x/new.jpg";
     const pool = momentsPool([

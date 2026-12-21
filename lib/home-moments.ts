@@ -73,6 +73,16 @@ const HOME_ALLOWED = [
 ];
 
 /**
+ * People-free photos the owner doesn't want on the homepage anyway. They stay
+ * on /inspiration and the vendor's listing. Matched like HOME_ALLOWED.
+ */
+const HOME_EXCLUDED = [
+  "4e37c74c-d1a7-4f15-9bd1-fc8c21bb6915.jpg", // Our Charter Bus Fleet
+  "2d8ea884-d0dc-453d-90a9-c0c13c027af9.png", // Our Charter Bus Fleet
+  "bdbdce3d-2f38-4303-a1ce-c032360adeaf.jpg", // Our Charter Bus Fleet
+];
+
+/**
  * Our own photos are stored in the feed with the production origin
  * (https://bridalteam.com/media/...). next/image only accepts that host as a
  * local path, and a local path also works on previews and in development.
@@ -98,6 +108,7 @@ function captionOf(title: string): Pick<Moment, "caption" | "where"> {
 /**
  * Feed rows → rotation pool. Keeps only people-free photos (has_people =
  * false, or on HOME_ALLOWED when the column is missing), and drops
+ * the ones on HOME_EXCLUDED,
  * videos (their posters are YouTube/Pexels stills from hosts next/image may
  * not allow, and a still of a video reads oddly in a photo mosaic), untitled
  * rows, and anything
@@ -114,6 +125,7 @@ export function momentsPool(rows: FeedPhotoRow[], shown: Moment[] = []): Moment[
     const peopleFree =
       r.has_people !== undefined ? r.has_people === false : HOME_ALLOWED.some((key) => src.includes(key));
     if (!peopleFree) continue;
+    if (HOME_EXCLUDED.some((key) => src.includes(key))) continue;
     if (seen.has(src)) continue;
     seen.add(src);
     pool.push({ src, ...captionOf(r.title) });
