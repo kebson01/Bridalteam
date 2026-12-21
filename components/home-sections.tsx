@@ -243,9 +243,9 @@ export function WholeTeam() {
  * where the wide ones take a full row. Changing the list means re-checking
  * that it still tiles.
  *
- * These are the opening set. After load, HomeMoments swaps one tile at a time
- * for a photo from the Inspiration feed (see lib/home-moments.ts); the spans
- * stay with the tile, so the mosaic keeps tiling whatever photo is in it.
+ * These are the opening set. After load, HomeMoments has every tile take turns
+ * between its own photo and one from the Inspiration feed (see
+ * lib/home-moments.ts); the spans stay with the tile, so the mosaic keeps tiling whatever photo is in it.
  */
 const ST_CHARLES = "St. Charles wedding · Boca Raton";
 const PAUL = "Paul wedding · Parkland";

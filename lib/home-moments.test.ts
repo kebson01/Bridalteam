@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { momentsPool } from "./home-moments";
+import { momentsPool, rotationStep } from "./home-moments";
 
 const row = (image_url: string, title: string, media_type = "photo") => ({ image_url, title, media_type });
 
@@ -47,6 +47,11 @@ describe("momentsPool", () => {
     expect(pool.map((m) => m.caption)).toEqual(["White flowers and greenery cake"]);
   });
 
+  it("keeps the charter bus photos off even though they're people-free", () => {
+    const BUS = "https://yubcwyfhgxjnqydhgjit.supabase.co/storage/v1/object/public/vendor-media/x/4e37c74c-d1a7-4f15-9bd1-fc8c21bb6915.jpg";
+    expect(momentsPool([{ ...row(BUS, "Our Charter Bus Fleet"), has_people: false }])).toEqual([]);
+  });
+
   it("goes by the database's has_people when it's there", () => {
     const NEW = "https://yubcwyfhgxjnqydhgjit.supabase.co/storage/v1/object/public/vendor-media/x/new.jpg";
     const pool = momentsPool([
@@ -60,3 +65,24 @@ describe("momentsPool", () => {
   });
 });
 
+
+describe("rotationStep", () => {
+  it("gives every tile a turn each round and keeps about half on their own photo", () => {
+    const order = [3, 0, 10, 7, 1, 9, 5, 2, 8, 4, 6];
+    const away = new Set<number>();
+    const firstRound = new Set<number>();
+    for (let step = 0; step < 55; step++) {
+      const s = rotationStep(order, step);
+      if (s.home !== null) {
+        expect(away.has(s.home)).toBe(true);
+        away.delete(s.home);
+      }
+      expect(away.has(s.away)).toBe(false);
+      away.add(s.away);
+      if (step < order.length) firstRound.add(s.away);
+      expect(away.size).toBeLessThanOrEqual(6);
+      if (step >= 6) expect(away.size).toBe(6);
+    }
+    expect(firstRound.size).toBe(order.length);
+  });
+});
