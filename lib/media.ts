@@ -60,3 +60,6 @@ export function videoEmbedUrl(url: string | null | undefined): string | null {
   const vimeo = url?.match(/^https:\/\/(?:www\.)?vimeo\.com\/(\d+)/);
   return vimeo ? `https://player.vimeo.com/video/${vimeo[1]}` : null;
 }
+
+/** Longest title a gallery item can have. */
+export const MEDIA_TITLE_MAX = 160;

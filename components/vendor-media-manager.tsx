@@ -1,9 +1,9 @@
 "use client";
 
 import { useActionState, useRef, useState, useTransition } from "react";
-import { addVendorMedia, deleteVendorMedia, type MediaState } from "@/app/vendor/actions";
+import { addVendorMedia, deleteVendorMedia, updateVendorMediaTitle, type MediaState } from "@/app/vendor/actions";
 import { supabaseBrowser } from "@/lib/supabase/browser";
-import { posterFor } from "@/lib/media";
+import { MEDIA_TITLE_MAX, posterFor } from "@/lib/media";
 import { MediaPlaceholder } from "@/components/inspiration-gallery";
 
 export interface VendorMedia {
@@ -123,7 +123,7 @@ export default function VendorMediaManager({
           <input type="hidden" name="media_type" value={type} />
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <input name="title" required placeholder="Title (e.g. Sarah & Tom's first dance)" disabled={pending} className={INPUT} />
+            <input name="title" required maxLength={MEDIA_TITLE_MAX} placeholder="Title (e.g. Sarah & Tom's first dance)" disabled={pending} className={INPUT} />
             <input name="theme" placeholder="Theme (optional)" disabled={pending} className={INPUT} />
           </div>
 
@@ -202,20 +202,11 @@ export default function VendorMediaManager({
                     {m.media_type}
                   </span>
                 </div>
-                <figcaption className="flex items-center justify-between gap-2 p-3">
-                  <span className="truncate text-sm text-ink">{m.title}</span>
-                  <button
-                    type="button"
-                    onClick={() => startDelete(() => deleteVendorMedia(m.id))}
-                    disabled={delPending}
-                    aria-label={`Remove ${m.title}`}
-                    className="flex-none text-ink-soft/40 hover:text-red-600 disabled:opacity-40"
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                      <path d="M18 6 6 18M6 6l12 12" />
-                    </svg>
-                  </button>
-                </figcaption>
+                <MediaCaption
+                  item={m}
+                  onDelete={() => startDelete(() => deleteVendorMedia(m.id))}
+                  deleting={delPending}
+                />
               </figure>
               );
             })}
@@ -223,5 +214,110 @@ export default function VendorMediaManager({
         </div>
       )}
     </div>
+  );
+}
+
+/** A gallery item's title, with its edit and remove buttons. */
+function MediaCaption({
+  item,
+  onDelete,
+  deleting,
+}: {
+  item: VendorMedia;
+  onDelete: () => void;
+  deleting: boolean;
+}) {
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(item.title);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, startSave] = useTransition();
+
+  function save() {
+    const title = draft.trim();
+    if (title === item.title) return setEditing(false);
+    setError(null);
+    startSave(async () => {
+      try {
+        const res = await updateVendorMediaTitle(item.id, title);
+        if (res.error) setError(res.error);
+        else setEditing(false);
+      } catch {
+        setError("Couldn't save the title. Please try again.");
+      }
+    });
+  }
+
+  if (editing) {
+    return (
+      <figcaption className="p-3">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            save();
+          }}
+        >
+          <input
+            autoFocus
+            required
+            aria-label="Title"
+            value={draft}
+            maxLength={MEDIA_TITLE_MAX}
+            disabled={saving}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => e.key === "Escape" && setEditing(false)}
+            className={INPUT}
+          />
+          {error && <p role="alert" className="mt-2 text-xs text-red-600">{error}</p>}
+          <div className="mt-2 flex gap-2">
+            <button
+              type="submit"
+              disabled={saving || !draft.trim()}
+              className="rounded-full bg-brand px-4 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+            >
+              {saving ? "Saving…" : "Save"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setEditing(false)}
+              disabled={saving}
+              className="rounded-full border border-stone-2 px-4 py-1.5 text-xs text-ink-soft hover:border-brand disabled:opacity-60"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </figcaption>
+    );
+  }
+
+  return (
+    <figcaption className="flex items-center justify-between gap-2 p-3">
+      <span className="truncate text-sm text-ink">{item.title}</span>
+      <span className="flex flex-none items-center gap-3">
+        <button
+          type="button"
+          onClick={() => {
+            setDraft(item.title);
+            setError(null);
+            setEditing(true);
+          }}
+          aria-label={`Edit title: ${item.title}`}
+          className="text-xs font-semibold text-brand-text hover:underline"
+        >
+          Edit title
+        </button>
+        <button
+          type="button"
+          onClick={onDelete}
+          disabled={deleting}
+          aria-label={`Remove ${item.title}`}
+          className="text-ink-soft/40 hover:text-red-600 disabled:opacity-40"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </span>
+    </figcaption>
   );
 }
