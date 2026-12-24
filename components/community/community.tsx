@@ -5,6 +5,7 @@ import { supabaseBrowser } from "@/lib/supabase/browser";
 import { downscaleImage } from "@/lib/image";
 import Link from "next/link";
 import PostComments from "@/components/community/post-comments";
+import EditText, { EditButton } from "@/components/edit-text";
 import { shortDate } from "@/lib/dates";
 import {
   createPost,
@@ -16,6 +17,7 @@ import {
   togglePostLike,
   toggleEventRsvp,
   toggleSavePost,
+  updatePost,
   votePoll,
   type AppEvent,
   type FeedPost,
@@ -105,6 +107,7 @@ export default function Community({
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Track which posts have their replies expanded.
+  const [editingPost, setEditingPost] = useState<string | null>(null);
   const [openComments, setOpenComments] = useState<Set<string>>(new Set());
 
   // Upcoming events (right rail — view + RSVP; creating events lives on the Dashboard)
@@ -303,6 +306,13 @@ export default function Community({
       }),
     );
     votePoll(post.id, optionId);
+  }
+
+  async function savePost(id: string, body: string): Promise<string | null> {
+    const res = await updatePost(id, body);
+    if (!res.ok) return res.error ?? "Couldn’t save that change.";
+    setFeed((f) => f.map((p) => (p.id === id ? { ...p, body: body || null } : p)));
+    return null;
   }
 
   function removePost(id: string) {
@@ -740,6 +750,9 @@ export default function Community({
                       </div>
                       <p className="text-xs text-ink-soft/50">{timeAgo(p.created_at)}</p>
                     </div>
+                    {p.author_id === viewer.id && editingPost !== p.id && (
+                      <EditButton what="post" onClick={() => setEditingPost(p.id)} />
+                    )}
                     {p.author_id === viewer.id && (
                       <button
                         type="button"
@@ -754,7 +767,19 @@ export default function Community({
                     )}
                   </div>
 
-                  {p.body && <p className="mt-3 whitespace-pre-wrap text-[14.5px] leading-relaxed text-ink">{p.body}</p>}
+                  {editingPost === p.id ? (
+                    <div className="mt-3">
+                      <EditText
+                        fields={[
+                          { name: "body", label: "Your post", value: p.body ?? "", max: 3000, multiline: true, required: !p.image_url },
+                        ]}
+                        onSave={(v) => savePost(p.id, v.body)}
+                        onClose={() => setEditingPost(null)}
+                      />
+                    </div>
+                  ) : (
+                    p.body && <p className="mt-3 whitespace-pre-wrap text-[14.5px] leading-relaxed text-ink">{p.body}</p>
+                  )}
 
                   {p.poll && (
                     <div className="mt-3 flex flex-col gap-2">

@@ -4,9 +4,11 @@ import { useEffect, useState, useTransition } from "react";
 import {
   addComment,
   deleteComment,
+  updateComment,
   listComments,
   type InspirationComment,
 } from "@/app/inspiration/actions";
+import EditText, { EditButton } from "@/components/edit-text";
 
 /**
  * Comments thread for a piece of inspiration, shown in the lightbox. Loads on
@@ -26,6 +28,7 @@ export default function InspirationComments({
 }) {
   const [comments, setComments] = useState<InspirationComment[]>([]);
   const [loading, setLoading] = useState(true);
+  const [editing, setEditing] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [pending, startTransition] = useTransition();
 
@@ -93,11 +96,27 @@ export default function InspirationComments({
                 </span>
               )}
               <div className="min-w-0 flex-1">
-                <p className="text-sm text-ink">
-                  <span className="font-semibold">{c.author_name}</span>{" "}
-                  <span className="text-ink-soft/85">{c.body}</span>
-                </p>
+                {editing === c.id ? (
+                  <EditText
+                    fields={[{ name: "body", label: "Your comment", value: c.body, max: 1000, required: true }]}
+                    onSave={async (v) => {
+                      const res = await updateComment(c.id, v.body);
+                      if (!res.ok) return res.error ?? "Couldn’t save that change.";
+                      setComments((cs) => cs.map((x) => (x.id === c.id ? { ...x, body: v.body } : x)));
+                      return null;
+                    }}
+                    onClose={() => setEditing(null)}
+                  />
+                ) : (
+                  <p className="text-sm text-ink">
+                    <span className="font-semibold">{c.author_name}</span>{" "}
+                    <span className="text-ink-soft/85">{c.body}</span>
+                  </p>
+                )}
               </div>
+              {userId && c.user_id === userId && editing !== c.id && (
+                <EditButton what="comment" onClick={() => setEditing(c.id)} disabled={pending} />
+              )}
               {userId && c.user_id === userId && (
                 <button
                   type="button"

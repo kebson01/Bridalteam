@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { stripe } from "@/lib/stripe";
-import { youtubePoster } from "@/lib/media";
+import { MEDIA_TITLE_MAX, youtubePoster } from "@/lib/media";
 import { moderateImage } from "@/lib/moderation";
 import { recordPeopleCheck } from "@/lib/people-check";
 import { entitlements, effectivePlan, PLAN_COLUMNS, type PlanSource } from "@/lib/tiers";
@@ -91,7 +91,7 @@ export async function addVendorMedia(
 ): Promise<MediaState> {
   const orgId = String(formData.get("org_id") ?? "");
   const mediaType = String(formData.get("media_type") ?? "");
-  const title = str(formData.get("title"), 160);
+  const title = str(formData.get("title"), MEDIA_TITLE_MAX);
   const url = str(formData.get("url"), 500);
   const theme = str(formData.get("theme"), 60);
 
@@ -196,6 +196,35 @@ export async function addVendorMedia(
 
   revalidatePath("/vendor");
   return { error: null, added: true };
+}
+
+/**
+ * Changes a gallery item's title and theme. RLS ("Vendors update their media")
+ * limits this to the vendor's own items; anything else matches no row, which is
+ * reported as an error rather than a silent success.
+ */
+export async function updateVendorMedia(
+  imageId: string,
+  newTitle: string,
+  newTheme: string,
+): Promise<{ error: string | null }> {
+  const title = str(newTitle, MEDIA_TITLE_MAX);
+  if (!imageId) return { error: "Missing item." };
+  if (!title) return { error: "Give it a title." };
+
+  const supabase = await supabaseServer();
+  const { data, error } = await supabase
+    .from("inspiration_images")
+    .update({ title, theme: str(newTheme, 60) })
+    .eq("id", imageId)
+    .select("id");
+  if (error || !data?.length) {
+    if (error) console.error("updateVendorMedia failed:", error.code, error.message);
+    return { error: "Couldn’t save that change. Please try again." };
+  }
+
+  revalidatePath("/vendor");
+  return { error: null };
 }
 
 export async function deleteVendorMedia(imageId: string) {

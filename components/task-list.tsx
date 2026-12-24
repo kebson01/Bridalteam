@@ -1,4 +1,5 @@
 import { toggleTask, addTask, deleteTask } from "@/app/w/[id]/actions";
+import TaskText from "@/components/task-text";
 import { shortDate } from "@/lib/dates";
 
 export interface TaskRow {
@@ -59,11 +60,7 @@ function Task({ task, weddingId }: { task: TaskRow; weddingId: string }) {
         </button>
       </form>
 
-      <span className={`flex-1 text-sm ${done ? "text-ink-soft/50 line-through" : "text-ink"}`}>
-        {task.title}
-      </span>
-
-      {due && <span className={`text-xs ${due.tone}`}>{due.text}</span>}
+      <TaskText task={task} weddingId={weddingId} due={due} />
 
       <form action={deleteTask} className="flex">
         <input type="hidden" name="id" value={task.id} />

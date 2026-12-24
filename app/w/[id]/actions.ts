@@ -87,6 +87,28 @@ export async function addTask(formData: FormData) {
   refreshPlan(weddingId);
 }
 
+/** Rewords a task or moves its due date. */
+export async function updateTask(
+  weddingId: string,
+  id: string,
+  title: string,
+  dueDate: string,
+): Promise<{ ok: boolean; error?: string }> {
+  const clean = title.trim().slice(0, 300);
+  if (!clean) return { ok: false, error: "Give the task a name." };
+  if (dueDate && !/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) return { ok: false, error: "That date doesn’t look right." };
+
+  const supabase = await supabaseServer();
+  const { data, error } = await supabase.from("tasks").update({ title: clean, due_date: dueDate || null }).eq("id", id).select("id");
+  // No row back means RLS refused it, which isn't an error on its own.
+  if (error || !data?.length) {
+    if (error) console.error("updateTask failed:", error.code, error.message);
+    return { ok: false, error: "Couldn’t save that change. Please try again." };
+  }
+  refreshPlan(weddingId);
+  return { ok: true };
+}
+
 export async function deleteTask(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   const weddingId = String(formData.get("wedding_id") ?? "");

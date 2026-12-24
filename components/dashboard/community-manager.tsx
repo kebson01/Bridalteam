@@ -8,10 +8,13 @@ import {
   createGroup,
   deleteEvent,
   joinGroup,
+  renameGroup,
+  updateEvent,
   type AppEvent,
   type PostGroup,
 } from "@/app/community/actions";
 import { GROUP_PRESETS } from "@/lib/community";
+import EditText, { EditButton } from "@/components/edit-text";
 import { shortDate } from "@/lib/dates";
 
 function eventWhen(iso: string): string {
@@ -49,6 +52,9 @@ export default function CommunityManager({
   const [groupMsg, setGroupMsg] = useState<string | null>(null);
   const [groupBusy, startGroup] = useTransition();
   const [manageGroup, setManageGroup] = useState<string | null>(null);
+
+  // The group or event whose text is being edited
+  const [editing, setEditing] = useState<string | null>(null);
 
   // Create event
   const [evTitle, setEvTitle] = useState("");
@@ -224,13 +230,26 @@ export default function CommunityManager({
           <div className="mt-2 space-y-2">
             {groups.map((g) => (
               <div key={g.id} className="rounded-xl border border-stone-2 p-3">
+                {editing === g.id ? (
+                  <EditText
+                    fields={[{ name: "name", label: "Group name", value: g.name, max: 60, required: true }]}
+                    onSave={async (v) => {
+                      const res = await renameGroup(g.id, v.name);
+                      if (!res.ok) return res.error ?? "Couldn’t save that change.";
+                      setGroups((list) => list.map((x) => (x.id === g.id ? { ...x, name: v.name } : x)));
+                      return null;
+                    }}
+                    onClose={() => setEditing(null)}
+                  />
+                ) : (
                 <div className="flex items-center justify-between gap-2">
-                  <span className="min-w-0">
+                  <span className="min-w-0 flex-1">
                     <b className="block truncate text-sm text-ink">{g.name}</b>
                     <small className="text-[11.5px] text-ink-soft/60">
                       {g.is_public ? "Discoverable" : "Private"} · code {g.join_code}
                     </small>
                   </span>
+                  {g.owner_id === viewerId && <EditButton what={g.name} onClick={() => setEditing(g.id)} />}
                   <button
                     type="button"
                     onClick={() => setManageGroup((m) => (m === g.id ? null : g.id))}
@@ -239,6 +258,7 @@ export default function CommunityManager({
                     {manageGroup === g.id ? "Hide" : "Manage members"}
                   </button>
                 </div>
+                )}
                 {manageGroup === g.id && (
                   <div className="mt-3">
                     <GroupMembers group={g} viewerId={viewerId} onLeft={handleLeft} />
@@ -294,7 +314,25 @@ export default function CommunityManager({
           <div className="mt-2 space-y-2">
             {events.map((ev) => (
               <div key={ev.id} className="flex items-start justify-between gap-2 rounded-xl border border-stone-2 p-3">
-                <span className="min-w-0">
+                {editing === ev.id ? (
+                  <EditText
+                    fields={[
+                      { name: "title", label: "Event name", value: ev.title, max: 120, required: true },
+                      { name: "location", label: "Location (optional)", value: ev.location ?? "", max: 120 },
+                    ]}
+                    onSave={async (v) => {
+                      const res = await updateEvent(ev.id, v.title, v.location);
+                      if (!res.ok) return res.error ?? "Couldn’t save that change.";
+                      setEvents((list) =>
+                        list.map((x) => (x.id === ev.id ? { ...x, title: v.title, location: v.location || null } : x)),
+                      );
+                      return null;
+                    }}
+                    onClose={() => setEditing(null)}
+                  />
+                ) : (
+                <>
+                <span className="min-w-0 flex-1">
                   <b className="block truncate text-sm text-ink">{ev.title}</b>
                   <small className="block text-[11.5px] text-brand-text">
                     {eventWhen(ev.starts_at)}
@@ -302,6 +340,7 @@ export default function CommunityManager({
                   </small>
                   <small className="text-[11.5px] text-ink-soft/60">{ev.going_count} going</small>
                 </span>
+                <EditButton what={ev.title} onClick={() => setEditing(ev.id)} />
                 <button
                   type="button"
                   onClick={() => removeEvent(ev.id)}
@@ -312,6 +351,8 @@ export default function CommunityManager({
                     <path d="M18 6 6 18M6 6l12 12" />
                   </svg>
                 </button>
+                </>
+                )}
               </div>
             ))}
           </div>

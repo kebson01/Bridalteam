@@ -1,15 +1,17 @@
 "use client";
 
 import { useActionState, useRef, useState, useTransition } from "react";
-import { addVendorMedia, deleteVendorMedia, type MediaState } from "@/app/vendor/actions";
+import { addVendorMedia, deleteVendorMedia, updateVendorMedia, type MediaState } from "@/app/vendor/actions";
 import { supabaseBrowser } from "@/lib/supabase/browser";
-import { posterFor } from "@/lib/media";
+import { MEDIA_TITLE_MAX, posterFor } from "@/lib/media";
+import EditText, { EditButton } from "@/components/edit-text";
 import { MediaPlaceholder } from "@/components/inspiration-gallery";
 
 export interface VendorMedia {
   id: string;
   image_url: string;
   title: string;
+  theme: string | null;
   media_type: string;
   like_count: number;
 }
@@ -123,7 +125,7 @@ export default function VendorMediaManager({
           <input type="hidden" name="media_type" value={type} />
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <input name="title" required placeholder="Title (e.g. Sarah & Tom's first dance)" disabled={pending} className={INPUT} />
+            <input name="title" required maxLength={MEDIA_TITLE_MAX} placeholder="Title (e.g. Sarah & Tom's first dance)" disabled={pending} className={INPUT} />
             <input name="theme" placeholder="Theme (optional)" disabled={pending} className={INPUT} />
           </div>
 
@@ -202,20 +204,11 @@ export default function VendorMediaManager({
                     {m.media_type}
                   </span>
                 </div>
-                <figcaption className="flex items-center justify-between gap-2 p-3">
-                  <span className="truncate text-sm text-ink">{m.title}</span>
-                  <button
-                    type="button"
-                    onClick={() => startDelete(() => deleteVendorMedia(m.id))}
-                    disabled={delPending}
-                    aria-label={`Remove ${m.title}`}
-                    className="flex-none text-ink-soft/40 hover:text-red-600 disabled:opacity-40"
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                      <path d="M18 6 6 18M6 6l12 12" />
-                    </svg>
-                  </button>
-                </figcaption>
+                <MediaCaption
+                  item={m}
+                  onDelete={() => startDelete(() => deleteVendorMedia(m.id))}
+                  deleting={delPending}
+                />
               </figure>
               );
             })}
@@ -223,5 +216,53 @@ export default function VendorMediaManager({
         </div>
       )}
     </div>
+  );
+}
+
+/** A gallery item's title, with its edit and remove buttons. */
+function MediaCaption({
+  item,
+  onDelete,
+  deleting,
+}: {
+  item: VendorMedia;
+  onDelete: () => void;
+  deleting: boolean;
+}) {
+  const [editing, setEditing] = useState(false);
+
+  if (editing) {
+    return (
+      <figcaption className="p-3">
+        <EditText
+          fields={[
+            { name: "title", label: "Title", value: item.title, max: MEDIA_TITLE_MAX, required: true },
+            { name: "theme", label: "Theme (optional)", value: item.theme ?? "", max: 60 },
+          ]}
+          onSave={async (v) => (await updateVendorMedia(item.id, v.title, v.theme)).error}
+          onClose={() => setEditing(false)}
+        />
+      </figcaption>
+    );
+  }
+
+  return (
+    <figcaption className="flex items-center justify-between gap-2 p-3">
+      <span className="truncate text-sm text-ink">{item.title}</span>
+      <span className="flex flex-none items-center gap-3">
+        <EditButton what={item.title} onClick={() => setEditing(true)} />
+        <button
+          type="button"
+          onClick={onDelete}
+          disabled={deleting}
+          aria-label={`Remove ${item.title}`}
+          className="text-ink-soft/40 hover:text-red-600 disabled:opacity-40"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </span>
+    </figcaption>
   );
 }
