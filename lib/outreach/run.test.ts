@@ -144,6 +144,34 @@ describe("runOutreach", () => {
     expect(send).toHaveBeenCalledTimes(3);
   });
 
+  it("swaps in the website wording for vendors checked to have no website, without sending more emails", async () => {
+    // 1: checked, no site. 2: checked, but a site was added since. 3: not checked.
+    for (const n of [1, 2, 3]) {
+      listing(n);
+      tables.vendor_outreach.push({ org_id: org(n), email: `v${n}@ex.com`, status: "sent", first_sent_at: "2026-11-02T15:00:00Z", final_allowed: false, pitch_website: n !== 3 });
+      tables.outreach_events.push({ kind: "sent_first", created_at: "2026-11-02T15:00:00Z" });
+    }
+    tables.vendor_profiles[1].website = "https://vendor2.example";
+    const db = fakeDb(tables);
+    const run = (day: string, offerPro = true) =>
+      runOutreach({ db, config: { ...config, offerPro }, now: new Date(`${day}T15:00:00Z`), send, acceptsMail: async () => true }, false);
+    const subject = (n: number) => sent.filter((m) => m.to === `v${n}@ex.com`).map((m) => m.email.subject);
+
+    await run("2026-11-10");
+    await run("2026-11-25");
+    await run("2026-12-20");
+    expect(subject(1)).toEqual(["A free website for Vendor 1", "Last note: a free website for Vendor 1"]);
+    expect(subject(2)).toEqual(["Following up: Vendor 2 on Bridal Team", "Last note: Vendor 2 on Bridal Team"]);
+    expect(subject(3)).toEqual(["Following up: Vendor 3 on Bridal Team", "Last note: Vendor 3 on Bridal Team"]);
+  });
+
+  it("keeps the standard wording when the campaign isn't giving Pro away, since a website needs it", async () => {
+    listing(1);
+    tables.vendor_outreach.push({ org_id: org(1), email: "v1@ex.com", status: "sent", first_sent_at: "2026-11-02T15:00:00Z", final_allowed: false, pitch_website: true });
+    await runOutreach({ db: fakeDb(tables), config, now: new Date("2026-11-10T15:00:00Z"), send, acceptsMail: async () => true }, false);
+    expect(sent[0].email.subject).toMatch(/^Following up/);
+  });
+
   it("never sends a final note to a vendor whose follow-up said it was the last email", async () => {
     listing(1);
     // A follow-up sent before the final note existed: final_allowed stays false.
