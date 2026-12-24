@@ -70,6 +70,28 @@ export async function updateBudgetItem(
   revalidatePath(`/w/${weddingId}/budget`);
 }
 
+/** Renames a line item or moves it to another category. */
+export async function renameBudgetItem(
+  weddingId: string,
+  id: string,
+  category: string,
+  label: string,
+): Promise<{ ok: boolean; error?: string }> {
+  const cat = category.trim().slice(0, 80);
+  const name = label.trim().slice(0, 120);
+  if (!cat || !name) return { ok: false, error: "Add a name and a category." };
+
+  const supabase = await supabaseServer();
+  const { data, error } = await supabase.from("budget_items").update({ category: cat, label: name }).eq("id", id).select("id");
+  // No row back means RLS refused it, which isn't an error on its own.
+  if (error || !data?.length) {
+    if (error) console.error("renameBudgetItem failed:", error.code, error.message);
+    return { ok: false, error: "Couldn’t save that change. Please try again." };
+  }
+  revalidatePath(`/w/${weddingId}/budget`);
+  return { ok: true };
+}
+
 export async function deleteBudgetItem(id: string, weddingId: string) {
   if (!id || !weddingId) return;
   const supabase = await supabaseServer();

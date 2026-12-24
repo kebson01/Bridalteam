@@ -132,6 +132,21 @@ export async function addComment(imageId: string, body: string): Promise<Comment
   return { ok: true, comment: data as InspirationComment };
 }
 
+/** Rewords a comment (RLS allows only the author). */
+export async function updateComment(commentId: string, body: string): Promise<{ ok: boolean; error?: string }> {
+  const text = body?.trim().slice(0, 1000);
+  if (!commentId || !text) return { ok: false, error: "Write something first." };
+
+  const supabase = await supabaseServer();
+  const { data, error } = await supabase.from("inspiration_comments").update({ body: text }).eq("id", commentId).select("id");
+  // No row back means RLS refused it, which isn't an error on its own.
+  if (error || !data?.length) {
+    if (error) console.error("updateComment failed:", error.code, error.message);
+    return { ok: false, error: "Couldn’t save that change. Please try again." };
+  }
+  return { ok: true };
+}
+
 /** Deletes a comment (RLS allows only the author). */
 export async function deleteComment(commentId: string): Promise<{ ok: boolean }> {
   if (!commentId) return { ok: false };

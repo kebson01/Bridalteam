@@ -448,6 +448,27 @@ export async function addMenuOption(
   return { ok: true };
 }
 
+/** Renames a dish. Guests who chose it keep it, since they’re linked by id. */
+export async function updateMenuOption(
+  weddingId: string,
+  optionId: string,
+  name: string,
+  description: string,
+): Promise<{ ok: boolean; error?: string }> {
+  const clean = name.trim().slice(0, 120);
+  if (!clean) return { ok: false, error: "Give the dish a name." };
+
+  const supabase = await supabaseServer();
+  const { data, error } = await supabase.from("wedding_menu_options").update({ name: clean, description: description.trim().slice(0, 300) || null }).eq("id", optionId).select("id");
+  // No row back means RLS refused it, which isn't an error on its own.
+  if (error || !data?.length) {
+    if (error) console.error("updateMenuOption failed:", error.code, error.message);
+    return { ok: false, error: "Couldn’t save that change. Please try again." };
+  }
+  revalidatePath(`/w/${weddingId}/guests`);
+  return { ok: true };
+}
+
 /**
  * Removes a dish.
  *

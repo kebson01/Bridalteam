@@ -5,17 +5,17 @@ const updateTitle = vi.fn();
 vi.mock("@/app/vendor/actions", () => ({
   addVendorMedia: vi.fn(),
   deleteVendorMedia: vi.fn(),
-  updateVendorMediaTitle: (...args: unknown[]) => updateTitle(...args),
+  updateVendorMedia: (...args: unknown[]) => updateTitle(...args),
 }));
 vi.mock("@/lib/supabase/browser", () => ({ supabaseBrowser: vi.fn() }));
 
 import VendorMediaManager from "./vendor-media-manager";
 
-const item = { id: "m1", image_url: "/a.jpg", title: "Spring Wediding", media_type: "photo", like_count: 0 };
+const item = { id: "m1", image_url: "/a.jpg", title: "Spring Wediding", theme: null, media_type: "photo", like_count: 0 };
 
 function openEditor() {
   render(<VendorMediaManager orgId="o1" media={[item]} inFeed galleryLimit={null} />);
-  fireEvent.click(screen.getByRole("button", { name: "Edit title: Spring Wediding" }));
+  fireEvent.click(screen.getByRole("button", { name: "Edit Spring Wediding" }));
   return screen.getByRole("textbox", { name: "Title" }) as HTMLInputElement;
 }
 
@@ -30,11 +30,11 @@ describe("editing a gallery title", () => {
     fireEvent.change(input, { target: { value: " Spring Wedding " } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     await waitFor(() => expect(screen.queryByRole("textbox", { name: "Title" })).toBeNull());
-    expect(updateTitle).toHaveBeenCalledWith("m1", "Spring Wedding");
+    expect(updateTitle).toHaveBeenCalledWith("m1", "Spring Wedding", "");
   });
 
   it("keeps the editor open and shows the error when saving fails", async () => {
-    updateTitle.mockResolvedValue({ error: "Couldn't save the title. Please try again." });
+    updateTitle.mockResolvedValue({ error: "Couldn't save that. Please try again." });
     const input = openEditor();
     fireEvent.change(input, { target: { value: "New" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
@@ -46,7 +46,7 @@ describe("editing a gallery title", () => {
     const input = openEditor();
     fireEvent.change(input, { target: { value: "Nope" } });
     fireEvent.keyDown(input, { key: "Escape" });
-    fireEvent.click(screen.getByRole("button", { name: /Edit title/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Edit / }));
     expect((screen.getByRole("textbox", { name: "Title" }) as HTMLInputElement).value).toBe("Spring Wediding");
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     expect(updateTitle).not.toHaveBeenCalled();

@@ -1,15 +1,17 @@
 "use client";
 
 import { useActionState, useRef, useState, useTransition } from "react";
-import { addVendorMedia, deleteVendorMedia, updateVendorMediaTitle, type MediaState } from "@/app/vendor/actions";
+import { addVendorMedia, deleteVendorMedia, updateVendorMedia, type MediaState } from "@/app/vendor/actions";
 import { supabaseBrowser } from "@/lib/supabase/browser";
 import { MEDIA_TITLE_MAX, posterFor } from "@/lib/media";
+import EditText, { EditButton } from "@/components/edit-text";
 import { MediaPlaceholder } from "@/components/inspiration-gallery";
 
 export interface VendorMedia {
   id: string;
   image_url: string;
   title: string;
+  theme: string | null;
   media_type: string;
   like_count: number;
 }
@@ -228,64 +230,18 @@ function MediaCaption({
   deleting: boolean;
 }) {
   const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState(item.title);
-  const [error, setError] = useState<string | null>(null);
-  const [saving, startSave] = useTransition();
-
-  function save() {
-    const title = draft.trim();
-    if (title === item.title) return setEditing(false);
-    setError(null);
-    startSave(async () => {
-      try {
-        const res = await updateVendorMediaTitle(item.id, title);
-        if (res.error) setError(res.error);
-        else setEditing(false);
-      } catch {
-        setError("Couldn't save the title. Please try again.");
-      }
-    });
-  }
 
   if (editing) {
     return (
       <figcaption className="p-3">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            save();
-          }}
-        >
-          <input
-            autoFocus
-            required
-            aria-label="Title"
-            value={draft}
-            maxLength={MEDIA_TITLE_MAX}
-            disabled={saving}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => e.key === "Escape" && setEditing(false)}
-            className={INPUT}
-          />
-          {error && <p role="alert" className="mt-2 text-xs text-red-600">{error}</p>}
-          <div className="mt-2 flex gap-2">
-            <button
-              type="submit"
-              disabled={saving || !draft.trim()}
-              className="rounded-full bg-brand px-4 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
-            >
-              {saving ? "Saving…" : "Save"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setEditing(false)}
-              disabled={saving}
-              className="rounded-full border border-stone-2 px-4 py-1.5 text-xs text-ink-soft hover:border-brand disabled:opacity-60"
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
+        <EditText
+          fields={[
+            { name: "title", label: "Title", value: item.title, max: MEDIA_TITLE_MAX, required: true },
+            { name: "theme", label: "Theme (optional)", value: item.theme ?? "", max: 60 },
+          ]}
+          onSave={async (v) => (await updateVendorMedia(item.id, v.title, v.theme)).error}
+          onClose={() => setEditing(false)}
+        />
       </figcaption>
     );
   }
@@ -294,18 +250,7 @@ function MediaCaption({
     <figcaption className="flex items-center justify-between gap-2 p-3">
       <span className="truncate text-sm text-ink">{item.title}</span>
       <span className="flex flex-none items-center gap-3">
-        <button
-          type="button"
-          onClick={() => {
-            setDraft(item.title);
-            setError(null);
-            setEditing(true);
-          }}
-          aria-label={`Edit title: ${item.title}`}
-          className="text-xs font-semibold text-brand-text hover:underline"
-        >
-          Edit title
-        </button>
+        <EditButton what={item.title} onClick={() => setEditing(true)} />
         <button
           type="button"
           onClick={onDelete}

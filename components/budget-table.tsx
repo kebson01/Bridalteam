@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { updateBudgetItem, addBudgetItem, deleteBudgetItem } from "@/app/w/[id]/budget/actions";
+import { updateBudgetItem, addBudgetItem, deleteBudgetItem, renameBudgetItem } from "@/app/w/[id]/budget/actions";
+import EditText, { EditButton } from "@/components/edit-text";
 
 export interface BudgetItem {
   id: string;
@@ -17,6 +18,31 @@ const money = (cents: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(
     cents / 100,
   );
+
+/** A line item's name, editable in place along with its category. */
+function ItemName({ item, weddingId }: { item: BudgetItem; weddingId: string }) {
+  const [editing, setEditing] = useState(false);
+  if (editing) {
+    return (
+      <div className="col-span-full sm:col-span-1">
+        <EditText
+          fields={[
+            { name: "label", label: "Item name", value: item.label, max: 120, required: true },
+            { name: "category", label: "Category", value: item.category, max: 80, required: true },
+          ]}
+          onSave={async (v) => (await renameBudgetItem(weddingId, item.id, v.category, v.label)).error ?? null}
+          onClose={() => setEditing(false)}
+        />
+      </div>
+    );
+  }
+  return (
+    <span className="flex min-w-0 items-baseline gap-3 text-sm text-ink">
+      {item.label}
+      <EditButton what={item.label} onClick={() => setEditing(true)} />
+    </span>
+  );
+}
 
 function AmountInput({
   defaultCents,
@@ -121,7 +147,7 @@ export default function BudgetTable({
                   key={item.id}
                   className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-5 py-3 sm:grid-cols-[1fr_auto_auto_auto]"
                 >
-                  <span className="text-sm text-ink">{item.label}</span>
+                  <ItemName item={item} weddingId={weddingId} />
                   <AmountInput
                     defaultCents={item.estimated_cents}
                     disabled={pending}

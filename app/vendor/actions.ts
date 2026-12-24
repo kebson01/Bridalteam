@@ -199,13 +199,14 @@ export async function addVendorMedia(
 }
 
 /**
- * Renames a gallery item. RLS ("Vendors update their media") limits this to the
- * vendor's own items; anything else matches no row, which is reported as an
- * error rather than a silent success.
+ * Changes a gallery item's title and theme. RLS ("Vendors update their media")
+ * limits this to the vendor's own items; anything else matches no row, which is
+ * reported as an error rather than a silent success.
  */
-export async function updateVendorMediaTitle(
+export async function updateVendorMedia(
   imageId: string,
   newTitle: string,
+  newTheme: string,
 ): Promise<{ error: string | null }> {
   const title = str(newTitle, MEDIA_TITLE_MAX);
   if (!imageId) return { error: "Missing item." };
@@ -214,12 +215,12 @@ export async function updateVendorMediaTitle(
   const supabase = await supabaseServer();
   const { data, error } = await supabase
     .from("inspiration_images")
-    .update({ title })
+    .update({ title, theme: str(newTheme, 60) })
     .eq("id", imageId)
     .select("id");
   if (error || !data?.length) {
-    if (error) console.error("updateVendorMediaTitle failed:", error.code, error.message);
-    return { error: "Couldn't save the title. Please try again." };
+    if (error) console.error("updateVendorMedia failed:", error.code, error.message);
+    return { error: "Couldn’t save that change. Please try again." };
   }
 
   revalidatePath("/vendor");

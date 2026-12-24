@@ -196,6 +196,22 @@ export async function createGroup(
   return { ok: true, group: data as PostGroup };
 }
 
+/** Renames a group (RLS allows only its owner). */
+export async function renameGroup(groupId: string, name: string): Promise<{ ok: boolean; error?: string }> {
+  const clean = name?.trim().slice(0, 60);
+  if (!groupId || !clean) return { ok: false, error: "Give your group a name." };
+
+  const supabase = await supabaseServer();
+  const { data, error } = await supabase.from("post_groups").update({ name: clean }).eq("id", groupId).select("id");
+  // No row back means RLS refused it, which isn't an error on its own.
+  if (error || !data?.length) {
+    if (error) console.error("renameGroup failed:", error.code, error.message);
+    return { ok: false, error: "Couldn’t save that change. Please try again." };
+  }
+  revalidatePath("/community");
+  return { ok: true };
+}
+
 /** Public groups the signed-in user could discover and join (not already in). */
 export async function listSuggestedGroups(): Promise<SuggestedGroup[] | null> {
   const { supabase, user } = await authed();
@@ -587,6 +603,22 @@ export async function votePoll(postId: string, optionId: string): Promise<{ ok: 
   return { ok: true };
 }
 
+/** Rewords a post (RLS allows only the author). Only a post with a photo or video can go without text; the database refuses an otherwise empty one. */
+export async function updatePost(postId: string, body: string): Promise<{ ok: boolean; error?: string }> {
+  if (!postId) return { ok: false, error: "Missing post." };
+  const text = body?.trim().slice(0, 3000) || null;
+
+  const supabase = await supabaseServer();
+  const { data, error } = await supabase.from("posts").update({ body: text }).eq("id", postId).select("id");
+  // No row back means RLS refused it, which isn't an error on its own.
+  if (error || !data?.length) {
+    if (error) console.error("updatePost failed:", error.code, error.message);
+    return { ok: false, error: "Couldn’t save that change. Please try again." };
+  }
+  revalidatePath("/community");
+  return { ok: true };
+}
+
 export async function deletePost(postId: string): Promise<{ ok: boolean }> {
   if (!postId) return { ok: false };
   const { supabase, user } = await authed();
@@ -667,6 +699,21 @@ export async function addPostComment(
     return { ok: false, error: "failed" };
   }
   return { ok: true, comment: data as PostComment };
+}
+
+/** Rewords a reply (RLS allows only the author). */
+export async function updatePostComment(commentId: string, body: string): Promise<{ ok: boolean; error?: string }> {
+  const text = body?.trim().slice(0, 1000);
+  if (!commentId || !text) return { ok: false, error: "Write something first." };
+
+  const supabase = await supabaseServer();
+  const { data, error } = await supabase.from("post_comments").update({ body: text }).eq("id", commentId).select("id");
+  // No row back means RLS refused it, which isn't an error on its own.
+  if (error || !data?.length) {
+    if (error) console.error("updatePostComment failed:", error.code, error.message);
+    return { ok: false, error: "Couldn’t save that change. Please try again." };
+  }
+  return { ok: true };
 }
 
 export async function deletePostComment(commentId: string): Promise<{ ok: boolean }> {
@@ -843,6 +890,26 @@ export async function listMyEvents(): Promise<AppEvent[] | null> {
     going_count: counts.get(e.id) ?? 0,
     rsvped_by_me: mine.has(e.id),
   }));
+}
+
+/** Changes an event’s name or location (RLS allows only its creator). */
+export async function updateEvent(
+  eventId: string,
+  title: string,
+  location: string,
+): Promise<{ ok: boolean; error?: string }> {
+  const clean = title?.trim().slice(0, 120);
+  if (!eventId || !clean) return { ok: false, error: "Give your event a name." };
+
+  const supabase = await supabaseServer();
+  const { data, error } = await supabase.from("events").update({ title: clean, location: location?.trim().slice(0, 120) || null }).eq("id", eventId).select("id");
+  // No row back means RLS refused it, which isn't an error on its own.
+  if (error || !data?.length) {
+    if (error) console.error("updateEvent failed:", error.code, error.message);
+    return { ok: false, error: "Couldn’t save that change. Please try again." };
+  }
+  revalidatePath("/community");
+  return { ok: true };
 }
 
 /** Delete an event (creator only — enforced by RLS). */

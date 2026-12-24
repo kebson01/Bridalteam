@@ -71,7 +71,7 @@ export default async function VendorDashboard({
 
   const { data: media } = await supabase
     .from("inspiration_images")
-    .select("id, image_url, title, media_type, like_count")
+    .select("id, image_url, title, theme, media_type, like_count")
     .eq("vendor_id", org.id)
     .order("created_at", { ascending: false });
 

@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import {
   addMenuOption,
   deleteMenuOption,
+  updateMenuOption,
   type DishCount,
   type MenuOption,
 } from "@/app/w/[id]/guests/actions";
+import EditText, { EditButton } from "@/components/edit-text";
 
 /**
  * The menu, and how many people have chosen each dish.
@@ -29,6 +31,7 @@ export default function MenuManager({
   const router = useRouter();
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
+  const [editing, setEditing] = useState<string | null>(null);
   const [busy, start] = useTransition();
   const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
 
@@ -95,6 +98,25 @@ export default function MenuManager({
         <ul className="mt-4 divide-y divide-stone-2/60 border-y border-stone-2/60">
           {menu.map((o) => {
             const chosen = chosenFor.get(o.id) ?? 0;
+            if (editing === o.id) {
+              return (
+                <li key={o.id} className="py-3">
+                  <EditText
+                    fields={[
+                      { name: "name", label: "Dish name", value: o.name, max: 120, required: true },
+                      { name: "description", label: "Short description (optional)", value: o.description ?? "", max: 300 },
+                    ]}
+                    onSave={async (v) => {
+                      const res = await updateMenuOption(weddingId, o.id, v.name, v.description);
+                      if (!res.ok) return res.error ?? "Couldn’t save that change.";
+                      router.refresh();
+                      return null;
+                    }}
+                    onClose={() => setEditing(null)}
+                  />
+                </li>
+              );
+            }
             return (
               <li key={o.id} className="flex items-center gap-3 py-3">
                 <div className="min-w-0 flex-1">
@@ -110,6 +132,7 @@ export default function MenuManager({
                 >
                   {chosen} chosen
                 </span>
+                <EditButton what={o.name} onClick={() => setEditing(o.id)} disabled={busy} />
                 <button
                   type="button"
                   onClick={() => onDelete(o)}

@@ -194,6 +194,32 @@ export async function addRegistryLink(input: {
   return { ok: true, link: data as RegistryLink };
 }
 
+/** Change a registry link's name or address (edit permission enforced by RLS). */
+export async function updateRegistryLink(input: {
+  weddingId: string;
+  id: string;
+  label: string;
+  url: string;
+}): Promise<{ ok: boolean; link?: RegistryLink; error?: string }> {
+  const label = input.label?.trim().slice(0, 80);
+  const url = normalizeUrl(input.url);
+  if (!label) return { ok: false, error: "Add a name (e.g. Amazon)." };
+  if (!url) return { ok: false, error: "Enter a valid link." };
+  const supabase = await supabaseServer();
+  const { data, error } = await supabase
+    .from("registry_links")
+    .update({ label, url })
+    .eq("id", input.id)
+    .select("id, label, url")
+    .maybeSingle();
+  if (error || !data) {
+    if (error) console.error("updateRegistryLink failed:", error.code, error.message);
+    return { ok: false, error: "Couldn’t save that change. Please try again." };
+  }
+  revalidatePath(`/w/${input.weddingId}/website`);
+  return { ok: true, link: data as RegistryLink };
+}
+
 /** Remove a registry link (edit permission enforced by RLS). */
 export async function deleteRegistryLink(id: string): Promise<{ ok: boolean }> {
   if (!id) return { ok: false };

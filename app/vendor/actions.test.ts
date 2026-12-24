@@ -15,28 +15,28 @@ vi.mock("@/lib/supabase/server", () => ({
   }),
 }));
 
-import { updateVendorMediaTitle } from "./actions";
+import { updateVendorMedia } from "./actions";
 
-describe("updateVendorMediaTitle", () => {
+describe("updateVendorMedia", () => {
   beforeEach(() => {
     db.update.mockReset();
     db.eq.mockReset();
     db.result = { data: [{ id: "m1" }], error: null };
   });
 
-  it("changes only the title, trimmed and capped", async () => {
-    expect(await updateVendorMediaTitle("m1", ` ${"a".repeat(200)} `)).toEqual({ error: null });
-    expect(db.update).toHaveBeenCalledWith({ title: "a".repeat(160) });
+  it("changes only the title and theme, trimmed and capped", async () => {
+    expect(await updateVendorMedia("m1", ` ${"a".repeat(200)} `, " Rustic ")).toEqual({ error: null });
+    expect(db.update).toHaveBeenCalledWith({ title: "a".repeat(160), theme: "Rustic" });
     expect(db.eq).toHaveBeenCalledWith("id", "m1");
   });
 
   it("rejects an empty title without touching the database", async () => {
-    expect((await updateVendorMediaTitle("m1", "  ")).error).toBe("Give it a title.");
+    expect((await updateVendorMedia("m1", "  ", "")).error).toBe("Give it a title.");
     expect(db.update).not.toHaveBeenCalled();
   });
 
   it("reports an error when no row matched (someone else's photo)", async () => {
     db.result = { data: [], error: null };
-    expect((await updateVendorMediaTitle("m2", "New")).error).toMatch(/Couldn't save/);
+    expect((await updateVendorMedia("m2", "New", "")).error).toMatch(/Couldn’t save/);
   });
 });
