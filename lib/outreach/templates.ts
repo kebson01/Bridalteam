@@ -224,3 +224,71 @@ export function finalEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings): 
 
   return { subject: `Last note: ${name} on Bridal Team`, text, html };
 }
+
+/** Paragraphs and the claim link, laid out like the emails above. */
+function websiteEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings, subject: string, beforeLink: string[], afterLink: string[]): RenderedEmail {
+  const foot = footer(v, l, s);
+  const greeting = `Hi ${v.businessName} team,`;
+  const lead = beforeLink.slice(0, -1);
+  const ask = beforeLink[beforeLink.length - 1];
+  return {
+    subject,
+    text: [greeting, ...lead, `${ask}\n${l.claimUrl}`, ...afterLink, `${s.senderName}\nBridal Team · bridalteam.com`, foot.text].join("\n\n"),
+    html: wrap(
+      [
+        esc(greeting),
+        ...lead.map(esc),
+        `${esc(ask)}<br>${link(l.claimUrl, `Claim ${v.businessName}'s page`)}`,
+        ...afterLink.map(esc),
+        `${esc(s.senderName)}<br>Bridal Team · ${link(SITE_URL, "bridalteam.com")}`,
+      ],
+      foot.html,
+    ),
+  };
+}
+
+/**
+ * The follow-up for a vendor we've checked has no website of their own
+ * (vendor_outreach.pitch_website). Sent in place of followUpEmail, never as
+ * well as it. Publishing a website needs Pro, so run.ts only uses this when
+ * the campaign is giving Pro away, and the price after that year is stated.
+ */
+export function websiteFollowUpEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings): RenderedEmail {
+  return websiteEmail(
+    v,
+    l,
+    s,
+    `A free website for ${v.businessName}`,
+    [
+      `I wrote last week about your free page on Bridal Team. I didn't mention that it also comes with a website builder.`,
+      `I couldn't find a website for you. If you don't have one, you can claim your page, add a description and photos, ` +
+        `and turn them into a website for your business at bridalteam.com/biz:`,
+    ],
+    [
+      `Pick a ready-made theme, or connect your own Claude or ChatGPT account and have it design the site for you.`,
+      `Claiming is free and includes a year of our Pro plan, with no card needed. The website is part of Pro, so after ` +
+        `that year it's $${TIERS.pro.priceMonthly} a month if you want to keep it online. Your Bridal Team page stays free either way.`,
+      `Already have a website? Claim your page and add the link so couples can find it.`,
+      `If it's not for you, no problem. Use the link at the bottom and you won't hear from us again.`,
+    ],
+  );
+}
+
+/** The final note for the same vendors, in place of finalEmail. Still the last email they get. */
+export function websiteFinalEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings): RenderedEmail {
+  return websiteEmail(
+    v,
+    l,
+    s,
+    `Last note: a free website for ${v.businessName}`,
+    [
+      `One last note about your free page on Bridal Team. If you don't have a website, your page can give you one.`,
+      `Claim it, add a few photos, pick a theme, and you'll have a website for your business at bridalteam.com/biz:`,
+    ],
+    [
+      `It's free for the first year, with no card needed. After that, keeping the website online is ` +
+        `$${TIERS.pro.priceMonthly} a month. Your Bridal Team page stays free either way.`,
+      `Either way, this is the last email you'll get from me about it. Thanks for reading.`,
+    ],
+  );
+}

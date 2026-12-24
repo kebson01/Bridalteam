@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { OutreachConfig } from "@/lib/outreach/config";
 import { claimToken, claimUrl, tokenHash, unsubscribeOneClickUrl, unsubscribePageUrl } from "@/lib/outreach/tokens";
-import { finalEmail, firstEmail, followUpEmail, type VendorForEmail } from "@/lib/outreach/templates";
+import { finalEmail, firstEmail, followUpEmail, websiteFinalEmail, websiteFollowUpEmail, type VendorForEmail } from "@/lib/outreach/templates";
 import { planToday, pauseReason, warmupCap, type Candidate, type FinalDue, type FollowUpDue } from "@/lib/outreach/plan";
 import { domainAcceptsMail, sendViaResend, type SendResult } from "@/lib/outreach/delivery";
 import { sendEmail } from "@/lib/email";
@@ -65,7 +65,7 @@ async function all<T>(query: (from: number, to: number) => PromiseLike<{ data: T
 }
 
 type ClaimRow = { id: string; org_id: string; contact_email: string | null; expires_at: string; claimed_at: string | null };
-type ProfileRow = { org_id: string; business_name: string; category: string | null; city: string | null; status: string };
+type ProfileRow = { org_id: string; business_name: string; category: string | null; city: string | null; status: string; website: string | null };
 type OutreachRow = {
   org_id: string;
   email: string;
@@ -78,6 +78,8 @@ type OutreachRow = {
    * the last email, so those vendors (false) never get one.
    */
   final_allowed: boolean | null;
+  /** Someone has checked this vendor has no website of their own. */
+  pitch_website: boolean | null;
 };
 
 export async function runOutreach({ db, config, now = new Date(), send = sendViaResend, acceptsMail = domainAcceptsMail }: RunDeps, dryRun: boolean): Promise<RunReport> {
@@ -97,9 +99,9 @@ export async function runOutreach({ db, config, now = new Date(), send = sendVia
 
   const [claims, profiles, members, outreach, suppressions, events] = await Promise.all([
     all<ClaimRow>((a, b) => db.from("vendor_claims").select("id, org_id, contact_email, expires_at, claimed_at").order("id").range(a, b)),
-    all<ProfileRow>((a, b) => db.from("vendor_profiles").select("org_id, business_name, category, city, status").order("org_id").range(a, b)),
+    all<ProfileRow>((a, b) => db.from("vendor_profiles").select("org_id, business_name, category, city, status, website").order("org_id").range(a, b)),
     all<{ org_id: string }>((a, b) => db.from("org_members").select("org_id").order("org_id").range(a, b)),
-    all<OutreachRow>((a, b) => db.from("vendor_outreach").select("org_id, email, status, first_sent_at, followup_sent_at, final_allowed").order("org_id").range(a, b)),
+    all<OutreachRow>((a, b) => db.from("vendor_outreach").select("org_id, email, status, first_sent_at, followup_sent_at, final_allowed, pitch_website").order("org_id").range(a, b)),
     all<{ email: string }>((a, b) => db.from("outreach_suppressions").select("email").order("email").range(a, b)),
     all<{ kind: string; created_at: string }>((a, b) =>
       db.from("outreach_events").select("kind, created_at").in("kind", ["sent_first", "sent_followup", "sent_final", "bounced", "complained", "resumed"]).order("id").range(a, b),
@@ -143,6 +145,14 @@ export async function runOutreach({ db, config, now = new Date(), send = sendVia
   report.cap = Math.max(0, warmupCap(sendDays.size, config.dailyMax) - sentToday);
 
   const profileByOrg = new Map(profiles.map((p) => [p.org_id, p]));
+  // Vendors with no website get the website-builder wording in place of their
+  // next email. Only while the campaign gives Pro away (a website needs it),
+  // and not if a website has been added to the listing since it was checked.
+  const pitchWebsite = new Set(
+    config.offerPro
+      ? outreach.filter((o) => o.pitch_website && !profileByOrg.get(o.org_id)?.website?.trim()).map((o) => o.org_id)
+      : [],
+  );
   const contacted = new Set(outreach.map((o) => o.org_id));
   const blocked = new Set([...suppressions.map((s) => s.email.toLowerCase()), ...outreach.map((o) => o.email.toLowerCase())]);
 
@@ -193,7 +203,12 @@ export async function runOutreach({ db, config, now = new Date(), send = sendVia
   const settings = { senderName: config.senderName, mailingAddress: config.mailingAddress, offerPro: config.offerPro };
   const deliver = async (v: VendorForEmail, kind: "first" | "followup" | "final"): Promise<SendResult> => {
     const links = { claimUrl: claimUrl(config.secret, v.orgId), unsubscribeUrl: unsubscribePageUrl(config.secret, v.orgId) };
-    const email = (kind === "first" ? firstEmail : kind === "followup" ? followUpEmail : finalEmail)(v, links, settings);
+    const website = pitchWebsite.has(v.orgId);
+    const template =
+      kind === "first" ? firstEmail
+      : kind === "followup" ? (website ? websiteFollowUpEmail : followUpEmail)
+      : website ? websiteFinalEmail : finalEmail;
+    const email = template(v, links, settings);
     return send({
       apiKey: config.resendApiKey,
       from: config.from,

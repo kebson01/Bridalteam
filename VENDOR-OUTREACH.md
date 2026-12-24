@@ -243,6 +243,13 @@ sent before then, ended "This is the last email you'll get from me about it",
 so those vendors never get one. Vendors emailed before then were also told
 "at most one follow-up" in the first email's footer, which now says two.
 
+**Vendors with no website** (added 2026-12-24) get the website-builder wording
+in place of their next follow-up or final note, never as an extra email. It's
+switched on per vendor with `vendor_outreach.pitch_website`. The email says "I
+couldn't find a website for you", so search for the business first: a blank
+website on the listing only means we don't have one on file. It's used only
+while `OUTREACH_OFFER_PRO=true`, because publishing a website needs Pro.
+
 **Vendors who sign up instead of claiming.** Some vendors make a new account
 with a different email than the one on their listing, so the claim prompt
 never appears and they end up with a second listing (four did in November
