@@ -182,6 +182,7 @@ One row per community. Check the rule before every post.
 | 2026-12-29 | Facebook Page post (about, photo) | Thank you for following along. | (queued for 7:13 pm ET) | none | scheduled | |
 | 2026-12-30 | Facebook Page post (blog, photo) | Delegating isn't offloading stress onto others. It's refusing to be… | (queued for 12:13 pm ET) | utm_source=facebook, utm_medium=social, utm_campaign=2026-12, utm_content=2026-12-30-noon-share-the-load | scheduled | |
 | 2026-12-31 | Facebook Page post (seasonal, photo) | Planning starts in the new year? Start with the venue. | (queued for 12:13 pm ET) | utm_source=facebook, utm_medium=social, utm_campaign=2026-12, utm_content=2026-12-31-noon-venue-first | scheduled | |
+| 2027-01-01 | Facebook Page post (seasonal, photo) | Happy New Year from the small team at Bridal Team | (queued for 12:00 pm ET) | none (no link) | scheduled | |
 
 ## Weekly numbers
 
