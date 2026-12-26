@@ -9,11 +9,11 @@
  *   OUTREACH_SECRET               long random string. Authorises the daily run
  *                                 (Bearer token) and signs claim and unsubscribe
  *                                 links. Changing it invalidates links already sent.
- *   OUTREACH_FROM                 e.g. "Kebson at Bridal Team <kebson@outreach.bridalteam.com>".
+ *   OUTREACH_FROM                 e.g. "Kebson at Bridal Team <hello@outreach.bridalteam.com>".
  *                                 Must be on a domain verified in Resend. Use a
  *                                 subdomain, never bridalteam.com itself, so the
  *                                 campaign can't hurt signup and password emails.
- *   OUTREACH_REPLY_TO             where vendor replies land, e.g. vendors@bridalteam.com.
+ *   OUTREACH_REPLY_TO             where vendor replies land, e.g. hello@bridalteam.com.
  *   OUTREACH_MAILING_ADDRESS      the physical postal address CAN-SPAM requires in
  *                                 every message. One line.
  *   OUTREACH_SENDER_NAME          first name used to sign the emails (default "The Bridal Team").

@@ -45,8 +45,13 @@ decide.
 ## 1. Find unanswered replies
 
 ```
-gmail_find_email  query: to:vendors@bridalteam.com newer_than:14d
+gmail_find_email  query: {to:vendors@bridalteam.com to:hello@bridalteam.com} newer_than:14d in:anywhere
 ```
+
+Campaign replies go to hello@bridalteam.com, and older ones to vendors@bridalteam.com.
+hello@ is also the public contact address and gets a lot of spam, so keep only
+messages from vendors. `in:anywhere` includes Spam, where real vendor replies
+have landed before.
 
 Widen `newer_than` if the user asks about an older period. For each thread,
 read it with `gmail_get_conversation`. **Skip the thread if its last message
@@ -151,7 +156,7 @@ End by asking which drafts to send. Send only those, with:
 
 - `from`: `Accounts@bridalteam.com`
 - `from_name`: `Kebson at Bridal Team`
-- `reply_to`: `vendors@bridalteam.com`, so the next reply lands back here
+- `reply_to`: `hello@bridalteam.com`, so the next reply lands back here
 - `body_type`: `plain`
 
 Then report what was sent, to whom, and anything left for the user (opt-outs

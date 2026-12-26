@@ -278,7 +278,7 @@ never appears and they end up with a second listing (four did in November
    domain carries signup and password-reset mail. Leave open and click tracking off.
 3. **DMARC** for the subdomain, if Resend doesn't add one: a TXT record
    `_dmarc.outreach` = `v=DMARC1; p=none; rua=mailto:<your address>`.
-4. **Reply inbox.** A Google Workspace alias such as `vendors@bridalteam.com`.
+4. **Reply inbox.** `hello@bridalteam.com`. Replies to emails sent before this change still go to `vendors@bridalteam.com`, so keep both working.
 5. **Webhook.** Resend → Webhooks → Add endpoint →
    `https://bridalteam.com/api/outreach/webhook`, events `email.delivered`,
    `email.bounced`, `email.complained`. Copy its signing secret.
@@ -288,8 +288,8 @@ never appears and they end up with a second listing (four did in November
    | Variable | Value |
    |---|---|
    | `OUTREACH_SECRET` (encrypt) | 40+ random characters, e.g. from `openssl rand -base64 48` |
-   | `OUTREACH_FROM` | `Kebson at Bridal Team <kebson@outreach.bridalteam.com>` |
-   | `OUTREACH_REPLY_TO` | `vendors@bridalteam.com` |
+   | `OUTREACH_FROM` | `Kebson at Bridal Team <hello@outreach.bridalteam.com>` |
+   | `OUTREACH_REPLY_TO` | `hello@bridalteam.com` |
    | `OUTREACH_MAILING_ADDRESS` | `Bridal Team, 2139 N University Dr #2055, Coral Springs, FL 33071, United States` |
    | `OUTREACH_SENDER_NAME` | the first name that signs the emails |
    | `RESEND_WEBHOOK_SECRET` (encrypt) | `whsec_...` from step 5 |
