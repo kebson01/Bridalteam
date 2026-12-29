@@ -47,6 +47,55 @@ export const CATEGORY_ORDER = [
   "Live painter",
 ];
 
+/**
+ * Other names for the types above, from the years the sign-up form took free
+ * text. "Photographer (1)" beside "Photography (152)" hid that one vendor from
+ * everyone who picked Photography.
+ */
+const ALIASES: Record<string, string> = {
+  photographer: "Photography",
+  photographers: "Photography",
+  "wedding photographer": "Photography",
+  "wedding photography": "Photography",
+  videographer: "Videography",
+  "wedding videographer": "Videography",
+  catering: "Caterer",
+  "cocktail catering": "Bar service",
+  "mobile bar": "Bar service",
+  bartender: "Bar service",
+  bartending: "Bar service",
+  "hair and makeup": "Hair & makeup",
+  "hair and makeup artist": "Hair & makeup",
+  "hair & makeup artist": "Hair & makeup",
+  "makeup artist": "Hair & makeup",
+  "hair stylist": "Hair & makeup",
+  florals: "Florist",
+  flowers: "Florist",
+  cake: "Cake & dessert",
+  cakes: "Cake & dessert",
+  bakery: "Cake & dessert",
+  dessert: "Cake & dessert",
+  desserts: "Cake & dessert",
+  planner: "Wedding planner",
+  "event planner": "Wedding planner",
+  "wedding planning": "Wedding planner",
+  "wedding venue": "Venue",
+  "photo booths": "Photo booth",
+  "photo booth rental": "Photo booth",
+  "ballroom dance studio- wedding dance": "Dance lessons",
+  "dance studio": "Dance lessons",
+};
+
+const BY_NAME = new Map(CATEGORY_ORDER.map((c) => [c.toLowerCase(), c]));
+
+/** The directory's name for a type, or the vendor's own words when we don't know them. */
+export function canonicalCategory(value: string | null | undefined): string | null {
+  const v = (value ?? "").replace(/\s+/g, " ").trim();
+  if (!v) return null;
+  const k = v.toLowerCase();
+  return BY_NAME.get(k) ?? ALIASES[k] ?? v;
+}
+
 const RANK = new Map(CATEGORY_ORDER.map((c, i) => [c.toLowerCase(), i]));
 
 /** Distinct categories from the given values, most commonly hired first. */

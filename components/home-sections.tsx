@@ -62,7 +62,7 @@ export function HomeHero({ vendorCount, showVendors }: { vendorCount: number; sh
           <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <Link
               href="/planner"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-brand-dark px-8 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(243,103,5,0.8)] transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-8 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(243,103,5,0.8)] transition-transform hover:-translate-y-0.5"
             >
               Try the AI planner <span aria-hidden>→</span>
             </Link>
@@ -133,7 +133,7 @@ export function HowItWorks() {
         <ol className="mt-10 grid gap-4 md:grid-cols-3">
           {STEPS.map((s, i) => (
             <li key={s.title} className="relative flex gap-4 rounded-2xl bg-white p-4 shadow-sm sm:p-5 md:flex-col md:gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-deep font-display text-lg font-medium text-white">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-btn to-brand-btn-dark font-display text-lg font-medium text-white">
                 {i + 1}
               </span>
               <div>
@@ -320,7 +320,7 @@ export function HomeVendors({ summary }: { summary: HomeVendorSummary }) {
                 href={`/vendors?type=${encodeURIComponent(t.name)}`}
                 className="inline-flex rounded-full border border-stone-2 bg-white px-4 py-2 text-sm font-medium text-ink-soft hover:border-brand hover:text-brand-text"
               >
-                {t.name} <span className="ml-1 text-ink-soft/50">({t.count})</span>
+                {t.name} <span className="ml-1 text-ink-soft/70">({t.count})</span>
               </Link>
             </li>
           ))}
@@ -337,7 +337,7 @@ export function HomeVendors({ summary }: { summary: HomeVendorSummary }) {
                       <img src={v.cover_url} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     )}
                     {v.featured && (
-                      <span className="absolute left-2 top-2 hidden rounded-full bg-brand px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white md:inline">
+                      <span className="absolute left-2 top-2 hidden rounded-full bg-brand-btn px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white md:inline">
                         Featured
                       </span>
                     )}
@@ -345,7 +345,7 @@ export function HomeVendors({ summary }: { summary: HomeVendorSummary }) {
                   <span className="min-w-0 flex-1 md:px-4 md:pb-4">
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-brand-text">{v.category ?? "Vendor"}</span>
                     <span className="block truncate text-lg font-medium leading-snug text-ink">{v.business_name}</span>
-                    <span className="block truncate text-xs text-ink-soft/60">
+                    <span className="block truncate text-xs text-ink-soft/70">
                       {[[v.city, v.region].filter(Boolean).join(", "), v.packages_from != null ? `From ${money(v.packages_from)}` : null]
                         .filter(Boolean)
                         .join(" · ")}

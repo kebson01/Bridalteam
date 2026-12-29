@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { createWorkspace, type OnboardingState } from "@/app/onboarding/actions";
 import { sendClaimLinkToListing, type ClaimLinkState } from "@/app/onboarding/claim-actions";
+import { CATEGORY_ORDER } from "@/lib/categories";
 import { LAUNCH_CITY, LAUNCH_REGION } from "@/lib/site";
 
 const INPUT =
@@ -10,7 +11,7 @@ const INPUT =
 
 // Only `partner_one` is actually required (see app/onboarding/actions.ts), but
 // nothing on the form said so, so every field read as obligatory.
-const OPTIONAL = "ml-1 text-xs font-normal text-ink-soft/55";
+const OPTIONAL = "ml-1 text-xs font-normal text-ink-soft/70";
 
 export type OnboardingType = "couple" | "planner_company" | "vendor" | "explorer";
 
@@ -112,12 +113,18 @@ export default function OnboardingForm({
             </span>
             <input
               name="vendor_category"
+              list="vendor-types"
               value={vendorCategory}
               onChange={(e) => setVendorCategory(e.target.value)}
               disabled={pending}
-              placeholder="Florist, Photographer, Venue…"
+              placeholder="Florist, Photography, Venue…"
               className={INPUT}
             />
+            <datalist id="vendor-types">
+              {CATEGORY_ORDER.map((c) => (
+                <option key={c} value={c} />
+              ))}
+            </datalist>
           </label>
         </div>
       ) : isCompany ? (
@@ -145,7 +152,7 @@ export default function OnboardingForm({
               Wedding date <span className={OPTIONAL}>optional</span>
             </span>
             <input type="date" name="event_date" disabled={pending} className={INPUT} />
-            <span className="mt-1.5 block text-xs text-ink-soft/60">
+            <span className="mt-1.5 block text-xs text-ink-soft/70">
               No date yet? Leave it blank — we&rsquo;ll plan backwards from one later.
             </span>
           </label>
@@ -176,7 +183,7 @@ export default function OnboardingForm({
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.75"
-                className="size-5 shrink-0 text-ink-soft/60 transition-transform group-open:rotate-180"
+                className="size-5 shrink-0 text-ink-soft/70 transition-transform group-open:rotate-180"
               >
                 <path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -239,7 +246,7 @@ export default function OnboardingForm({
               formAction={linkAction}
               formNoValidate
               disabled={linkPending || pending}
-              className="mt-3 rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-70"
+              className="mt-3 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-70"
             >
               {linkPending ? "Sending…" : "Email me the claim link"}
             </button>
@@ -274,7 +281,7 @@ export default function OnboardingForm({
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
+        className="w-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
       >
         {pending
           ? "Setting things up…"

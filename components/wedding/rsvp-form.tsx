@@ -66,14 +66,14 @@ export default function RsvpForm({ slug }: { slug: string }) {
 
       <div className="mt-5 space-y-4">
         <div>
-          <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-soft/60">
+          <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-soft/70">
             Your name
           </label>
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" maxLength={120} className={inputCls} />
         </div>
 
         <div>
-          <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-soft/60">
+          <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-soft/70">
             Will you attend?
           </span>
           <div className="flex gap-2">
@@ -81,7 +81,7 @@ export default function RsvpForm({ slug }: { slug: string }) {
               type="button"
               onClick={() => setAttending(true)}
               className={`flex-1 rounded-lg border px-3 py-2.5 text-sm font-semibold transition-colors ${
-                attending === true ? "border-brand bg-brand text-white" : "border-stone-2 text-ink-soft hover:border-brand"
+                attending === true ? "border-brand bg-brand-btn text-white" : "border-stone-2 text-ink-soft hover:border-brand"
               }`}
             >
               Joyfully accepts
@@ -101,7 +101,7 @@ export default function RsvpForm({ slug }: { slug: string }) {
         {attending && (
           <>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-soft/60">
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-soft/70">
                 Number in your party
               </label>
               <input
@@ -114,7 +114,7 @@ export default function RsvpForm({ slug }: { slug: string }) {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-soft/60">
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-soft/70">
                 Meal preference (optional)
               </label>
               <input value={meal} onChange={(e) => setMeal(e.target.value)} placeholder="e.g. Vegetarian" maxLength={80} className={inputCls} />
@@ -123,7 +123,7 @@ export default function RsvpForm({ slug }: { slug: string }) {
         )}
 
         <div>
-          <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-soft/60">
+          <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-soft/70">
             A note for the couple (optional)
           </label>
           <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={500} className={`${inputCls} resize-none`} />
@@ -135,7 +135,7 @@ export default function RsvpForm({ slug }: { slug: string }) {
           type="button"
           onClick={submit}
           disabled={pending}
-          className="w-full rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_26px_-12px_rgba(243,103,5,0.85)] disabled:opacity-50"
+          className="w-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_26px_-12px_rgba(243,103,5,0.85)] disabled:opacity-50"
         >
           {pending ? "Sending…" : "Send RSVP"}
         </button>

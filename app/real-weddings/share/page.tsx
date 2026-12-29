@@ -82,7 +82,7 @@ export default async function ShareWeddingPage() {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 href={`/auth/signup?next=${encodeURIComponent(NEXT)}`}
-                className="inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white"
+                className="inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white"
               >
                 Create a free account
               </Link>
@@ -120,7 +120,7 @@ export default async function ShareWeddingPage() {
           </>
         )}
 
-        <p className="mt-8 text-center text-xs text-ink-soft/60">
+        <p className="mt-8 text-center text-xs text-ink-soft/70">
           Questions? Email{" "}
           <a href="mailto:hello@bridalteam.com" className="font-semibold text-brand-text">
             hello@bridalteam.com

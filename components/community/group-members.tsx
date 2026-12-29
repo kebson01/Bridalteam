@@ -84,12 +84,12 @@ export default function GroupMembers({
         <p className="text-sm font-semibold text-ink">
           Members{members.length > 0 ? ` (${members.length})` : ""}
         </p>
-        <span className="text-xs text-ink-soft/60">Invite code {group.join_code}</span>
+        <span className="text-xs text-ink-soft/70">Invite code {group.join_code}</span>
       </div>
 
       <div className="mt-3 space-y-2">
         {loading ? (
-          <p className="text-sm text-ink-soft/50">Loading…</p>
+          <p className="text-sm text-ink-soft/70">Loading…</p>
         ) : loadFailed ? (
           <p className="text-sm text-red-700">
             Couldn&rsquo;t load this group&rsquo;s members. Please refresh to try again.
@@ -107,14 +107,14 @@ export default function GroupMembers({
               )}
               <span className="min-w-0 flex-1 truncate text-sm text-ink">
                 {m.name}
-                {m.is_owner && <span className="ml-1.5 text-xs text-ink-soft/50">· owner</span>}
+                {m.is_owner && <span className="ml-1.5 text-xs text-ink-soft/70">· owner</span>}
               </span>
               {!m.is_owner && (isOwner || m.user_id === viewerId) && (
                 <button
                   type="button"
                   onClick={() => remove(m)}
                   disabled={busy}
-                  className="flex-none text-xs font-medium text-ink-soft/60 hover:text-red-600 disabled:opacity-50"
+                  className="flex-none text-xs font-medium text-ink-soft/70 hover:text-red-600 disabled:opacity-50"
                 >
                   {m.user_id === viewerId ? "Leave" : "Remove"}
                 </button>
@@ -127,7 +127,7 @@ export default function GroupMembers({
       {isOwner && (
         <div className="mt-4 border-t border-stone-2 pt-4">
           <p className="text-sm font-semibold text-ink">Add people</p>
-          <p className="mt-0.5 text-xs text-ink-soft/60">
+          <p className="mt-0.5 text-xs text-ink-soft/70">
             Emails, separated by commas or new lines. People without an account get an invite.
           </p>
           <textarea
@@ -142,7 +142,7 @@ export default function GroupMembers({
               type="button"
               onClick={add}
               disabled={busy || !emails.trim()}
-              className="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-full bg-brand-btn px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
             >
               {busy ? "Adding…" : "Add members"}
             </button>

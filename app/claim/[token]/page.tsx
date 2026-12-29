@@ -106,7 +106,7 @@ export default async function ClaimPage({ params }: { params: Promise<{ token: s
           ) : (
             <Link
               href={`/v/${preview.org_id}`}
-              className="mt-6 inline-block rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white"
+              className="mt-6 inline-block rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white"
             >
               Go to the page and press &ldquo;Claim it&rdquo;
             </Link>
@@ -137,26 +137,26 @@ export default async function ClaimPage({ params }: { params: Promise<{ token: s
     <Shell title="Claim your listing">
       <div className="space-y-6">
         <div className="rounded-2xl border border-stone-2 bg-white p-8 shadow-card">
-          <p className="text-xs uppercase tracking-wide text-ink-soft/50">
+          <p className="text-xs uppercase tracking-wide text-ink-soft/70">
             {live ? "Your page on Bridal Team" : "We prepared this for you"}
           </p>
           <h2 className="mt-2 text-xl font-medium text-ink">{preview.business_name}</h2>
           <dl className="mt-4 space-y-2 text-sm">
             {preview.category && (
               <div className="flex gap-2">
-                <dt className="text-ink-soft/50">Category</dt>
+                <dt className="text-ink-soft/70">Category</dt>
                 <dd className="text-ink">{preview.category}</dd>
               </div>
             )}
             {location && (
               <div className="flex gap-2">
-                <dt className="text-ink-soft/50">Location</dt>
+                <dt className="text-ink-soft/70">Location</dt>
                 <dd className="text-ink">{location}</dd>
               </div>
             )}
             {preview.website && (
               <div className="flex gap-2">
-                <dt className="text-ink-soft/50">Website</dt>
+                <dt className="text-ink-soft/70">Website</dt>
                 <dd className="text-ink">{preview.website}</dd>
               </div>
             )}
@@ -196,11 +196,11 @@ export default async function ClaimPage({ params }: { params: Promise<{ token: s
             </p>
             <Link
               href={`/auth/signup?next=${next}`}
-              className="mt-5 inline-block w-full rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+              className="mt-5 inline-block w-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
             >
               Create an account and claim it
             </Link>
-            <p className="mt-4 text-xs text-ink-soft/60">
+            <p className="mt-4 text-xs text-ink-soft/70">
               Already have one?{" "}
               <Link href={`/auth/login?next=${next}`} className="text-brand-text hover:underline">
                 Sign in

@@ -24,7 +24,7 @@ const money = (cents: number) =>
 function Stat({ label, value, tone }: { label: string; value: string; tone?: string }) {
   return (
     <div className="rounded-2xl border border-stone-2 bg-white p-5 shadow-card">
-      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft/50">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft/70">{label}</p>
       <p className={`mt-2 text-2xl font-light ${tone ?? "text-ink"}`}>{value}</p>
     </div>
   );
@@ -79,7 +79,7 @@ export default async function BudgetPage({
           <Link href={`/w/${id}`} className="text-sm font-semibold text-brand-text hover:text-brand-deep">
             ← Back to overview
           </Link>
-          <h1 className="mt-3 text-3xl font-light uppercase tracking-wide text-ink">Budget</h1>
+          <h1 className="mt-3 text-3xl font-medium text-ink">Budget</h1>
           {names && <p className="mt-1 text-sm text-ink-soft/70">{names}</p>}
           <WeddingNav weddingId={id} active="budget" />
         </div>
@@ -119,7 +119,7 @@ export default async function BudgetPage({
         )}
 
         {rows.length === 0 ? (
-          <div className="mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-dark p-8 text-white">
+          <div className="mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-btn to-brand-btn-dark p-8 text-white">
             <div className="max-w-xl">
               <h2 className="text-2xl font-light">Start with a realistic budget</h2>
               <p className="mt-2 text-sm leading-relaxed text-white/85">

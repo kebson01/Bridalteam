@@ -158,7 +158,7 @@ function BookmarkButton({ saved, onToggle, title, light = false }: { saved: bool
       aria-pressed={saved}
       aria-label={saved ? `Remove "${title}" from your reading list` : `Save "${title}" to your reading list`}
       className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
-        light ? "bg-white/90 text-ink shadow-sm backdrop-blur hover:bg-white" : "text-ink-soft/60 hover:bg-stone-4 hover:text-brand-text"
+        light ? "bg-white/90 text-ink shadow-sm backdrop-blur hover:bg-white" : "text-ink-soft/70 hover:bg-stone-4 hover:text-brand-text"
       } ${saved ? "text-brand-text" : ""}`}
     >
       <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill={saved ? "currentColor" : "none"} stroke="currentColor"
@@ -173,7 +173,7 @@ function Meta({ g, className = "" }: { g: GuideCard; className?: string }) {
   return (
     <span className={`text-[11px] font-semibold uppercase tracking-wider ${className}`}>
       <span className="text-brand-text">{g.category}</span>
-      <span className="text-ink-soft/50"> · {g.readMinutes} min read</span>
+      <span className="text-ink-soft/70"> · {g.readMinutes} min read</span>
     </span>
   );
 }
@@ -287,7 +287,7 @@ export default function GuidesLibrary({ guides, groups }: { guides: GuideCard[];
       {/* Search + categories */}
       <div className="mx-auto mt-8 max-w-2xl">
         <label className="flex items-center gap-3 rounded-full border border-stone-2 bg-white px-4 shadow-sm focus-within:border-brand">
-          <svg aria-hidden viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 shrink-0 text-stone-3">
+          <svg aria-hidden viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 shrink-0 text-ink-soft/70">
             <circle cx="9" cy="9" r="6" />
             <path d="m17 17-3.5-3.5" strokeLinecap="round" />
           </svg>
@@ -297,7 +297,7 @@ export default function GuidesLibrary({ guides, groups }: { guides: GuideCard[];
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search guides, timelines, questions to ask…"
             aria-label="Search guides"
-            className="w-full bg-transparent py-3 text-sm text-ink outline-none placeholder:text-stone-3"
+            className="w-full bg-transparent py-3 text-sm text-ink outline-none placeholder:text-ink-soft/70"
           />
         </label>
       </div>
@@ -315,7 +315,7 @@ export default function GuidesLibrary({ guides, groups }: { guides: GuideCard[];
                 className={`${chip} ${on ? "border-ink bg-ink text-white" : "border-stone-2 bg-white text-ink-soft hover:border-brand"}`}
               >
                 {c}
-                <span aria-hidden className={on ? "text-white/60" : "text-ink-soft/50"}>({n})</span>
+                <span aria-hidden className={on ? "text-white/60" : "text-ink-soft/70"}>({n})</span>
               </button>
             );
           })}
@@ -425,7 +425,7 @@ export default function GuidesLibrary({ guides, groups }: { guides: GuideCard[];
                         <Link href={`/guides/${g.slug}`} className="after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-brand">{g.title}</Link>
                       </h3>
                       <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-soft/75">{g.excerpt}</p>
-                      <span className="mt-auto flex items-center pt-3 justify-between text-xs text-ink-soft/60">
+                      <span className="mt-auto flex items-center pt-3 justify-between text-xs text-ink-soft/70">
                         <span><span className="font-semibold text-brand-text">{g.category}</span> · {g.readMinutes} min</span>
                         <span aria-hidden className="text-brand-text">→</span>
                       </span>
@@ -480,7 +480,7 @@ function Flagship({ g, saved, onToggle }: { g: GuideCard; saved: boolean; onTogg
           />
           <div className="absolute inset-x-3 top-3 flex items-start justify-between">
             <span className="flex gap-1.5">
-              <span className="rounded-full bg-brand px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">Start here</span>
+              <span className="rounded-full bg-brand-btn px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">Start here</span>
               <span className="rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-ink">{g.readMinutes} min read</span>
             </span>
             <BookmarkButton saved={saved} onToggle={onToggle} title={g.title} light />

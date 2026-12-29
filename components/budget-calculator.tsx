@@ -81,7 +81,7 @@ export default function BudgetCalculator() {
 
           <table className="mt-6 w-full text-sm">
             <caption className="sr-only">Starter budget for {money(total)}</caption>
-            <thead className="border-b border-stone-2 text-left text-xs uppercase tracking-wide text-ink-soft/50">
+            <thead className="border-b border-stone-2 text-left text-xs uppercase tracking-wide text-ink-soft/70">
               <tr>
                 <th scope="col" className="py-2">Category</th>
                 <th scope="col" className="py-2 text-right">Share</th>

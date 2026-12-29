@@ -223,7 +223,7 @@ function AccountMenu({
             <p className="truncate text-sm font-semibold text-ink">
               {viewer ? `Hi, ${viewer.firstName}` : "Your account"}
             </p>
-            {viewer?.email && <p className="truncate text-xs text-ink-soft/60">{viewer.email}</p>}
+            {viewer?.email && <p className="truncate text-xs text-ink-soft/70">{viewer.email}</p>}
           </div>
           <div className="py-1">
             {homes.map((home) => (
@@ -326,7 +326,7 @@ export default function SiteHeader() {
               </Link>
               <Link
                 href={SIGNUP_URL}
-                className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgba(243,103,5,0.7)] transition-transform hover:-translate-y-0.5"
+                className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgba(243,103,5,0.7)] transition-transform hover:-translate-y-0.5"
               >
                 Start free
               </Link>
@@ -390,7 +390,7 @@ export default function SiteHeader() {
                       <span className="block truncate text-sm font-semibold text-ink">
                         {viewer ? `Hi, ${viewer.firstName}` : "Account"}
                       </span>
-                      <span className="block text-xs text-ink-soft/60">Account settings</span>
+                      <span className="block text-xs text-ink-soft/70">Account settings</span>
                     </span>
                   </Link>
                 </li>
@@ -419,7 +419,7 @@ export default function SiteHeader() {
                   <Link
                     href={SIGNUP_URL}
                     onClick={() => setOpen(false)}
-                    className="block rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-3 text-center text-sm font-semibold text-white"
+                    className="block rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-3 text-center text-sm font-semibold text-white"
                   >
                     Start free
                   </Link>

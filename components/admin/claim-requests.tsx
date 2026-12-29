@@ -106,7 +106,7 @@ export default function ClaimRequests() {
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
       <Card className="space-y-4">
         <CardTitle count={data?.pending.length}>Requests to review</CardTitle>
-        {!data && !msg && <p className="text-sm text-ink-soft/60">Loading…</p>}
+        {!data && !msg && <p className="text-sm text-ink-soft/70">Loading…</p>}
         {data?.pending.length === 0 && <Empty>Nothing to review.</Empty>}
         <ul className="space-y-3">
           {data?.pending.map((r) => {
@@ -121,7 +121,7 @@ export default function ClaimRequests() {
                     </a>
                     {l?.city && <span className="ml-2 font-sans text-sm font-normal text-ink-soft/70">{l.city}</span>}
                   </h3>
-                  <span className="text-xs text-ink-soft/60">{day(r.created_at)}</span>
+                  <span className="text-xs text-ink-soft/70">{day(r.created_at)}</span>
                 </div>
                 <p className="mt-2 break-words text-sm text-ink">
                   <strong>{r.name}</strong>, {r.email}

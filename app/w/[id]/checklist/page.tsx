@@ -117,7 +117,7 @@ export default async function WeddingPage({
           </Link>
           <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-light uppercase tracking-wide text-ink sm:text-4xl">
+              <h1 className="text-3xl font-medium text-ink sm:text-4xl">
                 {names}
               </h1>
               <p className="mt-1 text-sm text-ink-soft/70">{longDate(wedding.event_date)}</p>
@@ -141,7 +141,7 @@ export default async function WeddingPage({
         {allTasks.length > 0 && (
           <div className="h-1.5 overflow-hidden rounded-full bg-stone-2">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-brand to-brand-dark transition-[width]"
+              className="h-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark transition-[width]"
               style={{ width: `${pct}%` }}
             />
           </div>
@@ -149,7 +149,7 @@ export default async function WeddingPage({
 
         {/* Kickstart CTA — the fastest ways to fill an empty plan */}
         {allTasks.length < 3 && (
-          <div className="mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-dark p-8 text-white">
+          <div className="mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-btn to-brand-btn-dark p-8 text-white">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
                 Start your plan
@@ -195,7 +195,7 @@ export default async function WeddingPage({
                 ✨ Ask AI for help
               </Link>
               {allTasks.length > 0 && (
-                <span className="text-sm text-ink-soft/60">{allTasks.length - done} left</span>
+                <span className="text-sm text-ink-soft/70">{allTasks.length - done} left</span>
               )}
             </div>
           </div>

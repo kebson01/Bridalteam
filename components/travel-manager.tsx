@@ -76,16 +76,16 @@ function ItemCard({
             onBlur={(e) => onPatch(item.id, { code: e.target.value })} className={field} />
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
-          <label className="block text-xs text-ink-soft/60">
+          <label className="block text-xs text-ink-soft/70">
             {isLodging ? "Reserve by" : "Date"}
             <input type="date" defaultValue={item.reserve_by ?? ""} disabled={disabled}
               onBlur={(e) => onPatch(item.id, { reserve_by: e.target.value })} className={`${field} mt-1 w-full`} />
           </label>
           {isLodging && (
-            <label className="block text-xs text-ink-soft/60">
+            <label className="block text-xs text-ink-soft/70">
               Nightly rate
               <div className="relative mt-1">
-                <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-ink-soft/50">$</span>
+                <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-ink-soft/70">$</span>
                 <input inputMode="decimal" defaultValue={dollarStr(item.rate_cents)} disabled={disabled} placeholder="0"
                   onBlur={(e) => onPatch(item.id, { rateDollars: parseFloat(e.target.value) || 0 })}
                   className={`${field} w-full pl-6 text-right`} />
@@ -132,7 +132,7 @@ export default function TravelManager({
         return (
           <section key={key}>
             <h2 className="text-lg font-medium text-ink">{label}</h2>
-            <p className="mt-0.5 text-sm text-ink-soft/60">{blurb}</p>
+            <p className="mt-0.5 text-sm text-ink-soft/70">{blurb}</p>
 
             {rows.length > 0 && (
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -153,7 +153,7 @@ export default function TravelManager({
                 className={`${field} flex-1`}
               />
               <button type="button" onClick={() => add(key)} disabled={pending}
-                className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-2 text-sm font-semibold text-white disabled:opacity-60">
+                className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-2 text-sm font-semibold text-white disabled:opacity-60">
                 Add
               </button>
             </div>

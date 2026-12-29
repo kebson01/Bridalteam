@@ -31,12 +31,12 @@ export default function VendorInquiries({ initial }: { initial: Inquiry[] }) {
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-medium text-ink">Inquiries</h2>
         {unread > 0 && (
-          <span className="rounded-full bg-brand px-2.5 py-0.5 text-xs font-semibold text-white">{unread} new</span>
+          <span className="rounded-full bg-brand-btn px-2.5 py-0.5 text-xs font-semibold text-white">{unread} new</span>
         )}
       </div>
 
       {items.length === 0 ? (
-        <p className="mt-4 text-sm text-ink-soft/60">
+        <p className="mt-4 text-sm text-ink-soft/70">
           No inquiries yet. Couples who view your profile can message you here.
         </p>
       ) : (
@@ -53,14 +53,14 @@ export default function VendorInquiries({ initial }: { initial: Inquiry[] }) {
                     {i.from_email}
                   </a>
                 </div>
-                <span className="flex-none text-xs text-ink-soft/50">{timeAgo(i.created_at)}</span>
+                <span className="flex-none text-xs text-ink-soft/70">{timeAgo(i.created_at)}</span>
               </div>
               <p className="mt-2 whitespace-pre-wrap text-sm text-ink-soft/85">{i.message}</p>
               {!i.read && (
                 <button
                   type="button"
                   onClick={() => markRead(i.id)}
-                  className="mt-2 text-xs font-semibold text-ink-soft/60 hover:text-brand-text"
+                  className="mt-2 text-xs font-semibold text-ink-soft/70 hover:text-brand-text"
                 >
                   Mark as read
                 </button>

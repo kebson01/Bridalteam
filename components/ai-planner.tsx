@@ -29,7 +29,7 @@ export default function AIPlanner() {
           </p>
           <Link
             href="/planner"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-brand-dark px-7 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-7 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
           >
             Open the full planner <span aria-hidden>→</span>
           </Link>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
+import { emptySearchPath, track } from "@/lib/events";
 import { LAUNCH_CITY } from "@/lib/site";
 import { type AreaId, METROS, type MetroId, isRegionWide, regionScope } from "@/lib/areas";
 import { type DirectoryFilters, type DirectoryPage, type DirectoryVendor, DIRECTORY_PAGE_SIZE, directoryHref, NO_FILTERS } from "@/lib/vendor-directory";
@@ -61,6 +62,12 @@ export default function VendorDirectoryList({ result }: { result: DirectoryPage 
     sent.current = filters.q;
     setQuery(filters.q);
   }, [filters.q]);
+  // What couples look for and we don't have, for /admin/analytics.
+  const nothingFor = result.matching === 0 ? filters.q : "";
+  useEffect(() => {
+    const path = emptySearchPath(nothingFor);
+    if (path) track("search_empty", path);
+  }, [nothingFor]);
   const stopTimer = () => {
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
@@ -106,7 +113,7 @@ export default function VendorDirectoryList({ result }: { result: DirectoryPage 
             Tell the AI planner your style, guest count and venue, and it will suggest which vendors to book and when.
           </span>
         </span>
-        <span className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white sm:self-auto">
+        <span className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white sm:self-auto">
           ✦ Match me with AI
         </span>
       </Link>
@@ -122,7 +129,7 @@ export default function VendorDirectoryList({ result }: { result: DirectoryPage 
         className="mt-5 flex flex-col gap-2 lg:flex-row lg:items-center"
       >
         <label className="flex flex-1 items-center gap-3 rounded-full border border-stone-2 bg-white px-4 shadow-sm focus-within:border-brand">
-          <svg aria-hidden viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 shrink-0 text-stone-3">
+          <svg aria-hidden viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 shrink-0 text-ink-soft/70">
             <circle cx="9" cy="9" r="6" />
             <path d="m17 17-3.5-3.5" strokeLinecap="round" />
           </svg>
@@ -134,7 +141,7 @@ export default function VendorDirectoryList({ result }: { result: DirectoryPage 
             onChange={(e) => type(e.target.value)}
             placeholder={`Search vendor name, style or specialty, e.g. 'photographer in ${LAUNCH_CITY}'`}
             aria-label="Search vendors"
-            className="w-full bg-transparent py-3 text-sm text-ink outline-none placeholder:text-stone-3"
+            className="w-full bg-transparent py-3 text-sm text-ink outline-none placeholder:text-ink-soft/70"
           />
         </label>
 
@@ -175,7 +182,7 @@ export default function VendorDirectoryList({ result }: { result: DirectoryPage 
               fill="none"
               stroke="currentColor"
               strokeWidth="1.8"
-              className={`pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 ${category ? "text-white" : "text-stone-3"}`}
+              className={`pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 ${category ? "text-white" : "text-ink-soft/70"}`}
             >
               <path d="m6 8 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -207,7 +214,7 @@ export default function VendorDirectoryList({ result }: { result: DirectoryPage 
               fill="none"
               stroke="currentColor"
               strokeWidth="1.8"
-              className={`pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 ${metro ? "text-white" : "text-stone-3"}`}
+              className={`pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 ${metro ? "text-white" : "text-ink-soft/70"}`}
             >
               <path d="m6 8 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -218,7 +225,7 @@ export default function VendorDirectoryList({ result }: { result: DirectoryPage 
 
       {areaChips.length > 0 && (
         <div role="group" aria-label="Area" className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="text-[13px] text-ink-soft/50">Narrow to</span>
+          <span className="text-[13px] text-ink-soft/70">Narrow to</span>
           {[{ id: null as AreaId | null, label: "All areas" }, ...areaChips].map((a) => (
             <button
               key={a.id ?? "all"}
@@ -244,7 +251,7 @@ export default function VendorDirectoryList({ result }: { result: DirectoryPage 
             <h2 id="spotlight-heading" className="flex items-center gap-2.5 text-2xl font-medium text-ink">
               <span className="h-6 w-1 rounded-full bg-brand" aria-hidden /> Spotlight
             </h2>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft/60">Featured vendors</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft/70">Featured vendors</span>
           </div>
           <div className="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {spotlight.map((v) => (
@@ -274,7 +281,7 @@ export default function VendorDirectoryList({ result }: { result: DirectoryPage 
                         <Star /> <b className="text-ink">{v.rating.average.toFixed(1)}</b> ({v.rating.count})
                       </span>
                     ) : (
-                      <span className="text-ink-soft/60">New on Bridal Team</span>
+                      <span className="text-ink-soft/70">New on Bridal Team</span>
                     )}
                     {v.packages_from != null && (
                       <span className="text-ink-soft">
@@ -287,7 +294,7 @@ export default function VendorDirectoryList({ result }: { result: DirectoryPage 
                     <Link href={`/v/${v.org_id}`} className="rounded-full border border-stone-2 py-2.5 text-center text-sm font-semibold text-ink hover:border-brand">
                       View profile
                     </Link>
-                    <Link href={`/v/${v.org_id}#contact`} className="rounded-full bg-gradient-to-r from-brand to-brand-dark py-2.5 text-center text-sm font-semibold text-white">
+                    <Link href={`/v/${v.org_id}#contact`} className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark py-2.5 text-center text-sm font-semibold text-white">
                       Contact
                     </Link>
                   </div>
@@ -350,11 +357,11 @@ export default function VendorDirectoryList({ result }: { result: DirectoryPage 
                         {v.category ?? "Vendor"}
                       </span>
                       {v.price_tier ? (
-                        <span className="text-[11px] font-semibold text-ink-soft/60">{TIER_LABEL[v.price_tier]}</span>
+                        <span className="text-[11px] font-semibold text-ink-soft/70">{TIER_LABEL[v.price_tier]}</span>
                       ) : null}
                     </span>
                     <h3 className="mt-1 truncate text-lg font-medium leading-snug text-ink">{v.business_name}</h3>
-                    {(v.city || v.region) && <span className="block truncate text-xs text-ink-soft/60">{where(v)}</span>}
+                    {(v.city || v.region) && <span className="block truncate text-xs text-ink-soft/70">{where(v)}</span>}
                     <span className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
                       <span className="inline-flex min-w-0 items-center gap-1 text-ink-soft">
                         {v.rating ? (

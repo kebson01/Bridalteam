@@ -19,11 +19,11 @@ export default function ClaimButton({ token }: { token: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
+        className="w-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
       >
         {pending ? "Claiming…" : "This is my business — claim it"}
       </button>
-      <p className="mt-3 text-center text-xs leading-relaxed text-ink-soft/60">
+      <p className="mt-3 text-center text-xs leading-relaxed text-ink-soft/70">
         Claiming doesn&rsquo;t publish anything. You&rsquo;ll land in your vendor account
         where you can edit every detail, add photos, or delete the listing entirely.
       </p>

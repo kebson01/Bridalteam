@@ -90,9 +90,9 @@ function VendorCard({
       {/* Money line — always visible */}
       <div className="mt-4 grid grid-cols-2 gap-3">
         <label className="block">
-          <span className="text-xs font-medium uppercase tracking-wide text-ink-soft/50">Cost</span>
+          <span className="text-xs font-medium uppercase tracking-wide text-ink-soft/70">Cost</span>
           <div className="relative mt-1">
-            <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-ink-soft/50">$</span>
+            <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-ink-soft/70">$</span>
             <input
               inputMode="decimal"
               defaultValue={dollarStr(vendor.cost_cents)}
@@ -104,9 +104,9 @@ function VendorCard({
           </div>
         </label>
         <label className="block">
-          <span className="text-xs font-medium uppercase tracking-wide text-ink-soft/50">Paid</span>
+          <span className="text-xs font-medium uppercase tracking-wide text-ink-soft/70">Paid</span>
           <div className="relative mt-1">
-            <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-ink-soft/50">$</span>
+            <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-ink-soft/70">$</span>
             <input
               inputMode="decimal"
               defaultValue={dollarStr(vendor.paid_cents)}
@@ -120,7 +120,7 @@ function VendorCard({
       </div>
 
       {vendor.cost_cents > 0 && vendor.paid_cents < vendor.cost_cents && (
-        <p className="mt-2 text-xs text-ink-soft/60">
+        <p className="mt-2 text-xs text-ink-soft/70">
           {money(vendor.cost_cents - vendor.paid_cents)} remaining
         </p>
       )}
@@ -203,14 +203,14 @@ export default function VendorManager({
           <input value={category} onChange={(e) => setCategory(e.target.value)} placeholder="Category (e.g. Florist)"
             className={`${field} sm:w-48`} />
           <button type="button" onClick={add} disabled={pending}
-            className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-2 text-sm font-semibold text-white disabled:opacity-60">
+            className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-2 text-sm font-semibold text-white disabled:opacity-60">
             Add
           </button>
         </div>
       </div>
 
       {vendors.length === 0 ? (
-        <p className="py-8 text-center text-sm text-ink-soft/60">
+        <p className="py-8 text-center text-sm text-ink-soft/70">
           No vendors yet. Add the ones you&rsquo;re considering or have booked.
         </p>
       ) : (

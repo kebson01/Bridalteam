@@ -169,14 +169,14 @@ export default function TableInspector({
 
         <div className="mt-4 grid grid-cols-2 gap-3">
           <div className="rounded-xl bg-stone-4/60 p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-ink-soft/60">Assigned</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-ink-soft/70">Assigned</p>
             <p className="mt-0.5 font-display text-xl text-ink">
               {taken.length + seating.overflow.length} guests
             </p>
             <p className="text-xs text-ink-soft/70">{open === 1 ? "1 open seat" : `${open} open seats`}</p>
           </div>
           <div className="rounded-xl bg-stone-4/60 p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-ink-soft/60">Dietary</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-ink-soft/70">Dietary</p>
             <p className={`mt-0.5 font-display text-xl ${tagged.length ? "text-brand-text" : "text-ink"}`}>
               {tagged.length} {tagged.length === 1 ? "note" : "notes"}
             </p>
@@ -221,10 +221,10 @@ export default function TableInspector({
         {item.seats > 0 && (
           <div className="mt-6">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft/60">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft/70">
                 Seat roster ({item.seats} chairs)
               </h3>
-              {saving && <span className="text-xs text-ink-soft/60">Saving…</span>}
+              {saving && <span className="text-xs text-ink-soft/70">Saving…</span>}
             </div>
 
             {pickedGuest && (
@@ -282,7 +282,7 @@ export default function TableInspector({
                     >
                       <span
                         className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
-                          g ? "bg-brand text-white" : "bg-white text-ink-soft/60 ring-1 ring-stone-2"
+                          g ? "bg-brand-btn text-white" : "bg-white text-ink-soft/70 ring-1 ring-stone-2"
                         }`}
                         title={g ? initials(g.name) : undefined}
                       >
@@ -305,7 +305,7 @@ export default function TableInspector({
                         ) : (
                           <>
                             <p className="text-sm font-semibold text-ink-soft">Seat {n} available</p>
-                            <p className="text-xs text-ink-soft/60">
+                            <p className="text-xs text-ink-soft/70">
                               {unseated.length ? `${unseated.length} guests waiting for a table` : "Everyone confirmed has a table"}
                             </p>
                           </>
@@ -318,7 +318,7 @@ export default function TableInspector({
                           aria-label={isPicked ? `Cancel moving ${g.name}` : `Move ${g.name}`}
                           aria-pressed={isPicked}
                           className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-                            isPicked ? "bg-brand text-white" : "bg-stone-4 text-ink-soft hover:bg-stone-2"
+                            isPicked ? "bg-brand-btn text-white" : "bg-stone-4 text-ink-soft hover:bg-stone-2"
                           }`}
                         >
                           <Icon name="swap" />
@@ -369,11 +369,11 @@ export default function TableInspector({
                                 {dietaryTags(u.dietary).map((t) => (
                                   <Tag key={t}>{t}</Tag>
                                 ))}
-                                <span className="ml-auto truncate text-xs text-ink-soft/60">{u.household}</span>
+                                <span className="ml-auto truncate text-xs text-ink-soft/70">{u.household}</span>
                               </button>
                             </li>
                           ))}
-                          {!matches.length && <li className="px-2 py-1.5 text-sm text-ink-soft/60">No one waiting matches.</li>}
+                          {!matches.length && <li className="px-2 py-1.5 text-sm text-ink-soft/70">No one waiting matches.</li>}
                         </ul>
                       </div>
                     )}

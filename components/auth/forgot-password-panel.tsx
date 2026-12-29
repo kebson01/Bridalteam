@@ -106,7 +106,7 @@ export default function ForgotPasswordPanel() {
       <button
         type="submit"
         disabled={busy || (CAPTCHA_REQUIRED && !captchaToken)}
-        className="w-full rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
+        className="w-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
       >
         {busy ? "Sending…" : "Send reset link"}
       </button>

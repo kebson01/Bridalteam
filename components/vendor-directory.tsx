@@ -47,7 +47,7 @@ export default function VendorDirectory({ venues }: { venues: Partial<Venue>[] }
         />
         <Link
           href="/planner"
-          className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-center text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+          className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-center text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
         >
           Match me with AI
         </Link>
@@ -62,7 +62,7 @@ export default function VendorDirectory({ venues }: { venues: Partial<Venue>[] }
               aria-pressed={category === null}
               className={`rounded-full border px-4 py-2 text-sm transition-colors ${
                 category === null
-                  ? "border-brand bg-brand text-white"
+                  ? "border-brand bg-brand-btn text-white"
                   : "border-stone-2 bg-white text-ink-soft hover:border-brand hover:text-brand-text"
               }`}
             >
@@ -77,7 +77,7 @@ export default function VendorDirectory({ venues }: { venues: Partial<Venue>[] }
                 aria-pressed={c === category}
                 className={`rounded-full border px-4 py-2 text-sm transition-colors ${
                   c === category
-                    ? "border-brand bg-brand text-white"
+                    ? "border-brand bg-brand-btn text-white"
                     : "border-stone-2 bg-white text-ink-soft hover:border-brand hover:text-brand-text"
                 }`}
               >
@@ -88,7 +88,7 @@ export default function VendorDirectory({ venues }: { venues: Partial<Venue>[] }
         </ul>
       )}
 
-      <p className="mt-6 text-sm text-ink-soft/60">
+      <p className="mt-6 text-sm text-ink-soft/70">
         {filtered.length === venues.length
           ? `${venues.length} ${venues.length === 1 ? "vendor" : "vendors"}`
           : `${filtered.length} of ${venues.length} vendors`}
@@ -125,7 +125,7 @@ export default function VendorDirectory({ venues }: { venues: Partial<Venue>[] }
                   </span>
                 )}
                 {v.featured && (
-                  <span className="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
+                  <span className="absolute left-3 top-3 rounded-full bg-brand-btn px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
                     Featured
                   </span>
                 )}

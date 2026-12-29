@@ -33,7 +33,7 @@ export default function TaskText({
 
   return (
     <>
-      <span className={`flex-1 text-sm ${task.completed_at ? "text-ink-soft/50 line-through" : "text-ink"}`}>
+      <span className={`flex-1 text-sm ${task.completed_at ? "text-ink-soft/70 line-through" : "text-ink"}`}>
         {task.title}
       </span>
       {due && <span className={`text-xs ${due.tone}`}>{due.text}</span>}

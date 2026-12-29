@@ -110,7 +110,7 @@ export default function ConnectYourAiPage() {
               ],
             ].map(([title, body], i) => (
               <li key={title} className="flex gap-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-deep font-display text-white">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-btn to-brand-btn-dark font-display text-white">
                   {i + 1}
                 </span>
                 <div>
@@ -180,7 +180,7 @@ export default function ConnectYourAiPage() {
               <details key={f.q} className="group rounded-2xl border border-stone-2 bg-white px-5 py-4 open:shadow-card">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-ink">
                   {f.q}
-                  <span aria-hidden className="text-lg leading-none text-ink-soft/50 transition-transform group-open:rotate-45">+</span>
+                  <span aria-hidden className="text-lg leading-none text-ink-soft/70 transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 text-sm leading-relaxed text-ink-soft/85">{f.a}</p>
               </details>
@@ -192,7 +192,7 @@ export default function ConnectYourAiPage() {
           <p className="text-ink-soft/70">Rather not set anything up?</p>
           <Link
             href="/planner"
-            className="mt-3 inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-7 py-3 text-sm font-semibold text-white"
+            className="mt-3 inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-7 py-3 text-sm font-semibold text-white"
           >
             ✦ Use the Bridal Team AI planner
           </Link>

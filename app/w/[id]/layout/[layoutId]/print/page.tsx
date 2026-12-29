@@ -109,7 +109,7 @@ export default async function LayoutPrintPage({
           </div>
         </div>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-5 pb-5 text-sm text-ink-soft">
-          <span className="text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft/50">Show</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft/70">Show</span>
           {LAYER_LABELS.filter(([k]) => k !== "photo" || layout.base_image_url).map(([k, label]) => {
             const next = { ...layers, [k]: !layers[k] };
             return (
@@ -117,7 +117,7 @@ export default async function LayoutPrintPage({
                 key={k}
                 href={`/w/${id}/layout/${layoutId}/print${hideParam(next)}`}
                 className={`rounded-full px-3 py-1 text-sm font-medium transition-colors ${
-                  layers[k] ? "bg-brand text-white" : "border border-stone-2 text-ink-soft hover:border-brand"
+                  layers[k] ? "bg-brand-btn text-white" : "border border-stone-2 text-ink-soft hover:border-brand"
                 }`}
                 aria-pressed={layers[k]}
               >
@@ -125,7 +125,7 @@ export default async function LayoutPrintPage({
               </Link>
             );
           })}
-          <span className="text-ink-soft/60">
+          <span className="text-ink-soft/70">
             · Choose &ldquo;Save as PDF&rdquo; as the printer to get a file you can email.
           </span>
         </div>
@@ -185,7 +185,7 @@ export default async function LayoutPrintPage({
                   >
                     <div className="flex items-baseline justify-between gap-2 border-b border-stone-2 pb-1.5">
                       <h3 className="font-semibold text-ink">{tableTitle(t.label)}</h3>
-                      <span className={`text-xs ${over ? "font-semibold text-red-700" : "text-ink-soft/60"}`}>
+                      <span className={`text-xs ${over ? "font-semibold text-red-700" : "text-ink-soft/70"}`}>
                         {count}/{t.seats} · {PIECES[t.kind].label}
                       </span>
                     </div>
@@ -194,7 +194,7 @@ export default async function LayoutPrintPage({
                         {chairs.map((g, i) =>
                           g ? (
                             <li key={g.id} className="flex gap-2">
-                              <span className="w-5 shrink-0 text-right text-xs leading-5 text-ink-soft/50">{i + 1}</span>
+                              <span className="w-5 shrink-0 text-right text-xs leading-5 text-ink-soft/70">{i + 1}</span>
                               <span>
                                 {g.name}
                                 {(g.dish || g.dietary) && (
@@ -215,7 +215,7 @@ export default async function LayoutPrintPage({
                         ))}
                       </ol>
                     ) : (
-                      <p className="mt-2 text-sm text-ink-soft/50">No one seated yet</p>
+                      <p className="mt-2 text-sm text-ink-soft/70">No one seated yet</p>
                     )}
                   </div>
                 );

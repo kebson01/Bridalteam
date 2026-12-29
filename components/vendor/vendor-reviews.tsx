@@ -144,12 +144,12 @@ export default function VendorReviews({
               type="button"
               onClick={submit}
               disabled={pending}
-              className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
             >
               {pending ? "Saving…" : mine ? "Update review" : "Post review"}
             </button>
             {mine && (
-              <button type="button" onClick={removeMine} className="text-sm text-ink-soft/60 hover:text-red-600">
+              <button type="button" onClick={removeMine} className="text-sm text-ink-soft/70 hover:text-red-600">
                 Delete
               </button>
             )}
@@ -157,7 +157,7 @@ export default function VendorReviews({
         </div>
       ) : (
         <p className="mt-4 rounded-2xl border border-dashed border-stone-2 bg-stone-4 p-5 text-sm text-ink-soft/70">
-          <Link href={`${LOGIN_URL}?next=/vendors`} className="font-semibold text-brand-text hover:underline">
+          <Link href={`${LOGIN_URL}?next=${encodeURIComponent(`/v/${vendorOrgId}#reviews`)}`} className="font-semibold text-brand-text hover:underline">
             Log in
           </Link>{" "}
           to leave a review.
@@ -166,7 +166,7 @@ export default function VendorReviews({
 
       {/* List */}
       {reviews.length === 0 ? (
-        <p className="mt-4 text-sm text-ink-soft/60">No reviews yet — be the first.</p>
+        <p className="mt-4 text-sm text-ink-soft/70">No reviews yet — be the first.</p>
       ) : (
         <ul className="mt-6 space-y-5">
           {reviews.map((r) => (

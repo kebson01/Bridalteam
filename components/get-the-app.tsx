@@ -39,7 +39,7 @@ export default function GetTheApp() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event(INSTALL_EVENT))}
-              className="mt-6 inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-7 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(243,103,5,0.8)] transition-transform hover:-translate-y-0.5"
+              className="mt-6 inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-7 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(243,103,5,0.8)] transition-transform hover:-translate-y-0.5"
             >
               Add to home screen
             </button>

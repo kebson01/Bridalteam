@@ -90,7 +90,7 @@ export default function WeddingRsvpPage() {
       <section className="mx-auto max-w-6xl px-5 py-16">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="text-2xl font-light uppercase tracking-wide text-ink">
+            <h2 className="text-2xl font-medium text-ink">
               One list, from save-the-date to seating chart
             </h2>
             <p className="mt-4 max-w-lg leading-relaxed text-ink-soft/85">
@@ -100,7 +100,7 @@ export default function WeddingRsvpPage() {
             </p>
             <Link
               href={SIGNUP_URL}
-              className="mt-8 inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+              className="mt-8 inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
             >
               {CTA_LABEL}
             </Link>
@@ -115,11 +115,11 @@ export default function WeddingRsvpPage() {
                   YOU&rsquo;RE INVITED
                 </p>
                 <p className="mt-2 font-display text-2xl font-semibold text-ink">Alex &amp; Jordan</p>
-                <p className="mt-1 text-xs text-ink-soft/60">The Rivera family · 3 seats</p>
+                <p className="mt-1 text-xs text-ink-soft/70">The Rivera family · 3 seats</p>
               </div>
               <div className="space-y-4 px-6 py-6">
                 <div className="flex gap-3">
-                  <span className="flex-1 rounded-full bg-brand px-4 py-2.5 text-center text-xs font-semibold text-white">
+                  <span className="flex-1 rounded-full bg-brand-btn px-4 py-2.5 text-center text-xs font-semibold text-white">
                     Joyfully accepts
                   </span>
                   <span className="flex-1 rounded-full border border-stone-2 px-4 py-2.5 text-center text-xs font-semibold text-ink-soft">
@@ -140,7 +140,7 @@ export default function WeddingRsvpPage() {
                 </div>
               </div>
             </div>
-            <figcaption className="mt-3 text-center text-xs text-ink-soft/60">
+            <figcaption className="mt-3 text-center text-xs text-ink-soft/70">
               Example only. Your guests see your names, your menu and their own seats.
             </figcaption>
           </figure>
@@ -149,7 +149,7 @@ export default function WeddingRsvpPage() {
 
       <section className="border-t border-stone-2 bg-stone-4 py-16">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="text-center text-2xl font-light uppercase tracking-wide text-ink">
+          <h2 className="text-center text-2xl font-medium text-ink">
             What you can do
           </h2>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -164,7 +164,7 @@ export default function WeddingRsvpPage() {
       </section>
 
       <section className="mx-auto max-w-5xl px-5 py-16">
-        <h2 className="text-center text-2xl font-light uppercase tracking-wide text-ink">How it works</h2>
+        <h2 className="text-center text-2xl font-medium text-ink">How it works</h2>
         <ol className="mt-10 grid gap-6 md:grid-cols-3">
           {STEPS.map(([title, body], i) => (
             <li key={title} className="rounded-2xl border border-stone-2 bg-white p-6 shadow-card">
@@ -178,7 +178,7 @@ export default function WeddingRsvpPage() {
 
       <section className="border-t border-stone-2 bg-stone-4 py-16">
         <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-center text-2xl font-light uppercase tracking-wide text-ink">Questions</h2>
+          <h2 className="text-center text-2xl font-medium text-ink">Questions</h2>
           <div className="mt-8 space-y-4">
             {FAQS.map((f) => (
               <div key={f.q} className="rounded-2xl border border-stone-2 bg-white p-6">
@@ -191,7 +191,7 @@ export default function WeddingRsvpPage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-5 py-16 text-center">
-        <h2 className="text-2xl font-light uppercase tracking-wide text-ink">Still writing the list?</h2>
+        <h2 className="text-2xl font-medium text-ink">Still writing the list?</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-soft/80">
           Read{" "}
           <Link href="/guides/wedding-guest-list" className="text-brand-text underline">
@@ -217,7 +217,7 @@ export default function WeddingRsvpPage() {
         </p>
         <Link
           href={SIGNUP_URL}
-          className="mt-8 inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+          className="mt-8 inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
         >
           {CTA_LABEL}
         </Link>

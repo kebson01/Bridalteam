@@ -95,7 +95,7 @@ export default async function PrintPage({
               href={`/w/${id}/guests/print?view=cards`}
               className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
                 view === "cards"
-                  ? "bg-brand text-white"
+                  ? "bg-brand-btn text-white"
                   : "border border-stone-2 text-ink-soft hover:border-brand"
               }`}
             >
@@ -105,7 +105,7 @@ export default async function PrintPage({
               href={`/w/${id}/guests/print?view=seating`}
               className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
                 view === "seating"
-                  ? "bg-brand text-white"
+                  ? "bg-brand-btn text-white"
                   : "border border-stone-2 text-ink-soft hover:border-brand"
               }`}
             >
@@ -121,7 +121,7 @@ export default async function PrintPage({
 
       <div className="mx-auto max-w-5xl px-5 py-8 print:max-w-none print:px-0 print:py-0">
         {seats.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-stone-2 bg-white p-12 text-center text-sm text-ink-soft/60 print:hidden">
+          <p className="rounded-2xl border border-dashed border-stone-2 bg-white p-12 text-center text-sm text-ink-soft/70 print:hidden">
             Nobody has accepted yet, so there&rsquo;s nothing to print.
           </p>
         ) : view === "cards" ? (
@@ -134,7 +134,7 @@ export default async function PrintPage({
                 className="flex h-44 break-inside-avoid flex-col items-center justify-center rounded-xl border border-stone-2 bg-white p-5 text-center print:rounded-none print:border-dashed"
               >
                 {couple && (
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-ink-soft/50">{couple}</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-ink-soft/70">{couple}</p>
                 )}
                 <p className="mt-2 font-display text-2xl font-light text-ink">{s.name}</p>
                 {s.table && (
@@ -164,7 +164,7 @@ export default async function PrintPage({
               >
                 <div className="flex items-baseline justify-between border-b border-stone-2 pb-2">
                   <h2 className="font-display text-lg font-semibold text-ink">{table}</h2>
-                  <span className="text-xs text-ink-soft/60">
+                  <span className="text-xs text-ink-soft/70">
                     {people.length} {people.length === 1 ? "seat" : "seats"}
                   </span>
                 </div>
@@ -172,7 +172,7 @@ export default async function PrintPage({
                   {people.map((p, i) => (
                     <li key={i} className="flex items-baseline justify-between gap-3 text-sm">
                       <span className="text-ink">{p.name}</span>
-                      <span className="text-xs text-ink-soft/60">{p.dish ?? "—"}</span>
+                      <span className="text-xs text-ink-soft/70">{p.dish ?? "—"}</span>
                     </li>
                   ))}
                 </ul>

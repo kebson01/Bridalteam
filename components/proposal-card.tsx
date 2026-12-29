@@ -105,9 +105,9 @@ export default function ProposalCard({ proposal, weddingId }: { proposal: Propos
                   onChange={() => setPicked((p) => p.map((v, j) => (j === i ? !v : v)))}
                   className="mt-0.5 h-4 w-4 flex-none accent-[var(--color-brand-dark)]"
                 />
-                <span className={picked[i] ? "text-ink" : "text-ink-soft/40 line-through"}>
+                <span className={picked[i] ? "text-ink" : "text-ink-soft/70 line-through"}>
                   {main}
-                  {detail && <span className="ml-1.5 text-xs text-ink-soft/60">{detail}</span>}
+                  {detail && <span className="ml-1.5 text-xs text-ink-soft/70">{detail}</span>}
                 </span>
               </label>
             </li>
@@ -132,7 +132,7 @@ export default function ProposalCard({ proposal, weddingId }: { proposal: Propos
         type="button"
         onClick={add}
         disabled={pending || count === 0}
-        className="mt-3 w-full rounded-full bg-gradient-to-r from-brand to-brand-dark py-2.5 text-sm font-semibold text-white transition-opacity disabled:opacity-50"
+        className="mt-3 w-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark py-2.5 text-sm font-semibold text-white transition-opacity disabled:opacity-50"
       >
         {pending ? "Adding…" : proposal.kind === "website" ? "Save as my website draft" : `Add ${count} ${noun} to my ${target.label}`}
       </button>

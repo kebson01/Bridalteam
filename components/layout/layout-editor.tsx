@@ -732,7 +732,7 @@ export default function LayoutEditor({
                     />
                   </label>
                 )}
-                <p className="mt-2 text-xs text-ink-soft/60">Hidden layers stay saved and are left out of the image and print.</p>
+                <p className="mt-2 text-xs text-ink-soft/70">Hidden layers stay saved and are left out of the image and print.</p>
               </fieldset>
             </details>
             <span className="mx-1 h-5 w-px bg-stone-2" aria-hidden />
@@ -762,7 +762,7 @@ export default function LayoutEditor({
             {/* The print page reads what's saved, so it waits for the save. */}
             <a
               href={`/w/${weddingId}/layout/${layoutId}/print${hiddenLayers}`}
-              className={`inline-flex h-9 items-center gap-1.5 rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-deep ${
+              className={`inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-btn px-4 text-sm font-semibold text-white hover:bg-brand-btn-dark ${
                 status === "saved" ? "" : "pointer-events-none opacity-50"
               }`}
               aria-disabled={status !== "saved"}
@@ -807,8 +807,8 @@ export default function LayoutEditor({
               {/* Library */}
               <div className="order-2 min-w-0 lg:order-1">
                 <div className={`${PANEL} p-3 lg:sticky lg:top-16`}>
-                  <p className="px-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-soft/60">Library</p>
-                  <p className="px-1 text-xs text-ink-soft/60">Tap to add, or drag onto the room</p>
+                  <p className="px-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-soft/70">Library</p>
+                  <p className="px-1 text-xs text-ink-soft/70">Tap to add, or drag onto the room</p>
                   <div className="mt-2 grid grid-cols-4 gap-0.5 rounded-lg bg-stone-4 p-0.5" role="tablist">
                     {PIECE_GROUPS.map((g) => (
                       <button
@@ -843,7 +843,7 @@ export default function LayoutEditor({
                         </span>
                         <span className="min-w-0">
                           <span className="block whitespace-nowrap text-sm font-medium text-ink">{PIECES[k].label}</span>{" "}
-                          <span className="block whitespace-nowrap text-xs text-ink-soft/60">{pieceNote(k)}</span>
+                          <span className="block whitespace-nowrap text-xs text-ink-soft/70">{pieceNote(k)}</span>
                         </span>
                       </button>
                     ))}
@@ -982,7 +982,7 @@ export default function LayoutEditor({
 function Stat({ label, value, tone }: { label: string; value: string; tone?: string }) {
   return (
     <div className="flex items-baseline gap-1.5">
-      <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft/50">{label}</dt>
+      <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft/70">{label}</dt>
       <dd className={`font-semibold ${tone ?? "text-ink"}`}>{value}</dd>
     </div>
   );
@@ -1012,7 +1012,7 @@ function Overview({
   return (
     <div className="space-y-4">
       <div className={`${PANEL} p-5`}>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-soft/60">Seating</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-soft/70">Seating</p>
         {confirmed === null ? (
           <p className="mt-2 text-sm text-ink-soft/70">The guest list couldn&rsquo;t be loaded.</p>
         ) : confirmed === 0 ? (
@@ -1038,7 +1038,7 @@ function Overview({
       </div>
 
       <div className={`${PANEL} p-5`}>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-soft/60">Walkways &amp; clashes</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-soft/70">Walkways &amp; clashes</p>
         {clashIds.length + tightPairs.length === 0 ? (
           <p className="mt-2 flex items-center gap-2 text-sm text-emerald-700">
             <Icon name="check" /> No overlaps, and at least 36″ behind every chair.

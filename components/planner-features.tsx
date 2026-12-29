@@ -48,7 +48,7 @@ export default function PlannerFeatures() {
             </div>
           </li>
         ))}
-        <li className="flex gap-4 rounded-2xl bg-gradient-to-br from-brand-dark to-brand-deep p-5 text-white shadow-card sm:col-span-2">
+        <li className="flex gap-4 rounded-2xl bg-gradient-to-br from-brand-btn to-brand-btn-dark p-5 text-white shadow-card sm:col-span-2">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/20" aria-hidden="true">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
               <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />

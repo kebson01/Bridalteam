@@ -27,7 +27,7 @@ export default async function InspirationPage() {
       .select(columns)
       .eq(visibility, true)
       .order("created_at", { ascending: false });
-  const BASE = "id, image_url, title, theme, colors, media_type, media_url, like_count, source";
+  const BASE = "id, image_url, title, theme, colors, media_type, media_url, like_count, source, vendor_id";
 
   const [feed, { data: { user } }, showRealWeddings] = await Promise.all([
     feedQuery(`${BASE}, is_seed, retired_at`),

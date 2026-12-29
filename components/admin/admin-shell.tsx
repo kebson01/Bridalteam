@@ -88,7 +88,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   if (status === "checking") {
     return (
       <div className="flex min-h-[60vh] items-center justify-center bg-stone-4/60">
-        <p className="text-sm text-ink-soft/60">Loading admin…</p>
+        <p className="text-sm text-ink-soft/70">Loading admin…</p>
       </div>
     );
   }
@@ -100,7 +100,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     <nav aria-label="Admin sections" className="space-y-6">
       {NAV.map((group) => (
         <div key={group.title}>
-          <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft/45">{group.title}</p>
+          <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft/70">{group.title}</p>
           <ul className="mt-2 space-y-0.5">
             {group.items.map((item) => {
               const active = isActive(item.href);
@@ -151,16 +151,16 @@ export default function AdminShell({ children }: { children: ReactNode }) {
               </span>
             </div>
             <div className="flex items-center gap-2 sm:gap-3">
-              {username && <span className="hidden text-xs text-ink-soft/60 md:inline">Signed in as {username}</span>}
+              {username && <span className="hidden text-xs text-ink-soft/70 md:inline">Signed in as {username}</span>}
               {/* Wrapped: btn's own display would override "hidden" on the link itself. */}
               <span className="hidden sm:block">
                 <a href="/" target="_blank" rel="noreferrer" className={`${btn.secondary} px-3.5 py-2`}>
-                  <Icon name="external" className="size-4 text-ink-soft/60" />
+                  <Icon name="external" className="size-4 text-ink-soft/70" />
                   View site
                 </a>
               </span>
               <button type="button" onClick={lock} className={`${btn.secondary} px-3.5 py-2`}>
-                <Icon name="lock" className="size-4 text-ink-soft/60" />
+                <Icon name="lock" className="size-4 text-ink-soft/70" />
                 Lock
               </button>
             </div>
@@ -243,7 +243,7 @@ function SignIn({ onSignedIn }: { onSignedIn: () => void }) {
           </button>
         </form>
         {error && <p role="alert" className="mt-3 text-sm text-red-600">{error}</p>}
-        <p className="mt-6 text-xs text-ink-soft/50">
+        <p className="mt-6 text-xs text-ink-soft/70">
           Set <code>ADMIN_USERNAME</code>, <code>ADMIN_PASSWORD</code> and <code>SUPABASE_SERVICE_ROLE_KEY</code> in your server
           environment to enable admin.
         </p>

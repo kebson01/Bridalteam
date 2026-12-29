@@ -62,7 +62,7 @@ export default function RegistryManager({
           type="button"
           onClick={add}
           disabled={pending || !label.trim() || !url.trim()}
-          className="flex-none rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+          className="flex-none rounded-lg bg-brand-btn px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
         >
           Add
         </button>
@@ -101,7 +101,7 @@ export default function RegistryManager({
                 type="button"
                 onClick={() => remove(l.id)}
                 aria-label="Remove link"
-                className="flex-none text-ink-soft/40 hover:text-red-600"
+                className="flex-none text-ink-soft/70 hover:text-red-600"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   <path d="M18 6 6 18M6 6l12 12" />

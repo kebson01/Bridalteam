@@ -131,7 +131,7 @@ export default function WeddingTools({
                   </div>
                   <div className="mt-auto pt-3">
                     {t.core ? (
-                      <span className="block rounded-full bg-stone-4 py-1.5 text-center text-xs font-semibold text-ink-soft/60">
+                      <span className="block rounded-full bg-stone-4 py-1.5 text-center text-xs font-semibold text-ink-soft/70">
                         Always included
                       </span>
                     ) : (
@@ -143,7 +143,7 @@ export default function WeddingTools({
                         className={`w-full rounded-full py-1.5 text-xs font-semibold transition-colors disabled:opacity-60 ${
                           added
                             ? "border border-brand/40 bg-brand/10 text-brand-text hover:bg-brand/15"
-                            : "bg-gradient-to-r from-brand to-brand-dark text-white hover:opacity-90"
+                            : "bg-gradient-to-r from-brand-btn to-brand-btn-dark text-white hover:opacity-90"
                         }`}
                       >
                         {added ? "✓ Added — remove" : `+ Add ${t.nav}`}
@@ -163,7 +163,7 @@ export default function WeddingTools({
             >
               Add everything
             </button>
-            <span className="text-ink-soft/40">·</span>
+            <span className="text-ink-soft/70">·</span>
             <button
               type="button"
               disabled={pending}
@@ -197,7 +197,7 @@ export default function WeddingTools({
                     disabled={pending}
                     aria-label={`Remove ${t.name} from your dashboard`}
                     title="Remove from dashboard"
-                    className="relative z-10 rounded-full px-2 py-0.5 text-xs text-ink-soft/50 opacity-100 transition hover:bg-stone-4 hover:text-brand-text sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100"
+                    className="relative z-10 rounded-full px-2 py-0.5 text-xs text-ink-soft/70 opacity-100 transition hover:bg-stone-4 hover:text-brand-text sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100"
                   >
                     ✕
                   </button>
@@ -205,18 +205,18 @@ export default function WeddingTools({
               </div>
               <h3 className="mt-3 font-medium text-ink">{t.name}</h3>
               {stat && (
-                <p className={`mt-1 text-sm font-semibold ${empty ? "text-ink-soft/50" : "text-brand-text"}`}>
+                <p className={`mt-1 text-sm font-semibold ${empty ? "text-ink-soft/70" : "text-brand-text"}`}>
                   {stat.line}
                 </p>
               )}
-              <p className="mt-1 text-xs leading-relaxed text-ink-soft/60">{t.blurb}</p>
+              <p className="mt-1 text-xs leading-relaxed text-ink-soft/70">{t.blurb}</p>
               {/* The whole card is the link; the visible button is the label. */}
               <div className="mt-auto pt-4">
               <Link
                 href={t.path(weddingId)}
                 className={`block rounded-full py-2 text-center text-xs font-semibold transition-colors after:absolute after:inset-0 after:rounded-2xl after:content-[''] ${
                   empty
-                    ? "bg-gradient-to-r from-brand to-brand-dark text-white"
+                    ? "bg-gradient-to-r from-brand-btn to-brand-btn-dark text-white"
                     : "border border-stone-2 text-ink group-hover:border-brand group-hover:text-brand-text"
                 }`}
               >
@@ -230,7 +230,7 @@ export default function WeddingTools({
           <button
             type="button"
             onClick={() => setBrowsing(true)}
-            className="flex h-full min-h-40 w-full flex-col items-center justify-center rounded-2xl border border-dashed border-stone-5 p-5 text-sm font-semibold text-ink-soft/60 transition-colors hover:border-brand hover:text-brand-text"
+            className="flex h-full min-h-40 w-full flex-col items-center justify-center rounded-2xl border border-dashed border-stone-5 p-5 text-sm font-semibold text-ink-soft/70 transition-colors hover:border-brand hover:text-brand-text"
           >
             <span aria-hidden className="text-2xl">+</span>
             Add a tool

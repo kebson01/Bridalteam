@@ -66,7 +66,7 @@ export default async function VendorsPage({ searchParams }: { searchParams: Sear
                 meantime, let the AI planner suggest what to book and when.
               </p>
               <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Link href="/planner" className="inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white">
+                <Link href="/planner" className="inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white">
                   Ask the AI planner
                 </Link>
                 <Link href="/for-vendors" className="inline-flex rounded-full border border-stone-2 px-6 py-3 text-sm font-semibold text-ink-soft hover:border-brand">

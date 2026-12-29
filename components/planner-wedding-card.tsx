@@ -59,7 +59,7 @@ export default function PlannerWeddingCard({ wedding, signedIn }: { wedding: Pla
         </div>
         <Link
           href={signedIn ? "/onboarding" : SIGNUP_URL}
-          className="inline-flex shrink-0 items-center justify-center self-start rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white sm:self-auto"
+          className="inline-flex shrink-0 items-center justify-center self-start rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white sm:self-auto"
         >
           {signedIn ? "Add my wedding" : "Start free"}
         </Link>
@@ -81,7 +81,7 @@ export default function PlannerWeddingCard({ wedding, signedIn }: { wedding: Pla
     <div className="rounded-3xl border border-stone-2 bg-gradient-to-br from-white to-brand-wash/70 p-5 shadow-card">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-deep text-white" aria-hidden="true">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand-btn to-brand-btn-dark text-white" aria-hidden="true">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
               <path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 4 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.3 0 5.7 3.1 4.5 6.6-1.7 4.8-9.2 9.4-9.2 9.4z" />
             </svg>
@@ -105,7 +105,7 @@ export default function PlannerWeddingCard({ wedding, signedIn }: { wedding: Pla
             <Icon d={t.icon} />
             <div className="min-w-0">
               <dt className="sr-only">{t.label}</dt>
-              <dd className={`truncate text-sm ${t.value ? "text-ink" : "text-ink-soft/50"}`}>{t.value ?? `Add ${t.label.toLowerCase()}`}</dd>
+              <dd className={`truncate text-sm ${t.value ? "text-ink" : "text-ink-soft/70"}`}>{t.value ?? `Add ${t.label.toLowerCase()}`}</dd>
             </div>
           </div>
         ))}
@@ -126,7 +126,7 @@ export default function PlannerWeddingCard({ wedding, signedIn }: { wedding: Pla
           aria-valuemax={100}
           aria-valuenow={pct}
         >
-          <div className="h-full rounded-full bg-gradient-to-r from-brand to-brand-deep" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark" style={{ width: `${pct}%` }} />
         </div>
       </div>
     </div>

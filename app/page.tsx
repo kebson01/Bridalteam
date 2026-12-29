@@ -1,5 +1,6 @@
 import AIPlanner from "@/components/ai-planner";
 import GetTheApp from "@/components/get-the-app";
+import { canonicalCategory } from "@/lib/categories";
 import { fetchAll } from "@/lib/supabase/fetch-all";
 import { HomeHero, HomeVendors, HowItWorks, RealWeddings, WholeTeam } from "@/components/home-sections";
 import { summarizeVendors, type HomeVendorSummary } from "@/lib/home-vendors";
@@ -56,6 +57,7 @@ async function homeVendors(): Promise<HomeVendorSummary> {
     return summarizeVendors(
       (data ?? []).map(({ packages, vendor_plan, ...v }) => ({
         ...v,
+        category: canonicalCategory(v.category),
         featured: publicPlan({ vendor_plan }) === "featured",
         packages_from: lowestPrice(readPackages(packages)),
       })),

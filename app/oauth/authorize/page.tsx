@@ -141,7 +141,7 @@ export default async function AuthorizePage({
               <div className="mt-6 flex gap-3">
                 <button
                   type="submit"
-                  className="flex-1 rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white"
+                  className="flex-1 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white"
                 >
                   Allow
                 </button>

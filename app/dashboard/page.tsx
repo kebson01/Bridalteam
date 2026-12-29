@@ -99,7 +99,7 @@ function GuestHome({ weddings }: { weddings: WeddingRow[] }) {
           <p className="text-sm text-ink-soft/80">Planning a wedding of your own?</p>
           <Link
             href="/onboarding"
-            className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2 text-sm font-semibold text-white"
+            className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2 text-sm font-semibold text-white"
           >
             Set up my wedding
           </Link>
@@ -177,7 +177,7 @@ export default async function DashboardPage() {
             </p>
             <Link
               href="/connect"
-              className="rounded-full border border-brand px-5 py-2 text-sm font-semibold text-brand-text transition-colors hover:bg-brand hover:text-white"
+              className="rounded-full border border-brand px-5 py-2 text-sm font-semibold text-brand-text transition-colors hover:bg-brand-btn hover:text-white"
             >
               Connect a couple
             </Link>
@@ -194,7 +194,7 @@ export default async function DashboardPage() {
             </p>
             <Link
               href="/onboarding"
-              className="mt-6 inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white"
+              className="mt-6 inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white"
             >
               {isCompany ? "Add a wedding" : "Set up my wedding"}
             </Link>

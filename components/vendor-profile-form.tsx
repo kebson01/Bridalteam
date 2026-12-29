@@ -27,7 +27,7 @@ const ABOUT_MAX = 2000;
 const INPUT =
   "mt-2 w-full rounded-lg border border-stone-2 bg-white px-4 py-2.5 text-sm text-ink outline-none transition-colors focus:border-brand disabled:opacity-60";
 const LABEL = "text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft";
-const HINT = "mt-1.5 text-xs text-ink-soft/60";
+const HINT = "mt-1.5 text-xs text-ink-soft/70";
 
 function Req() {
   return <span className="ml-0.5 text-brand-text" aria-hidden>*</span>;
@@ -37,7 +37,7 @@ function Req() {
 function IconInput({ icon, ...props }: { icon: Parameters<typeof Icon>[0]["name"] } & React.ComponentProps<"input">) {
   return (
     <div className="relative">
-      <span className="pointer-events-none absolute left-3.5 top-1/2 mt-1 -translate-y-1/2 text-ink-soft/40">
+      <span className="pointer-events-none absolute left-3.5 top-1/2 mt-1 -translate-y-1/2 text-ink-soft/70">
         <Icon name={icon} className="h-4 w-4" />
       </span>
       <input {...props} className={`${INPUT} pl-10`} />
@@ -137,7 +137,7 @@ export default function VendorProfileForm({
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>
-                <span className="pointer-events-none absolute right-3.5 top-1/2 mt-1 -translate-y-1/2 text-ink-soft/60">
+                <span className="pointer-events-none absolute right-3.5 top-1/2 mt-1 -translate-y-1/2 text-ink-soft/70">
                   <Icon name="chevron" className="h-4 w-4" />
                 </span>
               </div>
@@ -148,7 +148,7 @@ export default function VendorProfileForm({
           <label className="mt-5 block">
             <span className="flex items-baseline justify-between gap-3">
               <span className={LABEL}>About your business<Req /></span>
-              <span className="text-xs text-ink-soft/50">
+              <span className="text-xs text-ink-soft/70">
                 {aboutLength} / {ABOUT_MAX} characters
               </span>
             </span>
@@ -190,7 +190,7 @@ export default function VendorProfileForm({
               <IconInput icon="phone" type="tel" name="phone" defaultValue={profile.phone ?? ""} disabled={pending} placeholder="(305) 555-0100" />
             </label>
           </div>
-          <p className="mt-4 text-xs text-ink-soft/50">
+          <p className="mt-4 text-xs text-ink-soft/70">
             <span className="text-brand-text">*</span> Needed for a complete listing.
           </p>
         </SectionCard>
@@ -232,7 +232,7 @@ export default function VendorProfileForm({
                 <p className="text-sm font-semibold text-ink">
                   {pending ? "Saving your changes…" : "You have unsaved changes"}
                 </p>
-                <p className="text-xs text-ink-soft/60">
+                <p className="text-xs text-ink-soft/70">
                   Changes to your profile, pricing and packages are saved together.
                 </p>
               </div>
@@ -249,7 +249,7 @@ export default function VendorProfileForm({
               <button
                 type="submit"
                 disabled={pending}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-70"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-70"
               >
                 <Icon name="save" className="h-4 w-4" />
                 {pending ? "Saving…" : "Save changes"}

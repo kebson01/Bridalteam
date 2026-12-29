@@ -51,7 +51,7 @@ export default async function IdeasPage({
           <Link href={`/w/${id}`} className="text-sm font-semibold text-brand-text hover:text-brand-deep">
             ← Back to overview
           </Link>
-          <h1 className="mt-3 text-3xl font-light uppercase tracking-wide text-ink">Saved ideas</h1>
+          <h1 className="mt-3 text-3xl font-medium text-ink">Saved ideas</h1>
           {names && <p className="mt-1 text-sm text-ink-soft/70">{names}</p>}
           <WeddingNav weddingId={id} active="ideas" />
         </div>
@@ -67,7 +67,7 @@ export default async function IdeasPage({
             </p>
             <Link
               href="/inspiration"
-              className="mt-6 inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white"
+              className="mt-6 inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white"
             >
               Browse inspiration
             </Link>

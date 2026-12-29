@@ -20,7 +20,7 @@ export function LegalBody({ children }: { children: ReactNode }) {
 }
 
 export function LastUpdated({ date }: { date: string }) {
-  return <p className="text-sm text-ink-soft/60">Last updated: {date}</p>;
+  return <p className="text-sm text-ink-soft/70">Last updated: {date}</p>;
 }
 
 /** An unnumbered lead-in paragraph block, before section 1. */
@@ -41,7 +41,7 @@ export function Section({
     <div>
       <h2 className="text-lg font-medium text-ink">
         {n !== undefined && (
-          <span className="mr-2 text-ink-soft/50 tabular-nums">{n}.</span>
+          <span className="mr-2 text-ink-soft/70 tabular-nums">{n}.</span>
         )}
         {title}
       </h2>

@@ -80,7 +80,7 @@ export default async function UnsubscribePage({
             Stop emails about <strong className="text-ink">{business}</strong>&rsquo;s listing on Bridal Team?
           </p>
           <form method="post" action={action} className="mt-6 flex flex-col gap-3">
-            <button type="submit" className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white">
+            <button type="submit" className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white">
               Unsubscribe
             </button>
             <button

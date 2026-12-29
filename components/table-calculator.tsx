@@ -100,10 +100,10 @@ export default function TableCalculator() {
 
           {plan.seated > 0 && (
             <table className="mt-6 w-full text-sm">
-              <caption className="pb-2 text-left text-xs uppercase tracking-wide text-ink-soft/50">
+              <caption className="pb-2 text-left text-xs uppercase tracking-wide text-ink-soft/70">
                 The same guests at other table sizes
               </caption>
-              <thead className="border-b border-stone-2 text-left text-xs uppercase tracking-wide text-ink-soft/50">
+              <thead className="border-b border-stone-2 text-left text-xs uppercase tracking-wide text-ink-soft/70">
                 <tr>
                   <th scope="col" className="py-2">Seats per table</th>
                   <th scope="col" className="py-2 text-right">Tables</th>

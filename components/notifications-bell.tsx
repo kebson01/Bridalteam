@@ -109,7 +109,7 @@ export default function NotificationsBell({ userId }: { userId: string }) {
           <path d="M13.73 21a2 2 0 0 1-3.46 0" />
         </svg>
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex min-w-[18px] items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-[18px] text-white">
+          <span className="absolute -right-0.5 -top-0.5 flex min-w-[18px] items-center justify-center rounded-full bg-brand-btn px-1 text-[10px] font-bold leading-[18px] text-white">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
@@ -125,7 +125,7 @@ export default function NotificationsBell({ userId }: { userId: string }) {
           </div>
           <div className="max-h-96 overflow-y-auto">
             {items.length === 0 ? (
-              <p className="px-4 py-8 text-center text-sm text-ink-soft/50">Nothing yet.</p>
+              <p className="px-4 py-8 text-center text-sm text-ink-soft/70">Nothing yet.</p>
             ) : (
               items.map((n) => (
                 <Link
@@ -140,7 +140,7 @@ export default function NotificationsBell({ userId }: { userId: string }) {
                   {n.preview && (
                     <p className="mt-0.5 truncate text-xs text-ink-soft/70">“{n.preview}”</p>
                   )}
-                  <p className="mt-0.5 text-xs text-ink-soft/50">{timeAgo(n.created_at)}</p>
+                  <p className="mt-0.5 text-xs text-ink-soft/70">{timeAgo(n.created_at)}</p>
                 </Link>
               ))
             )}

@@ -47,7 +47,7 @@ export default function AboutPage() {
           ].map(([stat, label]) => (
             <div key={label} className="rounded-2xl border border-stone-2 bg-white p-6 text-center shadow-card">
               <div className="text-2xl font-semibold text-brand-text">{stat}</div>
-              <div className="mt-1 text-sm uppercase tracking-wider text-ink-soft/60">{label}</div>
+              <div className="mt-1 text-sm uppercase tracking-wider text-ink-soft/70">{label}</div>
             </div>
           ))}
         </div>
@@ -63,7 +63,7 @@ export default function AboutPage() {
           </p>
           <Link
             href={SIGNUP_URL}
-            className="mt-6 inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-8 py-3 text-sm font-semibold text-white"
+            className="mt-6 inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-8 py-3 text-sm font-semibold text-white"
           >
             Start planning free
           </Link>

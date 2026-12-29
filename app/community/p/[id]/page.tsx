@@ -61,13 +61,13 @@ export default async function CommunityPostPage({ params }: { params: Promise<{ 
             // eslint-disable-next-line @next/next/no-img-element
             <img src={post.author_avatar} alt="" className="h-11 w-11 flex-none rounded-full object-cover" />
           ) : (
-            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-deep text-base font-semibold text-white">
+            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-gradient-to-br from-brand-btn to-brand-btn-dark text-base font-semibold text-white">
               {initial}
             </span>
           )}
           <div className="leading-tight">
             <p className="text-[15px] font-semibold text-ink">{post.author_name}</p>
-            <p className="text-xs text-ink-soft/50">{timeAgo(post.created_at)}</p>
+            <p className="text-xs text-ink-soft/70">{timeAgo(post.created_at)}</p>
           </div>
         </div>
 
@@ -108,7 +108,7 @@ export default async function CommunityPostPage({ params }: { params: Promise<{ 
 
       <Link
         href={user ? "/community" : "/auth/signup?next=/community"}
-        className="mt-5 block w-full rounded-xl bg-gradient-to-r from-brand to-brand-dark py-3 text-center text-sm font-bold text-white shadow-[0_12px_26px_-12px_rgba(243,103,5,0.85)]"
+        className="mt-5 block w-full rounded-xl bg-gradient-to-r from-brand-btn to-brand-btn-dark py-3 text-center text-sm font-bold text-white shadow-[0_12px_26px_-12px_rgba(243,103,5,0.85)]"
       >
         {user ? "Open in Community" : "Join free to like & comment"}
       </Link>

@@ -27,11 +27,11 @@ export default function ResendClaimLink({ token, maskedEmail }: { token: string;
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white disabled:opacity-70"
+        className="w-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white disabled:opacity-70"
       >
         {pending ? "Sending…" : "Send me a new link"}
       </button>
-      <p className="mt-3 text-xs leading-relaxed text-ink-soft/60">
+      <p className="mt-3 text-xs leading-relaxed text-ink-soft/70">
         It goes to {maskedEmail}, the address on file for this listing.
       </p>
     </form>

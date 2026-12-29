@@ -101,11 +101,11 @@ export default function WeddingChecklistPage() {
         <div className="mt-8 text-center">
           <Link
             href={SIGNUP_URL}
-            className="inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+            className="inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
           >
             {CTA_LABEL}
           </Link>
-          <p className="mt-3 text-xs text-ink-soft/60">
+          <p className="mt-3 text-xs text-ink-soft/70">
             Free for couples. Your account builds this same checklist from your date.
           </p>
         </div>
@@ -113,7 +113,7 @@ export default function WeddingChecklistPage() {
 
       <section className="border-t border-stone-2 bg-stone-4 py-16">
         <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-center text-2xl font-light uppercase tracking-wide text-ink">Questions</h2>
+          <h2 className="text-center text-2xl font-medium text-ink">Questions</h2>
           <div className="mt-8 space-y-4">
             {FAQS.map((f) => (
               <div key={f.q} className="rounded-2xl border border-stone-2 bg-white p-6">
@@ -126,7 +126,7 @@ export default function WeddingChecklistPage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-5 py-16 text-center">
-        <h2 className="text-2xl font-light uppercase tracking-wide text-ink">Want the why behind each step?</h2>
+        <h2 className="text-2xl font-medium text-ink">Want the why behind each step?</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-soft/80">
           Read{" "}
           <Link href="/guides/wedding-planning-checklist" className="text-brand-text underline">

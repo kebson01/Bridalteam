@@ -1,3 +1,4 @@
+import { emptySearchPath, emptySearchQuery } from "./events";
 import { describe, it, expect } from "vitest";
 import { cleanPath, isEventName, MAX_FIELD } from "./events";
 
@@ -84,5 +85,18 @@ describe("isEventName", () => {
     expect(isEventName("signup_success")).toBe(true);
     expect(isEventName("whatever")).toBe(false);
     expect(isEventName(null)).toBe(false);
+  });
+});
+
+describe("searches that found nothing", () => {
+  it("round-trips the words and leaves out contact details", () => {
+    const path = emptySearchPath("  Horse & Carriage ")!;
+    expect(cleanPath(path)).toBe(path);
+    expect(emptySearchQuery(path)).toBe("horse & carriage");
+    expect(emptySearchPath("me@example.com")).toBeNull();
+    expect(emptySearchPath("954-555-0100")).toBeNull();
+    expect(emptySearchPath("")).toBeNull();
+    expect(emptySearchQuery("/vendors")).toBeNull();
+    expect(emptySearchQuery("/vendors/no-results/%E2%9")).toBeNull();
   });
 });

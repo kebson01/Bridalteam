@@ -25,7 +25,7 @@ function Avatar({ name, url }: { name: string; url: string | null }) {
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={url} alt="" className="h-11 w-11 flex-none rounded-full object-cover" />;
   return (
-    <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-deep text-base font-semibold text-white">
+    <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-gradient-to-br from-brand-btn to-brand-btn-dark text-base font-semibold text-white">
       {(name || "?").charAt(0).toUpperCase()}
     </span>
   );
@@ -53,7 +53,7 @@ export default function PublicFeed({
         <div className="mt-4 flex items-center justify-center gap-3">
           <Link
             href={signup}
-            className="rounded-xl bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-bold text-white shadow-[0_12px_26px_-12px_rgba(243,103,5,0.85)]"
+            className="rounded-xl bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-bold text-white shadow-[0_12px_26px_-12px_rgba(243,103,5,0.85)]"
           >
             Join free
           </Link>
@@ -64,7 +64,7 @@ export default function PublicFeed({
       </header>
 
       {feed.length === 0 ? (
-        <p className="py-16 text-center text-sm text-ink-soft/60">
+        <p className="py-16 text-center text-sm text-ink-soft/70">
           {loadFailed
             ? "We couldn’t load the community feed just now. Please refresh to try again."
             : "No posts yet. Be the first — join the community!"}
@@ -77,7 +77,7 @@ export default function PublicFeed({
                 <Avatar name={post.author_name} url={post.author_avatar} />
                 <div className="leading-tight">
                   <p className="text-[15px] font-semibold text-ink">{post.author_name}</p>
-                  <p className="text-xs text-ink-soft/50">{timeAgo(post.created_at)}</p>
+                  <p className="text-xs text-ink-soft/70">{timeAgo(post.created_at)}</p>
                 </div>
               </div>
 
@@ -126,7 +126,7 @@ export default function PublicFeed({
         <p className="text-sm font-semibold text-ink">Want to share your own wedding journey?</p>
         <Link
           href={signup}
-          className="mt-3 inline-block rounded-xl bg-gradient-to-r from-brand to-brand-dark px-6 py-2.5 text-sm font-bold text-white"
+          className="mt-3 inline-block rounded-xl bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-2.5 text-sm font-bold text-white"
         >
           Create your free account
         </Link>

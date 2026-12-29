@@ -89,7 +89,7 @@ export default function WeddingWebsitePage() {
       <section className="mx-auto max-w-6xl px-5 py-16">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="text-2xl font-light uppercase tracking-wide text-ink">
+            <h2 className="text-2xl font-medium text-ink">
               Made in minutes, shared with one link
             </h2>
             <p className="mt-4 max-w-lg leading-relaxed text-ink-soft/85">
@@ -99,7 +99,7 @@ export default function WeddingWebsitePage() {
             </p>
             <Link
               href={SIGNUP_URL}
-              className="mt-8 inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+              className="mt-8 inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
             >
               {CTA_LABEL}
             </Link>
@@ -143,7 +143,7 @@ export default function WeddingWebsitePage() {
                 </div>
               </div>
             </div>
-            <figcaption className="mt-3 text-center text-xs text-ink-soft/60">
+            <figcaption className="mt-3 text-center text-xs text-ink-soft/70">
               Example only. Your site uses your names, date, photo and words.
             </figcaption>
           </figure>
@@ -152,7 +152,7 @@ export default function WeddingWebsitePage() {
 
       <section className="border-t border-stone-2 bg-stone-4 py-16">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="text-center text-2xl font-light uppercase tracking-wide text-ink">
+          <h2 className="text-center text-2xl font-medium text-ink">
             What&rsquo;s on your site
           </h2>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -167,7 +167,7 @@ export default function WeddingWebsitePage() {
       </section>
 
       <section className="mx-auto max-w-5xl px-5 py-16">
-        <h2 className="text-center text-2xl font-light uppercase tracking-wide text-ink">How it works</h2>
+        <h2 className="text-center text-2xl font-medium text-ink">How it works</h2>
         <ol className="mt-10 grid gap-6 md:grid-cols-3">
           {STEPS.map(([title, body], i) => (
             <li key={title} className="rounded-2xl border border-stone-2 bg-white p-6 shadow-card">
@@ -181,7 +181,7 @@ export default function WeddingWebsitePage() {
 
       <section className="border-t border-stone-2 bg-stone-4 py-16">
         <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-center text-2xl font-light uppercase tracking-wide text-ink">Questions</h2>
+          <h2 className="text-center text-2xl font-medium text-ink">Questions</h2>
           <div className="mt-8 space-y-4">
             {FAQS.map((f) => (
               <div key={f.q} className="rounded-2xl border border-stone-2 bg-white p-6">
@@ -194,7 +194,7 @@ export default function WeddingWebsitePage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-5 py-16 text-center">
-        <h2 className="text-2xl font-light uppercase tracking-wide text-ink">Planning the invitations too?</h2>
+        <h2 className="text-2xl font-medium text-ink">Planning the invitations too?</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-soft/80">
           Read{" "}
           <Link href="/guides/save-the-dates-vs-invitations" className="text-brand-text underline">
@@ -216,7 +216,7 @@ export default function WeddingWebsitePage() {
         </p>
         <Link
           href={SIGNUP_URL}
-          className="mt-8 inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+          className="mt-8 inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
         >
           {CTA_LABEL}
         </Link>

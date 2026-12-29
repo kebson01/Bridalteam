@@ -141,7 +141,7 @@ export default function AdminSitesPage() {
             }}
             className={btn.secondary}
           >
-            <Icon name="refresh" className="size-4 text-ink-soft/60" />
+            <Icon name="refresh" className="size-4 text-ink-soft/70" />
             Show taken down
           </button>
         }
@@ -282,8 +282,8 @@ export default function AdminSitesPage() {
 
                     {s.history.length > 0 && (
                       <div className="border-t border-stone-2 pt-3">
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-soft/50">History</p>
-                        <ul className="mt-1.5 space-y-0.5 text-xs text-ink-soft/60">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-soft/70">History</p>
+                        <ul className="mt-1.5 space-y-0.5 text-xs text-ink-soft/70">
                           {s.history.map((h) => (
                             <li key={h.created_at + h.action}>
                               {when(h.created_at)} · {h.action === "takedown" ? "Taken down" : "Restored"}

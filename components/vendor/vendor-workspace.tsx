@@ -176,7 +176,7 @@ export default function VendorWorkspace({
               </span>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <h1 className="text-3xl font-light uppercase tracking-wide text-ink sm:text-4xl">{profile.business_name}</h1>
+                  <h1 className="text-3xl font-medium text-ink sm:text-4xl">{profile.business_name}</h1>
                   {profile.category && (
                     <span className="rounded-full bg-brand-wash px-2.5 py-0.5 text-xs font-medium text-[#b34a04] ring-1 ring-brand/20">
                       {profile.category}
@@ -201,7 +201,7 @@ export default function VendorWorkspace({
               className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-sm transition-colors disabled:opacity-60 ${
                 published
                   ? "border border-stone-2 bg-white text-ink-soft hover:border-brand"
-                  : "bg-gradient-to-r from-brand to-brand-dark text-white"
+                  : "bg-gradient-to-r from-brand-btn to-brand-btn-dark text-white"
               }`}
             >
               <Icon name="rocket" className="h-4 w-4" />
@@ -238,7 +238,7 @@ export default function VendorWorkspace({
                   aria-valuemax={100}
                   aria-label="Profile completeness"
                 >
-                  <div className="h-full rounded-full bg-gradient-to-r from-brand to-brand-dark" style={{ width: `${percent}%` }} />
+                  <div className="h-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark" style={{ width: `${percent}%` }} />
                 </div>
               </div>
             </div>
@@ -252,7 +252,7 @@ export default function VendorWorkspace({
                       it.done
                         ? "bg-green-50 text-green-800 ring-green-200"
                         : it.optional
-                          ? "bg-white text-ink-soft/60 ring-stone-2 hover:ring-brand"
+                          ? "bg-white text-ink-soft/70 ring-stone-2 hover:ring-brand"
                           : "bg-brand-wash text-[#b34a04] ring-brand/30 hover:ring-brand"
                     }`}
                   >

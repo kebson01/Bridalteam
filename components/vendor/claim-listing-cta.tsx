@@ -1,6 +1,8 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import Link from "next/link";
+import { track } from "@/lib/events";
 import {
   requestClaimByWorkEmail,
   requestListingClaimLink,
@@ -9,6 +11,8 @@ import {
 } from "@/app/v/[id]/claim-actions";
 
 const VENDORS_EMAIL = "vendors@bridalteam.com";
+/** What we promise a vendor whose claim a person has to check (/admin/claims). */
+const CLAIM_REVIEW_TIME = "2 business days";
 
 /**
  * "Is this your business? Claim it" on an unclaimed listing page.
@@ -51,14 +55,20 @@ export default function ClaimListingCta({
             Is this your business?
           </h2>
           <p className="mt-0.5 text-sm text-ink-soft">
-            Claim this page for free to correct your details and add a description and photos.
+            Claim it free, then add your photos, story and prices, so couples see your work here.{" "}
+            <Link href="/for-vendors#example" className="font-medium text-brand-text underline underline-offset-2">
+              See an example
+            </Link>
           </p>
         </div>
         {!open && !state.sentTo && (
           <button
             type="button"
-            onClick={() => setOpen(true)}
-            className="inline-flex flex-none items-center justify-center rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white"
+            onClick={() => {
+              setOpen(true);
+              track("claim_open", `/v/${orgId}`);
+            }}
+            className="inline-flex flex-none items-center justify-center rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white"
           >
             Claim it
           </button>
@@ -89,7 +99,7 @@ export default function ClaimListingCta({
               <button
                 type="submit"
                 disabled={pending}
-                className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-70"
+                className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-70"
               >
                 {pending ? "Sending…" : "Email me the claim link"}
               </button>
@@ -132,7 +142,7 @@ function WorkEmailForm({ orgId, mailto }: { orgId: string; mailto: string }) {
             few minutes to arrive, so please check your spam folder too.
           </>
         ) : (
-          <>Thank you. We&rsquo;ll check your request and email your claim link once it&rsquo;s approved.</>
+          <>Thank you. We&rsquo;ll check your request and reply to <strong>{email}</strong> within {CLAIM_REVIEW_TIME}, with your claim link once it&rsquo;s approved.</>
         )}
       </p>
     );
@@ -142,7 +152,8 @@ function WorkEmailForm({ orgId, mailto }: { orgId: string; mailto: string }) {
     <form action={action} className="mt-3 space-y-3 rounded-xl bg-white px-4 py-4">
       <p className="text-sm text-ink-soft">
         Use an email address at your business&rsquo;s own website and we&rsquo;ll usually send your claim link right away.
-        With any other address, we&rsquo;ll check your request first.
+        With any other address, such as Gmail, a person checks your request first and replies within{" "}
+        {CLAIM_REVIEW_TIME}.
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block text-sm font-medium text-ink-soft">
@@ -169,7 +180,7 @@ function WorkEmailForm({ orgId, mailto }: { orgId: string; mailto: string }) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-70"
+          className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-70"
         >
           {pending ? "Sending…" : "Claim this page"}
         </button>

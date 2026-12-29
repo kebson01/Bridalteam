@@ -54,7 +54,7 @@ function Avatar({ name, url, size = 40 }: { name: string; url: string | null; si
     return <img src={url} alt="" className={cls} style={{ width: size, height: size }} />;
   return (
     <span
-      className="flex flex-none items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-deep font-semibold text-white"
+      className="flex flex-none items-center justify-center rounded-full bg-gradient-to-br from-brand-btn to-brand-btn-dark font-semibold text-white"
       style={{ width: size, height: size, fontSize: size * 0.4 }}
     >
       {name.charAt(0).toUpperCase()}
@@ -413,7 +413,7 @@ export default function Community({
   const navItem =
     "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-[14.5px] font-medium transition-colors";
   const navActive =
-    "bg-gradient-to-br from-brand to-brand-dark text-white shadow-[0_10px_22px_-12px_rgba(243,103,5,0.8)]";
+    "bg-gradient-to-br from-brand-btn to-brand-btn-dark text-white shadow-[0_10px_22px_-12px_rgba(243,103,5,0.8)]";
   const navIdle = "text-ink-soft hover:bg-stone-4";
 
   return (
@@ -422,7 +422,7 @@ export default function Community({
         {/* ---------------- LEFT RAIL ---------------- */}
         <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
           <h2 className="hidden font-display text-[22px] font-semibold text-ink lg:block">Navigation</h2>
-          <p className="mb-4 hidden text-xs text-ink-soft/60 lg:block">Browse the community</p>
+          <p className="mb-4 hidden text-xs text-ink-soft/70 lg:block">Browse the community</p>
 
           <nav className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
             <button
@@ -484,7 +484,7 @@ export default function Community({
             </svg>
             Create a group
           </Link>
-          <p className="mt-2 text-center text-[11px] leading-snug text-ink-soft/50">
+          <p className="mt-2 text-center text-[11px] leading-snug text-ink-soft/70">
             Create groups &amp; events and manage invites from your wedding dashboard.
           </p>
 
@@ -561,7 +561,7 @@ export default function Community({
                               type="button"
                               onClick={() => setPollOptions((o) => o.filter((_, j) => j !== i))}
                               aria-label="Remove option"
-                              className="flex-none text-ink-soft/50 hover:text-red-600"
+                              className="flex-none text-ink-soft/70 hover:text-red-600"
                             >
                               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                                 <path d="M18 6 6 18M6 6l12 12" />
@@ -643,7 +643,7 @@ export default function Community({
                       <button
                         type="button"
                         onClick={clearMedia}
-                        className="text-sm text-ink-soft/60 hover:text-red-600"
+                        className="text-sm text-ink-soft/70 hover:text-red-600"
                       >
                         Remove
                       </button>
@@ -680,7 +680,7 @@ export default function Community({
                           ? !body.trim() || pollOptions.filter((o) => o.trim()).length < 2
                           : !body.trim() && !imageUrl)
                       }
-                      className="ml-auto rounded-xl bg-gradient-to-r from-brand to-brand-dark px-6 py-2.5 text-sm font-bold text-white shadow-[0_12px_26px_-12px_rgba(243,103,5,0.85)] disabled:opacity-50"
+                      className="ml-auto rounded-xl bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-2.5 text-sm font-bold text-white shadow-[0_12px_26px_-12px_rgba(243,103,5,0.85)] disabled:opacity-50"
                     >
                       {posting ? "Posting…" : "Post"}
                     </button>
@@ -706,19 +706,19 @@ export default function Community({
                 Members &amp; invites →
               </Link>
             ) : scope === "public" ? (
-              <span className="text-[13px] text-ink-soft/60">
+              <span className="text-[13px] text-ink-soft/70">
                 Sort by: <b className="font-semibold text-brand-text">Recent</b>
               </span>
             ) : scope === "trending" ? (
-              <span className="text-[13px] text-ink-soft/60">Most engaging this week</span>
+              <span className="text-[13px] text-ink-soft/70">Most engaging this week</span>
             ) : (
-              <span className="text-[13px] text-ink-soft/60">Only you can see this</span>
+              <span className="text-[13px] text-ink-soft/70">Only you can see this</span>
             )}
           </div>
 
           {/* Feed */}
           {loadingFeed ? (
-            <p className="py-10 text-center text-sm text-ink-soft/50">Loading…</p>
+            <p className="py-10 text-center text-sm text-ink-soft/70">Loading…</p>
           ) : feed.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-stone-2 bg-stone-4 p-10 text-center">
               <p className="text-sm text-ink-soft/70">
@@ -748,7 +748,7 @@ export default function Community({
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-ink-soft/50">{timeAgo(p.created_at)}</p>
+                      <p className="text-xs text-ink-soft/70">{timeAgo(p.created_at)}</p>
                     </div>
                     {p.author_id === viewer.id && editingPost !== p.id && (
                       <EditButton what="post" onClick={() => setEditingPost(p.id)} />
@@ -805,12 +805,12 @@ export default function Community({
                                 {o.label}
                                 {mine && " ✓"}
                               </span>
-                              <span className="text-xs font-medium text-ink-soft/60">{pct}%</span>
+                              <span className="text-xs font-medium text-ink-soft/70">{pct}%</span>
                             </span>
                           </button>
                         );
                       })}
-                      <p className="text-xs text-ink-soft/50">
+                      <p className="text-xs text-ink-soft/70">
                         {p.poll.total} {p.poll.total === 1 ? "vote" : "votes"}
                         {p.poll.my_vote ? " · tap to change" : " · tap an option to vote"}
                       </p>
@@ -842,7 +842,7 @@ export default function Community({
                     ))}
 
                   {(p.like_count > 0 || p.comment_count > 0) && (
-                    <p className="mt-3 text-right text-xs text-ink-soft/50">
+                    <p className="mt-3 text-right text-xs text-ink-soft/70">
                       {p.like_count > 0 && `${p.like_count} Like${p.like_count === 1 ? "" : "s"}`}
                       {p.like_count > 0 && p.comment_count > 0 && " · "}
                       {p.comment_count > 0 && `${p.comment_count} Comment${p.comment_count === 1 ? "" : "s"}`}
@@ -916,7 +916,7 @@ export default function Community({
         <aside className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
           <div className="rounded-2xl border border-stone-2 bg-white p-5 shadow-card">
             <h3 className="font-display text-[21px] font-semibold text-ink">Discovery</h3>
-            <p className="mb-5 text-xs text-ink-soft/60">Expand your circle</p>
+            <p className="mb-5 text-xs text-ink-soft/70">Expand your circle</p>
 
             {/* Suggested groups */}
             <div className="mb-6">
@@ -928,14 +928,14 @@ export default function Community({
                 Suggested Groups
               </div>
               {suggested.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-stone-2 p-3 text-center text-xs text-ink-soft/60">
+                <p className="rounded-xl border border-dashed border-stone-2 p-3 text-center text-xs text-ink-soft/70">
                   No public groups to join yet. Tick “Make discoverable” when you create one.
                 </p>
               ) : (
                 <div className="space-y-3">
                   {suggested.map((g) => (
                     <div key={g.id} className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-deep text-white">
+                      <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-brand-btn to-brand-btn-dark text-white">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                           <circle cx="9" cy="7" r="4" />
@@ -944,7 +944,7 @@ export default function Community({
                       </span>
                       <span className="min-w-0 leading-tight">
                         <b className="block truncate text-[13.5px] text-ink">{g.name}</b>
-                        <small className="block text-[11.5px] text-ink-soft/60">
+                        <small className="block text-[11.5px] text-ink-soft/70">
                           {g.member_count} {g.member_count === 1 ? "member" : "members"}
                         </small>
                       </span>
@@ -974,7 +974,7 @@ export default function Community({
               </div>
 
               {events.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-stone-2 p-3 text-center text-xs text-ink-soft/60">
+                <p className="rounded-xl border border-dashed border-stone-2 p-3 text-center text-xs text-ink-soft/70">
                   No upcoming events yet. Create one from your Dashboard.
                 </p>
               ) : (
@@ -987,7 +987,7 @@ export default function Community({
                       </p>
                       <p className="mt-1 text-sm font-semibold text-ink">{ev.title}</p>
                       <div className="mt-2 flex items-center justify-between gap-2">
-                        <span className="text-[11.5px] text-ink-soft/60">
+                        <span className="text-[11.5px] text-ink-soft/70">
                           {ev.going_count} going
                         </span>
                         <button
@@ -995,7 +995,7 @@ export default function Community({
                           onClick={() => toggleRsvp(ev)}
                           className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                             ev.rsvped_by_me
-                              ? "bg-brand text-white"
+                              ? "bg-brand-btn text-white"
                               : "border border-stone-2 text-ink-soft hover:border-brand hover:text-brand-text"
                           }`}
                         >
@@ -1008,12 +1008,12 @@ export default function Community({
               )}
             </div>
 
-            <div className="flex gap-4 border-t border-stone-2 pt-4 text-xs text-ink-soft/60">
+            <div className="flex gap-4 border-t border-stone-2 pt-4 text-xs text-ink-soft/70">
               <a href="/privacy" className="hover:text-brand-text">Privacy</a>
               <a href="/terms" className="hover:text-brand-text">Terms</a>
               <a href="/guides" className="hover:text-brand-text">Guides</a>
             </div>
-            <p className="mt-2 text-[11px] text-ink-soft/40">© {new Date().getFullYear()} Bridal Team Inc.</p>
+            <p className="mt-2 text-[11px] text-ink-soft/70">© {new Date().getFullYear()} Bridal Team Inc.</p>
           </div>
         </aside>
       </div>

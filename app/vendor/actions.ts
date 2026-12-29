@@ -1,5 +1,6 @@
 "use server";
 
+import { canonicalCategory } from "@/lib/categories";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { redirect } from "next/navigation";
@@ -51,7 +52,7 @@ export async function updateVendorProfile(
     .from("vendor_profiles")
     .update({
       business_name: businessName,
-      category: str(formData.get("category"), 80),
+      category: canonicalCategory(str(formData.get("category"), 80)),
       description: str(formData.get("description"), 2000),
       city: str(formData.get("city"), 100),
       region: str(formData.get("region"), 100),

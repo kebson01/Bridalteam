@@ -90,12 +90,12 @@ export default async function SingleInspirationPage({
                 {[image.theme, image.colors?.join(", ")].filter(Boolean).join(" · ")}
               </p>
               {image.is_seed && (
-                <p className="mt-1 text-xs text-ink-soft/60">
+                <p className="mt-1 text-xs text-ink-soft/70">
                   Bridal Team Ideas: a look picked by the Bridal Team, not a couple&apos;s or vendor&apos;s own wedding.
                 </p>
               )}
               {vendor && (
-                <p className="mt-1 text-sm text-ink-soft/60">
+                <p className="mt-1 text-sm text-ink-soft/70">
                   by <span className="font-medium text-brand-text">{vendor.business_name}</span>
                 </p>
               )}

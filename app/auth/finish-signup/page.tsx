@@ -57,7 +57,7 @@ export default async function FinishSignupPage({
         <form action={finishSignup} className="mt-6">
           <input type="hidden" name="u" value={u} />
           <input type="hidden" name="n" value={n} />
-          <button type="submit" className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5">
+          <button type="submit" className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5">
             Confirm my email
           </button>
         </form>

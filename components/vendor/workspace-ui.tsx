@@ -71,7 +71,7 @@ export function SectionCard({
         <IconTile name={icon} />
         <div className="pt-1">
           <h3 className="text-base font-medium text-ink">{title}</h3>
-          {subtitle && <p className="mt-0.5 text-xs text-ink-soft/60">{subtitle}</p>}
+          {subtitle && <p className="mt-0.5 text-xs text-ink-soft/70">{subtitle}</p>}
         </div>
       </header>
       <div className="pt-5">{children}</div>

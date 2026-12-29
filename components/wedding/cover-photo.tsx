@@ -136,7 +136,7 @@ export default function CoverPhoto({
               onKeyUp={() => savePosition()}
               className="mt-2 w-full accent-[var(--color-brand)]"
             />
-            <span className="mt-1 flex justify-between text-xs font-normal text-ink-soft/60">
+            <span className="mt-1 flex justify-between text-xs font-normal text-ink-soft/70">
               <span>Top of photo</span>
               <span>Bottom</span>
             </span>
@@ -155,7 +155,7 @@ export default function CoverPhoto({
           type="button"
           onClick={() => fileRef.current?.click()}
           disabled={busy || pending}
-          className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
         >
           {busy ? "Uploading…" : url ? "Replace photo" : "Upload a photo"}
         </button>

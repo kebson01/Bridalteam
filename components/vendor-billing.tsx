@@ -158,7 +158,7 @@ export default function VendorBilling({
               {/* Auto-renewal disclosure at the point of sale (CA ARL and
                   similar): plan price, monthly interval, renewal terms and how
                   to cancel, stated before the pay button. */}
-              <p className="mt-4 text-xs leading-relaxed text-ink-soft/60">
+              <p className="mt-4 text-xs leading-relaxed text-ink-soft/70">
                 Staying on Free costs nothing and needs no card. Paid plans are billed monthly and renew automatically until cancelled.
                 Cancel anytime from this page — you keep your features through the
                 period you&rsquo;ve paid for. By subscribing you agree to our{" "}
@@ -179,12 +179,12 @@ export default function VendorBilling({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-semibold uppercase text-white">
+                <span className="rounded-full bg-brand-btn px-2 py-0.5 text-xs font-semibold uppercase text-white">
                   {TIERS[current].name}
                 </span>
                 You&rsquo;re on the {TIERS[current].name} plan
               </p>
-              <p className="mt-1 text-xs text-ink-soft/60">
+              <p className="mt-1 text-xs text-ink-soft/70">
                 {cancelAtPeriodEnd
                   ? "Set to cancel — you keep your features until the end of the current period, then it won't renew."
                   : status
@@ -195,14 +195,14 @@ export default function VendorBilling({
             <div className="flex flex-wrap gap-2">
               {current === "pro" && featuredConfigured && !cancelAtPeriodEnd && (
                 <form action={upgradeToFeatured}>
-                  <button type="submit" className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2 text-sm font-semibold text-white">
+                  <button type="submit" className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2 text-sm font-semibold text-white">
                     Upgrade to Featured
                   </button>
                 </form>
               )}
               {cancelAtPeriodEnd ? (
                 <form action={resumeSubscription}>
-                  <button type="submit" className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2 text-sm font-semibold text-white">
+                  <button type="submit" className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2 text-sm font-semibold text-white">
                     Resume subscription
                   </button>
                 </form>
@@ -220,7 +220,7 @@ export default function VendorBilling({
               </form>
             </div>
           </div>
-          <p className="mt-4 border-t border-stone-2 pt-4 text-xs leading-relaxed text-ink-soft/60">
+          <p className="mt-4 border-t border-stone-2 pt-4 text-xs leading-relaxed text-ink-soft/70">
             <strong className="text-ink-soft/80">Cancel anytime.</strong> You keep your plan
             through the period you&rsquo;ve paid for.
           </p>
@@ -276,14 +276,14 @@ function TierCard({
           {currentLabel}
         </p>
       ) : disabled || !action ? (
-        <p className="mt-3 rounded-lg bg-stone-4 px-3 py-2 text-xs text-ink-soft/60">Opening soon</p>
+        <p className="mt-3 rounded-lg bg-stone-4 px-3 py-2 text-xs text-ink-soft/70">Opening soon</p>
       ) : (
         <form action={action} className="mt-3">
           <button
             type="submit"
             className={`w-full rounded-full px-4 py-2 text-sm font-semibold ${
               highlight
-                ? "bg-gradient-to-r from-brand to-brand-dark text-white"
+                ? "bg-gradient-to-r from-brand-btn to-brand-btn-dark text-white"
                 : "border border-stone-2 text-ink-soft hover:border-brand"
             }`}
           >

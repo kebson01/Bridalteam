@@ -59,7 +59,7 @@ export default function InvitePanel({ weddingId }: { weddingId: string }) {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
         >
           {pending ? "Sending…" : "Send invite"}
         </button>

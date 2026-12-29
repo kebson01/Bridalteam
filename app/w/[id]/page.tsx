@@ -67,13 +67,13 @@ function Stat({
   const inner = (
     <>
       <div className="flex items-center justify-between">
-        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft/50">{label}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft/70">{label}</p>
         <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-wash text-sm">
           {icon}
         </span>
       </div>
       <p className="mt-2 text-2xl font-light text-ink">{value}</p>
-      {sub && <p className="mt-0.5 text-xs text-ink-soft/60">{sub}</p>}
+      {sub && <p className="mt-0.5 text-xs text-ink-soft/70">{sub}</p>}
       {children}
       {action && <p className="mt-2 text-xs font-semibold text-brand-text">{action}</p>}
     </>
@@ -267,7 +267,7 @@ export default async function WeddingOverviewPage({
                   {wedding.style}
                 </span>
               )}
-              <h1 className="text-3xl font-light uppercase tracking-wide text-ink sm:text-4xl">
+              <h1 className="text-3xl font-medium text-ink sm:text-4xl">
                 {names}
               </h1>
               <p className="mt-1 text-sm text-ink-soft/70">
@@ -285,7 +285,7 @@ export default async function WeddingOverviewPage({
               {nextStep && (
                 <Link
                   href={nextStep.tool.path(id)}
-                  className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition-transform hover:-translate-y-0.5"
+                  className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition-transform hover:-translate-y-0.5"
                 >
                   {nextStep.tool.icon} {nextStep.tool.start}
                 </Link>
@@ -320,7 +320,7 @@ export default async function WeddingOverviewPage({
             {allTasks.length > 0 && (
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-stone-2">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-brand to-brand-dark"
+                  className="h-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark"
                   style={{ width: `${pct}%` }}
                 />
               </div>
@@ -366,13 +366,13 @@ export default async function WeddingOverviewPage({
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
                     <h2 className="font-display text-xl font-semibold text-ink">Your next steps</h2>
-                    <p className="text-sm text-ink-soft/60">
+                    <p className="text-sm text-ink-soft/70">
                       {stepsDone} of {steps.length} done — get each tool off the ground.
                     </p>
                   </div>
                   <div className="h-1.5 w-32 overflow-hidden rounded-full bg-stone-2">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-brand to-brand-dark"
+                      className="h-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark"
                       style={{ width: `${Math.round((stepsDone / steps.length) * 100)}%` }}
                     />
                   </div>
@@ -394,7 +394,7 @@ export default async function WeddingOverviewPage({
                           <div className="mt-3 flex flex-col gap-2 pl-9 sm:flex-row">
                             <GeneratePlanButton
                               weddingId={id}
-                              className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2 text-xs font-semibold text-white disabled:opacity-70"
+                              className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2 text-xs font-semibold text-white disabled:opacity-70"
                             >
                               ✨ Build my plan with AI
                             </GeneratePlanButton>
@@ -417,12 +417,12 @@ export default async function WeddingOverviewPage({
                           <span
                             aria-hidden
                             className={`flex h-6 w-6 flex-none items-center justify-center rounded-full text-[11px] ${
-                              stepDone ? "bg-brand text-white" : "border-2 border-stone-5"
+                              stepDone ? "bg-brand-btn text-white" : "border-2 border-stone-5"
                             }`}
                           >
                             {stepDone && "✓"}
                           </span>
-                          <span className={`flex-1 ${stepDone ? "text-ink-soft/50 line-through" : "font-medium text-ink"}`}>
+                          <span className={`flex-1 ${stepDone ? "text-ink-soft/70 line-through" : "font-medium text-ink"}`}>
                             {tool.icon} {tool.start}
                           </span>
                           {!stepDone && <span className="text-xs font-semibold text-brand-text">Start →</span>}
@@ -432,7 +432,7 @@ export default async function WeddingOverviewPage({
                   ))}
                 </ol>
                 {stepsDone > 0 && (
-                  <p className="mt-4 text-xs text-ink-soft/60">
+                  <p className="mt-4 text-xs text-ink-soft/70">
                     ✓ Done: {steps.filter((st) => st.done).map((st) => st.tool.start).join(" · ")}
                   </p>
                 )}
@@ -445,7 +445,7 @@ export default async function WeddingOverviewPage({
                 <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
                   <div>
                     <h2 className="font-display text-xl font-semibold text-ink">Next up</h2>
-                    <p className="text-sm text-ink-soft/60">Your soonest open tasks.</p>
+                    <p className="text-sm text-ink-soft/70">Your soonest open tasks.</p>
                   </div>
                   <Link
                     href={`/w/${id}/checklist`}
@@ -475,7 +475,7 @@ export default async function WeddingOverviewPage({
                         <span className="flex-1 text-sm text-ink">{t.title}</span>
                         {t.due_date && (
                           <span
-                            className={`text-xs ${overdue ? "font-medium text-red-600" : "text-ink-soft/60"}`}
+                            className={`text-xs ${overdue ? "font-medium text-red-600" : "text-ink-soft/70"}`}
                           >
                             {shortDate(new Date(`${t.due_date}T00:00:00`))}
                             {overdue && " · overdue"}
@@ -514,7 +514,7 @@ export default async function WeddingOverviewPage({
                 </ul>
                 <Link
                   href={`/planner?w=${id}`}
-                  className="mt-5 block rounded-full bg-gradient-to-r from-brand to-brand-dark py-2.5 text-center text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+                  className="mt-5 block rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark py-2.5 text-center text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
                 >
                   Ask Bridal AI
                 </Link>
@@ -552,7 +552,7 @@ export default async function WeddingOverviewPage({
                     {upcomingEvents.slice(0, 2).map((e) => (
                       <li key={e.id} className="text-sm">
                         <p className="font-medium text-ink">{e.title}</p>
-                        <p className="text-xs text-ink-soft/60">
+                        <p className="text-xs text-ink-soft/70">
                           {shortDate(new Date(e.starts_at))}
                           {e.location && ` · ${e.location}`}
                         </p>
@@ -563,7 +563,7 @@ export default async function WeddingOverviewPage({
                 {!groups?.length && (
                   <Link
                     href="/dashboard/community"
-                    className="mt-4 block rounded-full bg-gradient-to-r from-brand to-brand-dark py-2 text-center text-xs font-semibold text-white"
+                    className="mt-4 block rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark py-2 text-center text-xs font-semibold text-white"
                   >
                     Create a group →
                   </Link>

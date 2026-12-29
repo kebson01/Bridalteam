@@ -145,7 +145,7 @@ export default async function LayoutsPage({
           </div>
           <a
             href="#new-space"
-            className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-glow hover:bg-brand-deep"
+            className="inline-flex items-center gap-2 rounded-full bg-brand-btn px-5 py-2.5 text-sm font-semibold text-white shadow-glow hover:bg-brand-btn-dark"
           >
             <Icon name="plus" /> New space
           </a>
@@ -203,7 +203,7 @@ export default async function LayoutsPage({
                               className="mx-auto block aspect-[3/2] h-auto w-full"
                             />
                           ) : (
-                            <div className="flex aspect-[3/2] items-center justify-center rounded-lg border border-dashed border-stone-5 text-sm text-ink-soft/60">
+                            <div className="flex aspect-[3/2] items-center justify-center rounded-lg border border-dashed border-stone-5 text-sm text-ink-soft/70">
                               Room not set up yet
                             </div>
                           )}
@@ -217,7 +217,7 @@ export default async function LayoutsPage({
                         <div className="flex flex-1 flex-col p-5">
                           <div className="flex items-baseline justify-between gap-2">
                             <h3 className="font-display text-lg font-semibold text-ink">{l.name}</h3>
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-soft/50">
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-soft/70">
                               {l.floor_source === "plan" ? "Floor plan" : l.floor_source === "photo" ? "From photo" : l.floor_source === "blank" ? "Measured" : ""}
                             </span>
                           </div>
@@ -244,7 +244,7 @@ export default async function LayoutsPage({
                             <Link
                               href={`/w/${id}/layout/${l.id}`}
                               className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold ${
-                                setUp ? "bg-brand text-white hover:bg-brand-deep" : "bg-stone-4 text-ink hover:bg-stone-2"
+                                setUp ? "bg-brand-btn text-white hover:bg-brand-btn-dark" : "bg-stone-4 text-ink hover:bg-stone-2"
                               }`}
                             >
                               <Icon name={setUp ? "grid" : "ruler"} />
@@ -311,7 +311,7 @@ export default async function LayoutsPage({
                         <button
                           name="method"
                           value={m.method}
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-stone-4 px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-brand hover:text-white"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-stone-4 px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-brand-btn hover:text-white"
                         >
                           <Icon name={m.method === "plan" ? "upload" : m.method === "photo" ? "camera" : "ruler"} />
                           {m.cta}
@@ -342,7 +342,7 @@ export default async function LayoutsPage({
 function Summary({ label, value, note, tone }: { label: string; value: string; note: string; tone?: string }) {
   return (
     <div className="bg-white px-5 py-4">
-      <dt className="text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-soft/60">{label}</dt>
+      <dt className="text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-soft/70">{label}</dt>
       <dd className="mt-1.5 flex items-baseline gap-1.5">
         <span className={`font-display text-2xl font-light ${tone ?? "text-ink"}`}>{value}</span>
         <span className="text-xs text-ink-soft/70">{note}</span>

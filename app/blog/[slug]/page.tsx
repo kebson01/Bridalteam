@@ -79,7 +79,7 @@ export default async function BlogPostPage({
       <PageHero eyebrow={post.category} title={post.title} />
 
       <article className="mx-auto max-w-2xl px-5 py-14">
-        <p className="text-sm text-ink-soft/60">
+        <p className="text-sm text-ink-soft/70">
           {formatDate(post.date)} · {post.readMinutes} min read
         </p>
 
@@ -89,8 +89,8 @@ export default async function BlogPostPage({
           ))}
         </div>
 
-        <div className="mt-12 rounded-2xl bg-gradient-to-r from-brand to-brand-dark p-8 text-center text-white">
-          <h2 className="text-xl font-light uppercase tracking-wide">
+        <div className="mt-12 rounded-2xl bg-gradient-to-r from-brand-btn to-brand-btn-dark p-8 text-center text-white">
+          <h2 className="text-xl font-medium">
             Put this into a real plan
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-white/85">
@@ -108,7 +108,7 @@ export default async function BlogPostPage({
 
       <section className="border-t border-stone-2 bg-stone-4 py-14">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="text-center text-2xl font-light uppercase tracking-wide text-ink">
+          <h2 className="text-center text-2xl font-medium text-ink">
             Keep reading
           </h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-3">

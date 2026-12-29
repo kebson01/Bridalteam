@@ -109,7 +109,7 @@ export default function OnboardingInvites({
 
         <Link
           href={skipHref}
-          className="mt-6 inline-flex w-full justify-center rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+          className="mt-6 inline-flex w-full justify-center rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
         >
           Go to my plan
         </Link>
@@ -181,7 +181,7 @@ export default function OnboardingInvites({
       <button
         type="submit"
         disabled={pending}
-        className="mt-6 w-full rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
+        className="mt-6 w-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
       >
         {pending ? "Creating…" : "Create their invitations"}
       </button>

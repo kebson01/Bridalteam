@@ -57,7 +57,7 @@ export default function ConnectCodePanel({
             type="button"
             onClick={make}
             disabled={pending}
-            className="text-sm font-medium text-ink-soft/60 hover:text-brand-text disabled:opacity-50"
+            className="text-sm font-medium text-ink-soft/70 hover:text-brand-text disabled:opacity-50"
           >
             {pending ? "…" : "Generate a new code"}
           </button>
@@ -67,14 +67,14 @@ export default function ConnectCodePanel({
           type="button"
           onClick={make}
           disabled={pending}
-          className="mt-4 rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          className="mt-4 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
         >
           {pending ? "Creating…" : "Create a connect code"}
         </button>
       )}
 
       {code && (
-        <p className="mt-3 text-xs text-ink-soft/50">
+        <p className="mt-3 text-xs text-ink-soft/70">
           Anyone with this code can join and edit your wedding. Generate a new
           code to revoke the old one.
         </p>

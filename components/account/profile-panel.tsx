@@ -130,7 +130,7 @@ export default function ProfilePanel({
           >
             {uploading ? "Uploading…" : avatar ? "Change photo" : "Add photo"}
           </button>
-          <p className="mt-1.5 text-xs text-ink-soft/60">
+          <p className="mt-1.5 text-xs text-ink-soft/70">
             JPG, PNG or WebP. We&rsquo;ll crop it to a square automatically.
           </p>
           <input
@@ -159,7 +159,7 @@ export default function ProfilePanel({
             placeholder="Your name"
             className="mt-1.5 w-full rounded-lg border border-stone-2 px-4 py-3 text-sm text-ink outline-none focus:border-brand disabled:opacity-60"
           />
-          <span className="mt-1.5 block text-xs text-ink-soft/60">
+          <span className="mt-1.5 block text-xs text-ink-soft/70">
             Shown on your comments and around the app.
           </span>
         </label>
@@ -167,7 +167,7 @@ export default function ProfilePanel({
         <button
           type="submit"
           disabled={savingName || name.trim() === initialName.trim()}
-          className="mt-4 rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-50"
+          className="mt-4 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-50"
         >
           {savingName ? "Saving…" : "Save name"}
         </button>

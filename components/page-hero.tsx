@@ -17,7 +17,7 @@ export default function PageHero({
             {eyebrow}
           </p>
         )}
-        <h1 className="mt-3 text-4xl font-light uppercase tracking-wide sm:text-5xl">
+        <h1 className="mt-3 text-4xl font-medium sm:text-5xl">
           {title}
         </h1>
         {subtitle && (

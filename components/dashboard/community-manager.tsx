@@ -183,7 +183,7 @@ export default function CommunityManager({
             type="button"
             onClick={doCreateGroup}
             disabled={groupBusy || !newGroupName.trim()}
-            className="flex-none rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="flex-none rounded-lg bg-brand-btn px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
           >
             Create
           </button>
@@ -225,7 +225,7 @@ export default function CommunityManager({
         {/* My groups + invites/members */}
         <p className="mt-5 text-sm font-semibold text-ink">Your groups</p>
         {groups.length === 0 ? (
-          <p className="mt-2 text-xs text-ink-soft/60">You're not in any groups yet.</p>
+          <p className="mt-2 text-xs text-ink-soft/70">You're not in any groups yet.</p>
         ) : (
           <div className="mt-2 space-y-2">
             {groups.map((g) => (
@@ -245,7 +245,7 @@ export default function CommunityManager({
                 <div className="flex items-center justify-between gap-2">
                   <span className="min-w-0 flex-1">
                     <b className="block truncate text-sm text-ink">{g.name}</b>
-                    <small className="text-[11.5px] text-ink-soft/60">
+                    <small className="text-[11.5px] text-ink-soft/70">
                       {g.is_public ? "Discoverable" : "Private"} · code {g.join_code}
                     </small>
                   </span>
@@ -300,7 +300,7 @@ export default function CommunityManager({
             type="button"
             onClick={doCreateEvent}
             disabled={evBusy || !evTitle.trim() || !evWhen}
-            className="w-full rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="w-full rounded-lg bg-brand-btn px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
           >
             {evBusy ? "Adding…" : "Create event"}
           </button>
@@ -309,7 +309,7 @@ export default function CommunityManager({
 
         <p className="mt-5 text-sm font-semibold text-ink">Your events</p>
         {events.length === 0 ? (
-          <p className="mt-2 text-xs text-ink-soft/60">You haven't created any events yet.</p>
+          <p className="mt-2 text-xs text-ink-soft/70">You haven't created any events yet.</p>
         ) : (
           <div className="mt-2 space-y-2">
             {events.map((ev) => (
@@ -338,13 +338,13 @@ export default function CommunityManager({
                     {eventWhen(ev.starts_at)}
                     {ev.location ? ` · ${ev.location}` : ""}
                   </small>
-                  <small className="text-[11.5px] text-ink-soft/60">{ev.going_count} going</small>
+                  <small className="text-[11.5px] text-ink-soft/70">{ev.going_count} going</small>
                 </span>
                 <EditButton what={ev.title} onClick={() => setEditing(ev.id)} />
                 <button
                   type="button"
                   onClick={() => removeEvent(ev.id)}
-                  className="flex-none text-ink-soft/40 hover:text-red-600"
+                  className="flex-none text-ink-soft/70 hover:text-red-600"
                   aria-label="Delete event"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

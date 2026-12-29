@@ -193,7 +193,7 @@ export default function AdminLeadsPage() {
                   <tr key={src} className={table.row}>
                     <td className="px-4 py-3 font-medium">{SOURCE_LABELS[src] ?? src}</td>
                     {STATUSES.map((s) => (
-                      <td key={s} className={`px-4 py-3 text-right tabular-nums ${c[s] ? "text-ink" : "text-ink-soft/40"}`}>
+                      <td key={s} className={`px-4 py-3 text-right tabular-nums ${c[s] ? "text-ink" : "text-ink-soft/70"}`}>
                         {(c[s] ?? 0).toLocaleString("en-US")}
                       </td>
                     ))}
@@ -240,11 +240,11 @@ export default function AdminLeadsPage() {
               return (
                 <li key={l.id} className="rounded-2xl border border-stone-2 bg-white p-4 sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="min-w-0 text-[11px] font-semibold uppercase tracking-wider text-ink-soft/55">
+                    <span className="min-w-0 text-[11px] font-semibold uppercase tracking-wider text-ink-soft/70">
                       {SOURCE_LABELS[l.source] ?? l.source}
                       {l.source_ref ? <span className="font-normal normal-case tracking-normal"> · {l.source_ref}</span> : ""}
                     </span>
-                    <span className="text-xs text-ink-soft/50">{new Date(l.created_at).toLocaleDateString()}</span>
+                    <span className="text-xs text-ink-soft/70">{new Date(l.created_at).toLocaleDateString()}</span>
                   </div>
 
                   {open ? (

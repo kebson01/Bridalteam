@@ -1,5 +1,6 @@
 "use server";
 
+import { canonicalCategory } from "@/lib/categories";
 import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -62,7 +63,7 @@ export async function createWorkspace(
   // Vendors take a separate path: a vendor org + profile, no wedding.
   if (rawType === "vendor") {
     const businessName = str(formData.get("business_name"), 160);
-    const category = str(formData.get("vendor_category"), 80);
+    const category = canonicalCategory(str(formData.get("vendor_category"), 80));
     if (!businessName) return { error: "What's your business called?" };
 
     // Already listed? Show that listing instead of quietly making a second one

@@ -22,6 +22,14 @@ export const EVENT_NAMES = [
   "signup_success",
   /** The visitor left a page (navigated, hid the tab or closed it). Carries the on-screen time. */
   "page_leave",
+  /** A couple used a vendor's contact details. `path` is the vendor's page. */
+  "contact_phone",
+  "contact_email",
+  "contact_website",
+  /** Someone opened the claim form on an unclaimed page. */
+  "claim_open",
+  /** A directory search found nobody. `path` ends in what was searched (emptySearchPath). */
+  "search_empty",
 ] as const;
 
 export type EventName = (typeof EVENT_NAMES)[number];
@@ -80,6 +88,29 @@ export function cleanPath(input: string | null | undefined): string | undefined 
   }
 
   return path.slice(0, MAX_FIELD);
+}
+
+const EMPTY_SEARCH = "/vendors/no-results/";
+
+/**
+ * Where a search that found nothing is filed, or null when it shouldn't be:
+ * an email address or a phone number typed into the box is someone's details.
+ * Kept in the path because `source` is read as where the visit came from.
+ */
+export function emptySearchPath(query: string): string | null {
+  const q = query.trim().toLowerCase().replace(/\s+/g, " ").slice(0, 60);
+  if (!q || q.includes("@") || q.replace(/\D/g, "").length >= 7) return null;
+  return EMPTY_SEARCH + encodeURIComponent(q);
+}
+
+/** The search inside an emptySearchPath, or null. */
+export function emptySearchQuery(path: string | null | undefined): string | null {
+  if (!path?.startsWith(EMPTY_SEARCH)) return null;
+  try {
+    return decodeURIComponent(path.slice(EMPTY_SEARCH.length));
+  } catch {
+    return null; // cut off mid-character by the length cap
+  }
 }
 
 // ── Visits ────────────────────────────────────────────────────────────────────

@@ -78,7 +78,7 @@ export default function SeatingList({
                   {dietaryTags(g.dietary).map((t) => (
                     <Tag key={t}>{t}</Tag>
                   ))}
-                  <span className="text-xs text-ink-soft/60">{g.household}</span>
+                  <span className="text-xs text-ink-soft/70">{g.household}</span>
                   <span className="ml-auto">{tables.length > 0 && tablePicker(g)}</span>
                 </li>
               ))}
@@ -113,14 +113,14 @@ export default function SeatingList({
               <li key={t.id} className={`${PANEL} p-4`}>
                 <button type="button" onClick={() => onOpen(t.id)} className="flex w-full items-baseline justify-between gap-2 text-left">
                   <span className="font-display text-lg font-semibold text-ink hover:text-brand-text">{tableTitle(t.label)}</span>
-                  <span className={`text-xs font-medium ${s.overflow.length ? "text-red-700" : "text-ink-soft/60"}`}>
+                  <span className={`text-xs font-medium ${s.overflow.length ? "text-red-700" : "text-ink-soft/70"}`}>
                     {taken + s.overflow.length}/{t.seats} · {PIECES[t.kind].label}
                   </span>
                 </button>
                 <ol className="mt-2 space-y-1 text-sm">
                   {s.chairs.map((g, i) => (
                     <li key={i} className="flex items-center gap-2">
-                      <span className="w-5 text-right text-xs text-ink-soft/50">{i + 1}</span>
+                      <span className="w-5 text-right text-xs text-ink-soft/70">{i + 1}</span>
                       {g ? (
                         <>
                           <span className="truncate text-ink">{g.name}</span>
@@ -129,7 +129,7 @@ export default function SeatingList({
                           ))}
                         </>
                       ) : (
-                        <span className="text-ink-soft/40">Open</span>
+                        <span className="text-ink-soft/70">Open</span>
                       )}
                     </li>
                   ))}

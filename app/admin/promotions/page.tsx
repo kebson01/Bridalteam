@@ -80,7 +80,7 @@ function Chips({
 }) {
   return (
     <div className="flex max-h-44 flex-wrap gap-2 overflow-y-auto rounded-2xl border border-stone-2 bg-stone-4/40 p-3">
-      {options.length === 0 && <p className="text-xs text-ink-soft/60">Nothing matches.</p>}
+      {options.length === 0 && <p className="text-xs text-ink-soft/70">Nothing matches.</p>}
       {options.map((o) => {
         const on = selected.includes(o);
         return (
@@ -342,7 +342,7 @@ export default function AdminPromotionsPage() {
                   <input type="radio" name="plan" className="sr-only" checked={plan === p} onChange={() => setPlan(p)} />
                   <span className="flex items-baseline justify-between gap-2">
                     <span className="font-display text-base font-medium text-ink">{TIERS[p].name}</span>
-                    <span className="text-xs text-ink-soft/60">normally ${TIERS[p].priceMonthly}/mo</span>
+                    <span className="text-xs text-ink-soft/70">normally ${TIERS[p].priceMonthly}/mo</span>
                   </span>
                   <span className="mt-1 block text-xs text-ink-soft/70">
                     {p === "pro"
@@ -379,7 +379,7 @@ export default function AdminPromotionsPage() {
               <Field label="Last day">
                 <input type="date" value={endDay} min={today} onChange={(e) => setEndDay(e.target.value)} required className={field} />
               </Field>
-              <span className="mt-1 block text-xs text-ink-soft/60">Runs through the end of this day, Florida time.</span>
+              <span className="mt-1 block text-xs text-ink-soft/70">Runs through the end of this day, Florida time.</span>
             </div>
           </div>
 
@@ -403,14 +403,14 @@ export default function AdminPromotionsPage() {
               <div className="space-y-4">
                 <div>
                   <p className="text-sm font-medium text-ink">Categories</p>
-                  <p className="text-xs text-ink-soft/60">Leave empty for every category.</p>
+                  <p className="text-xs text-ink-soft/70">Leave empty for every category.</p>
                   <div className="mt-2">
                     <Chips options={categories} selected={pickedCategories} onToggle={toggle(setPickedCategories)} />
                   </div>
                 </div>
                 <div>
                   <p className="text-sm font-medium text-ink">Cities</p>
-                  <p className="text-xs text-ink-soft/60">Leave empty for every city. Vendors must match both lists.</p>
+                  <p className="text-xs text-ink-soft/70">Leave empty for every city. Vendors must match both lists.</p>
                   <div className="mt-2">
                     <SearchBox value={cityFilter} onChange={(e) => setCityFilter(e.target.value)} aria-label="Filter cities" placeholder="Filter cities…" />
                   </div>
@@ -438,7 +438,7 @@ export default function AdminPromotionsPage() {
                         <li key={v.org_id} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm transition-colors hover:bg-stone-4/70">
                           <span className="min-w-0">
                             <span className="font-medium text-ink">{v.business_name}</span>
-                            <span className="ml-2 text-xs text-ink-soft/60">
+                            <span className="ml-2 text-xs text-ink-soft/70">
                               {[v.category, v.city, v.status === "published" ? null : "draft"].filter(Boolean).join(" · ")}
                             </span>
                           </span>
@@ -462,7 +462,7 @@ export default function AdminPromotionsPage() {
                           type="button"
                           aria-label={`Remove ${v.business_name}`}
                           onClick={() => setPicked((l) => l.filter((p) => p.org_id !== v.org_id))}
-                          className="rounded-full p-0.5 text-ink-soft/60 hover:text-red-700"
+                          className="rounded-full p-0.5 text-ink-soft/70 hover:text-red-700"
                         >
                           <Icon name="close" className="size-3.5" />
                         </button>
@@ -540,13 +540,13 @@ export default function AdminPromotionsPage() {
                           </Badge>
                           <Badge tone={p.plan === "featured" ? "brandSolid" : "brand"}>{TIERS[p.plan].name}</Badge>
                         </div>
-                        {p.note && <p className="mt-1.5 text-xs italic text-ink-soft/60">{p.note}</p>}
-                        {p.created_by && <p className="mt-1 text-xs text-ink-soft/50">Set up by {p.created_by}</p>}
+                        {p.note && <p className="mt-1.5 text-xs italic text-ink-soft/70">{p.note}</p>}
+                        {p.created_by && <p className="mt-1 text-xs text-ink-soft/70">Set up by {p.created_by}</p>}
                       </td>
                       <td className={`${table.td} whitespace-nowrap text-ink-soft/85`}>
                         {fmtDay(dayOf(p.starts_at))} – {fmtDay(lastDayOf(p.ends_at))}
                         {p.ended_at && (
-                          <p className="mt-1 whitespace-normal text-xs text-ink-soft/60">
+                          <p className="mt-1 whitespace-normal text-xs text-ink-soft/70">
                             Ended early on {fmtDay(dayOf(p.ended_at))}
                             {p.ended_by && ` by ${p.ended_by}`}
                           </p>
@@ -554,7 +554,7 @@ export default function AdminPromotionsPage() {
                       </td>
                       <td className={`${table.td} text-ink-soft/85`}>
                         {audienceSummary(p)}
-                        <p className="mt-1 text-xs text-ink-soft/60">
+                        <p className="mt-1 text-xs text-ink-soft/70">
                           <strong className="font-semibold text-ink">{p.reach}</strong> vendor{p.reach === 1 ? "" : "s"}
                           {p.status === "ended" && " match today"}
                         </p>

@@ -61,7 +61,7 @@ export default async function WeddingNav({
           href={it.href}
           className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
             it.key === active
-              ? "bg-brand text-white"
+              ? "bg-brand-btn text-white"
               : "text-ink-soft hover:bg-stone-4 hover:text-brand-text"
           }`}
         >

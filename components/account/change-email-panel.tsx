@@ -83,7 +83,7 @@ export default function ChangeEmailPanel({ currentEmail }: { currentEmail: strin
           <button
             type="submit"
             disabled={busy}
-            className="mt-4 rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
+            className="mt-4 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
           >
             {busy ? "Sending…" : "Update email"}
           </button>

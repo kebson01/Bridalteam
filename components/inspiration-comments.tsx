@@ -71,15 +71,15 @@ export default function InspirationComments({
 
   return (
     <div className="mt-4 flex min-h-0 flex-1 flex-col border-t border-stone-2 pt-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft/50">
+      <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft/70">
         Comments{comments.length > 0 ? ` (${comments.length})` : ""}
       </p>
 
       <div className="mt-2 min-h-0 flex-1 space-y-3 overflow-y-auto pr-1">
         {loading ? (
-          <p className="text-sm text-ink-soft/50">Loading…</p>
+          <p className="text-sm text-ink-soft/70">Loading…</p>
         ) : comments.length === 0 ? (
-          <p className="text-sm text-ink-soft/50">No comments yet. Start the conversation.</p>
+          <p className="text-sm text-ink-soft/70">No comments yet. Start the conversation.</p>
         ) : (
           comments.map((c) => (
             <div key={c.id} className="group flex items-start gap-2">
@@ -152,7 +152,7 @@ export default function InspirationComments({
             type="button"
             onClick={submit}
             disabled={pending || !text.trim()}
-            className="flex-none rounded-full bg-gradient-to-r from-brand to-brand-dark px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="flex-none rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
           >
             Post
           </button>

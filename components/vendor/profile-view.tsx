@@ -7,6 +7,7 @@ import type { VendorReview } from "@/app/vendor/review-actions";
 import VendorInquiryButton from "@/components/vendor/inquiry-button";
 import TrackView from "@/components/vendor/track-view";
 import VendorWebsiteLink from "@/components/vendor/website-link";
+import VendorContactLink from "@/components/vendor/contact-link";
 import ShareButton from "@/components/vendor/share-button";
 import ClaimListingCta from "@/components/vendor/claim-listing-cta";
 import { CheckGlyph, HighlightGlyph, PinGlyph, StarGlyph } from "@/components/vendor/profile-icons";
@@ -84,7 +85,10 @@ function SectionTitle({ children, aside }: { children: React.ReactNode; aside?: 
 
 const CARD = "rounded-3xl border border-stone-2 bg-white shadow-card";
 const PRIMARY =
-  "inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-3 text-sm font-semibold text-white";
+  "inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-3 text-sm font-semibold text-white";
+
+const SECONDARY =
+  "inline-flex items-center justify-center rounded-full border border-stone-2 bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:border-brand";
 
 export default function VendorProfileView({
   vendor,
@@ -136,7 +140,16 @@ export default function VendorProfileView({
     { href: "#contact", label: "Contact" },
   ];
 
-  const contactLabel = ent.canReceiveInquiries ? "Check dates" : "Contact";
+  // Say what the button leads to. Most listings have a phone number or only a
+  // website, and "Contact" that opens onto a lone link is a letdown.
+  const website = vendor.website && ent.canLinkSite;
+  const direct = Boolean(vendor.phone || vendor.email);
+  const contactLabel = ent.canReceiveInquiries ? "Check dates" : direct ? "Contact" : null;
+  const reach = ent.canReceiveInquiries || direct
+    ? "Contact them to check availability for your date."
+    : website
+      ? "Their website is the best way to check availability for your date."
+      : "We don't have contact details for them yet.";
 
   return (
     <>
@@ -172,22 +185,27 @@ export default function VendorProfileView({
           ← All vendors
         </Link>
 
-        {/* Cover */}
-        <div className="relative mt-3 overflow-hidden rounded-3xl bg-brand-soft shadow-card">
-          <div className="aspect-[4/3] sm:aspect-[16/7]">
-            {cover ? (
-              // eslint-disable-next-line @next/next/no-img-element
+        {/* Cover. With no photo there is none: a large box of initials pushed the name and phone number off the screen. */}
+        {cover ? (
+          <div className="relative mt-3 overflow-hidden rounded-3xl bg-brand-soft shadow-card">
+            <div className="aspect-[4/3] sm:aspect-[16/7]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={cover} alt={`${vendor.business_name}`} className="h-full w-full object-cover" />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-wash via-white to-brand-wash">
-                <span className="font-display text-6xl font-light tracking-widest text-brand-text/70 sm:text-7xl">
-                  {initials(vendor.business_name)}
+            </div>
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/25 to-transparent" />
+            <div className="absolute inset-x-3 top-3 flex items-start justify-between">
+              {ent.badge ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink shadow-sm backdrop-blur">
+                  <StarGlyph className="h-3.5 w-3.5 text-brand" /> Featured vendor
                 </span>
-              </div>
-            )}
+              ) : (
+                <span />
+              )}
+              <ShareButton url={profileUrl} title={vendor.business_name} />
+            </div>
           </div>
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/25 to-transparent" />
-          <div className="absolute inset-x-3 top-3 flex items-start justify-between">
+        ) : (
+          <div className="mt-3 flex items-center justify-between gap-3">
             {ent.badge ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink shadow-sm backdrop-blur">
                 <StarGlyph className="h-3.5 w-3.5 text-brand" /> Featured vendor
@@ -197,7 +215,71 @@ export default function VendorProfileView({
             )}
             <ShareButton url={profileUrl} title={vendor.business_name} />
           </div>
-        </div>
+        )}
+
+        {/* Title, then every way to reach them */}
+        <header className="mt-6 flex items-start gap-4">
+          {vendor.logo_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={vendor.logo_url} alt="" className="h-16 w-16 flex-none rounded-2xl border border-stone-2 bg-white object-cover shadow-sm" />
+          ) : (
+            !cover && (
+              <span
+                aria-hidden
+                className="flex h-16 w-16 flex-none items-center justify-center rounded-2xl bg-brand-wash font-display text-xl tracking-wider text-brand-text"
+              >
+                {initials(vendor.business_name)}
+              </span>
+            )
+          )}
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-text">
+              {vendor.category ?? "Wedding vendor"}
+              {tier && (
+                <span className="ml-2 text-ink-soft/70">
+                  · {tier.label} <span className="font-medium normal-case tracking-normal">{tier.hint}</span>
+                </span>
+              )}
+            </p>
+            <h1 className="mt-1.5 text-3xl font-medium leading-tight text-ink sm:text-4xl">{vendor.business_name}</h1>
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft">
+              {ratings.length > 0 && (
+                <a href="#reviews" className="inline-flex items-center gap-1 hover:text-ink">
+                  <StarGlyph className="h-4 w-4 text-brand" />
+                  <b className="text-ink">{avg.toFixed(1)}</b>
+                  <span className="underline decoration-stone-5 underline-offset-2">
+                    ({ratings.length} {ratings.length === 1 ? "review" : "reviews"})
+                  </span>
+                </a>
+              )}
+              {location && (
+                <span className="inline-flex items-center gap-1">
+                  <PinGlyph className="h-4 w-4 text-ink-soft/70" /> {location}
+                </span>
+              )}
+            </div>
+          </div>
+        </header>
+
+        {(vendor.phone || vendor.email || website) && (
+          <div className="mt-5 flex flex-wrap gap-2">
+            {vendor.phone && (
+              <VendorContactLink orgId={id} kind="phone" value={vendor.phone} className={SECONDARY}>
+                Call {vendor.phone}
+              </VendorContactLink>
+            )}
+            {vendor.email && (
+              <VendorContactLink orgId={id} kind="email" value={vendor.email} className={SECONDARY}>
+                Email
+              </VendorContactLink>
+            )}
+            {website && (
+              <VendorWebsiteLink orgId={id} className={SECONDARY}>
+                Visit website
+              </VendorWebsiteLink>
+            )}
+          </div>
+        )}
 
         {claimOffer && (
           <ClaimListingCta
@@ -209,45 +291,10 @@ export default function VendorProfileView({
 
         <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="min-w-0">
-            {/* Title */}
-            <header className="flex items-start gap-4">
-              {vendor.logo_url && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={vendor.logo_url} alt="" className="h-16 w-16 flex-none rounded-2xl border border-stone-2 bg-white object-cover shadow-sm" />
-              )}
-              <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-text">
-                  {vendor.category ?? "Wedding vendor"}
-                  {tier && (
-                    <span className="ml-2 text-ink-soft/70">
-                      · {tier.label} <span className="font-medium normal-case tracking-normal">{tier.hint}</span>
-                    </span>
-                  )}
-                </p>
-                <h1 className="mt-1.5 text-3xl font-medium leading-tight text-ink sm:text-4xl">{vendor.business_name}</h1>
-                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft">
-                  {ratings.length > 0 && (
-                    <a href="#reviews" className="inline-flex items-center gap-1 hover:text-ink">
-                      <StarGlyph className="h-4 w-4 text-brand" />
-                      <b className="text-ink">{avg.toFixed(1)}</b>
-                      <span className="underline decoration-stone-5 underline-offset-2">
-                        ({ratings.length} {ratings.length === 1 ? "review" : "reviews"})
-                      </span>
-                    </a>
-                  )}
-                  {location && (
-                    <span className="inline-flex items-center gap-1">
-                      <PinGlyph className="h-4 w-4 text-ink-soft/60" /> {location}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </header>
-
             {/* Section tabs */}
             <nav
               aria-label="On this page"
-              className="sticky top-[70px] z-30 -mx-4 mt-6 overflow-x-auto border-b border-stone-2 bg-white/90 px-4 py-2.5 backdrop-blur sm:-mx-5 sm:px-5 lg:mx-0 lg:rounded-full lg:border lg:px-2"
+              className="sticky top-[70px] z-30 -mx-4 overflow-x-auto border-b border-stone-2 bg-white/90 px-4 py-2.5 backdrop-blur sm:-mx-5 sm:px-5 lg:mx-0 lg:rounded-full lg:border lg:px-2"
             >
               <ul className="flex gap-2 whitespace-nowrap">
                 {tabs.map((t, i) => (
@@ -273,8 +320,7 @@ export default function VendorProfileView({
               ) : (
                 <p className="mt-3 text-[15px] leading-relaxed text-ink-soft/80">
                   {vendor.business_name} is a {(vendor.category ?? "wedding vendor").toLowerCase()}
-                  {location ? ` in ${location.replace(/^Serves all of /, "")}` : ""}. Contact them below to check
-                  availability for your date.
+                  {location ? ` in ${location.replace(/^Serves all of /, "")}` : ""}. {reach}
                 </p>
               )}
               {highlights.length > 0 && (
@@ -370,7 +416,7 @@ export default function VendorProfileView({
                         <div className="flex-none text-right">
                           {p.price !== null ? (
                             <>
-                              <span className="block text-[11px] text-ink-soft/60">From</span>
+                              <span className="block text-[11px] text-ink-soft/70">From</span>
                               <span className="font-display text-2xl font-medium text-ink">{formatPrice(p.price)}</span>
                             </>
                           ) : (
@@ -425,7 +471,7 @@ export default function VendorProfileView({
                     <details key={i} className="group rounded-2xl border border-stone-2 bg-white px-5 py-4 open:shadow-card">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-ink">
                         {f.q}
-                        <span aria-hidden className="text-lg leading-none text-ink-soft/50 transition-transform group-open:rotate-45">+</span>
+                        <span aria-hidden className="text-lg leading-none text-ink-soft/70 transition-transform group-open:rotate-45">+</span>
                       </summary>
                       <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink-soft/85">{f.a}</p>
                     </details>
@@ -447,7 +493,7 @@ export default function VendorProfileView({
               <dl className="mt-4 space-y-3 text-sm">
                 {location && (
                   <div>
-                    <dt className="text-xs uppercase tracking-wider text-ink-soft/50">Based in</dt>
+                    <dt className="text-xs uppercase tracking-wider text-ink-soft/70">Based in</dt>
                     <dd className="mt-0.5 text-ink">
                       {location}
                       {metroLabel && !regionWide && metroLabel !== vendor.city && (
@@ -456,31 +502,35 @@ export default function VendorProfileView({
                     </dd>
                   </div>
                 )}
-                {vendor.website && ent.canLinkSite && (
+                {website && (
                   <div>
-                    <dt className="text-xs uppercase tracking-wider text-ink-soft/50">Website</dt>
+                    <dt className="text-xs uppercase tracking-wider text-ink-soft/70">Website</dt>
                     <dd className="mt-0.5"><VendorWebsiteLink orgId={vendor.org_id} /></dd>
                   </div>
                 )}
                 {vendor.phone && (
                   <div>
-                    <dt className="text-xs uppercase tracking-wider text-ink-soft/50">Phone</dt>
+                    <dt className="text-xs uppercase tracking-wider text-ink-soft/70">Phone</dt>
                     <dd className="mt-0.5">
-                      <a href={`tel:${vendor.phone.replace(/[^\d+]/g, "")}`} className="text-ink hover:text-brand-text">{vendor.phone}</a>
+                      <VendorContactLink orgId={id} kind="phone" value={vendor.phone} className="text-ink hover:text-brand-text">
+                        {vendor.phone}
+                      </VendorContactLink>
                     </dd>
                   </div>
                 )}
                 {vendor.email && (
                   <div>
-                    <dt className="text-xs uppercase tracking-wider text-ink-soft/50">Email</dt>
+                    <dt className="text-xs uppercase tracking-wider text-ink-soft/70">Email</dt>
                     <dd className="mt-0.5 break-all">
-                      <a href={`mailto:${vendor.email}`} className="text-brand-text hover:underline">{vendor.email}</a>
+                      <VendorContactLink orgId={id} kind="email" value={vendor.email} className="text-brand-text hover:underline">
+                        {vendor.email}
+                      </VendorContactLink>
                     </dd>
                   </div>
                 )}
                 {socials.length > 0 && (
                   <div>
-                    <dt className="text-xs uppercase tracking-wider text-ink-soft/50">Follow</dt>
+                    <dt className="text-xs uppercase tracking-wider text-ink-soft/70">Follow</dt>
                     <dd className="mt-1 flex flex-wrap gap-2">
                       {socials.map((s) => (
                         <a
@@ -497,6 +547,7 @@ export default function VendorProfileView({
                   </div>
                 )}
               </dl>
+              {!direct && !ent.canReceiveInquiries && <p className="mt-4 text-sm text-ink-soft">{reach}</p>}
               {ent.canReceiveInquiries && (
                 <div className="mt-5">
                   <VendorInquiryButton
@@ -520,7 +571,7 @@ export default function VendorProfileView({
           <div className="min-w-0">
             {fromPrice !== null ? (
               <>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-soft/60">Packages from</p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-soft/70">Packages from</p>
                 <p className="font-display text-lg font-medium leading-tight text-ink">{formatPrice(fromPrice)}</p>
               </>
             ) : (
@@ -534,16 +585,26 @@ export default function VendorProfileView({
           </div>
           <div className="flex flex-none items-center gap-2">
             {vendor.phone && (
-              <a
-                href={`tel:${vendor.phone.replace(/[^\d+]/g, "")}`}
+              <VendorContactLink
+                orgId={id}
+                kind="phone"
+                value={vendor.phone}
                 className="inline-flex items-center justify-center rounded-full border border-stone-2 px-4 py-2.5 text-sm font-semibold text-ink"
               >
                 Call
-              </a>
+              </VendorContactLink>
             )}
-            <a href="#contact" className={`${PRIMARY} py-2.5`}>
-              {contactLabel}
-            </a>
+            {contactLabel ? (
+              <a href="#contact" className={`${PRIMARY} py-2.5`}>
+                {contactLabel}
+              </a>
+            ) : (
+              website && (
+                <VendorWebsiteLink orgId={id} className={`${PRIMARY} py-2.5`}>
+                  Visit website
+                </VendorWebsiteLink>
+              )
+            )}
           </div>
         </div>
       </div>

@@ -27,10 +27,10 @@ function dueLabel(due: string | null, done: boolean) {
   // always spans at least two calendar years, so "Oct 29" alone is ambiguous.
   const text = shortDate(date);
 
-  if (done) return { text, tone: "text-ink-soft/50" };
+  if (done) return { text, tone: "text-ink-soft/70" };
   if (days < 0) return { text: `${text} · overdue`, tone: "text-red-600 font-medium" };
   if (days <= 14) return { text: `${text} · soon`, tone: "text-brand-text font-medium" };
-  return { text, tone: "text-ink-soft/60" };
+  return { text, tone: "text-ink-soft/70" };
 }
 
 function Task({ task, weddingId }: { task: TaskRow; weddingId: string }) {
@@ -48,7 +48,7 @@ function Task({ task, weddingId }: { task: TaskRow; weddingId: string }) {
           aria-label={done ? `Mark "${task.title}" as not done` : `Mark "${task.title}" as done`}
           className={`flex h-5 w-5 flex-none items-center justify-center rounded-full border transition-colors ${
             done
-              ? "border-brand bg-brand text-white"
+              ? "border-brand bg-brand-btn text-white"
               : "border-stone-2 hover:border-brand"
           }`}
         >
@@ -68,7 +68,7 @@ function Task({ task, weddingId }: { task: TaskRow; weddingId: string }) {
         <button
           type="submit"
           aria-label={`Delete "${task.title}"`}
-          className="p-1 text-ink-soft/40 transition-colors hover:text-red-600"
+          className="p-1 text-ink-soft/70 transition-colors hover:text-red-600"
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path d="M18 6 6 18M6 6l12 12" />
@@ -94,7 +94,7 @@ export default function TaskList({
             <header className="mb-3 flex items-baseline justify-between gap-3">
               <h2 className="text-lg font-medium text-ink">{group.milestone.name}</h2>
               {group.milestone.target_date && (
-                <span className="text-xs uppercase tracking-wider text-ink-soft/50">
+                <span className="text-xs uppercase tracking-wider text-ink-soft/70">
                   {new Date(`${group.milestone.target_date}T00:00:00`).toLocaleDateString("en-US", {
                     month: "long",
                     year: "numeric",
@@ -146,7 +146,7 @@ export default function TaskList({
         />
         <button
           type="submit"
-          className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-2.5 text-sm font-semibold text-white"
+          className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-2.5 text-sm font-semibold text-white"
         >
           Add
         </button>

@@ -20,7 +20,7 @@ const money = (c: number) =>
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-stone-2 bg-white p-5 shadow-card">
-      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft/50">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft/70">{label}</p>
       <p className="mt-2 text-2xl font-light text-ink">{value}</p>
     </div>
   );
@@ -69,7 +69,7 @@ export default async function VendorsPage({
           <Link href={`/w/${id}`} className="text-sm font-semibold text-brand-text hover:text-brand-deep">
             ← Back to overview
           </Link>
-          <h1 className="mt-3 text-3xl font-light uppercase tracking-wide text-ink">Vendors</h1>
+          <h1 className="mt-3 text-3xl font-medium text-ink">Vendors</h1>
           {names && <p className="mt-1 text-sm text-ink-soft/70">{names}</p>}
           <WeddingNav weddingId={id} active="vendors" />
         </div>

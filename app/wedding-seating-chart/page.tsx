@@ -84,7 +84,7 @@ export default function WeddingSeatingChartPage() {
       />
 
       <section className="mx-auto max-w-3xl px-5 py-16">
-        <h2 className="text-center text-2xl font-light uppercase tracking-wide text-ink">
+        <h2 className="text-center text-2xl font-medium text-ink">
           How many tables do you need?
         </h2>
         <div className="mt-8">
@@ -94,7 +94,7 @@ export default function WeddingSeatingChartPage() {
 
       <section className="border-t border-stone-2 bg-stone-4 py-16">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="text-center text-2xl font-light uppercase tracking-wide text-ink">
+          <h2 className="text-center text-2xl font-medium text-ink">
             Seating in Bridal Team
           </h2>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -108,7 +108,7 @@ export default function WeddingSeatingChartPage() {
           <div className="mt-10 text-center">
             <Link
               href={SIGNUP_URL}
-              className="inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+              className="inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
             >
               {CTA_LABEL}
             </Link>
@@ -117,7 +117,7 @@ export default function WeddingSeatingChartPage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-5 py-16">
-        <h2 className="text-center text-2xl font-light uppercase tracking-wide text-ink">
+        <h2 className="text-center text-2xl font-medium text-ink">
           Tips for seating your guests
         </h2>
         <ul className="mt-8 space-y-3">
@@ -136,7 +136,7 @@ export default function WeddingSeatingChartPage() {
 
       <section className="border-t border-stone-2 bg-stone-4 py-16">
         <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-center text-2xl font-light uppercase tracking-wide text-ink">Questions</h2>
+          <h2 className="text-center text-2xl font-medium text-ink">Questions</h2>
           <div className="mt-8 space-y-4">
             {FAQS.map((f) => (
               <div key={f.q} className="rounded-2xl border border-stone-2 bg-white p-6">
@@ -149,7 +149,7 @@ export default function WeddingSeatingChartPage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-5 py-16 text-center">
-        <h2 className="text-2xl font-light uppercase tracking-wide text-ink">Still waiting on replies?</h2>
+        <h2 className="text-2xl font-medium text-ink">Still waiting on replies?</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-soft/80">
           Collect them with the{" "}
           <Link href="/wedding-rsvp" className="text-brand-text underline">
@@ -171,7 +171,7 @@ export default function WeddingSeatingChartPage() {
         </p>
         <Link
           href={SIGNUP_URL}
-          className="mt-8 inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+          className="mt-8 inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
         >
           {CTA_LABEL}
         </Link>

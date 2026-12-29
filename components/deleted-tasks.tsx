@@ -27,7 +27,7 @@ export default function DeletedTasks({
       <ul className="mt-3 divide-y divide-stone-2/60">
         {tasks.map((t) => (
           <li key={t.id} className="flex items-center gap-3 py-2.5">
-            <span className="flex-1 text-sm text-ink-soft/60 line-through">{t.title}</span>
+            <span className="flex-1 text-sm text-ink-soft/70 line-through">{t.title}</span>
             <form action={restoreTask}>
               <input type="hidden" name="id" value={t.id} />
               <input type="hidden" name="wedding_id" value={weddingId} />
@@ -44,7 +44,7 @@ export default function DeletedTasks({
               <button
                 type="submit"
                 aria-label={`Delete "${t.title}" forever`}
-                className="text-xs font-medium text-ink-soft/40 hover:text-red-600"
+                className="text-xs font-medium text-ink-soft/70 hover:text-red-600"
               >
                 Delete forever
               </button>

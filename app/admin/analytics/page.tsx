@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useAdmin } from "@/components/admin/admin-shell";
 import { Badge, Card, Empty, Icon, Kpi, Notice, PageHeader, PillSelect, btn, table } from "@/components/admin/ui";
 import { count, duration, pageLabel, pct, shortDay } from "@/lib/analytics-format";
+import type { MarketplaceStats } from "@/lib/marketplace-stats";
 import { excludeAdminBrowserByDefault, setTrackingDisabled, trackingDisabled } from "@/lib/events";
 
 /**
@@ -40,6 +41,7 @@ type Summary = {
   flows: { from: string; to: string; count: number }[];
   sources: { source: string; visits: number; share: number; signups: number }[];
   vendors: { profile_views: number; website_clicks: number; top: { name: string; org_id: string; views: number; clicks: number }[] };
+  marketplace?: MarketplaceStats | null;
 };
 
 const RANGES: [number, string][] = [
@@ -109,7 +111,7 @@ export default function AdminAnalyticsPage() {
         subtitle="Visits, page views, time on site, where people land, go next and leave, where they came from, and how many sign up."
         actions={
           <>
-            {loading && <span className="text-xs text-ink-soft/60">Loading…</span>}
+            {loading && <span className="text-xs text-ink-soft/70">Loading…</span>}
             {/* Filters: above everything they control. */}
             <PillSelect aria-label="Date range" value={days} onChange={(e) => setDays(Number(e.target.value))} className="w-36">
               {RANGES.map(([d, label]) => (
@@ -145,13 +147,15 @@ export default function AdminAnalyticsPage() {
               <Kpi label="Vendor website clicks" value={count(data.vendors.website_clicks)} sub={`${count(data.vendors.profile_views)} profile views`} icon="store" />
             </div>
 
-            <p className="max-w-3xl text-xs leading-relaxed text-ink-soft/60">
+            <p className="max-w-3xl text-xs leading-relaxed text-ink-soft/70">
               A visit is one browser tab until it closes or sits idle for 30 minutes; someone who comes back later counts as a
               new visit. Visits and time on site are counted from{" "}
               {t.visits_tracked_since ? new Date(t.visits_tracked_since).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "the next visit"}
               ; page views go back further. {scope === "public" ? "Signed-in app pages (dashboard, wedding workspace, vendor tools) are left out." : "Includes signed-in app pages."}
             </p>
           </div>
+
+          <Marketplace stats={data.marketplace ?? null} />
 
           <DailyChart daily={data.daily} />
 
@@ -314,11 +318,38 @@ export default function AdminAnalyticsPage() {
   );
 }
 
+/** Couples reaching vendors, and vendors claiming pages (lib/marketplace-stats.ts). */
+function Marketplace({ stats }: { stats: MarketplaceStats | null }) {
+  if (!stats) return <Notice tone="error">Couldn&rsquo;t load the couples and vendors numbers.</Notice>;
+  const { phone, email, website } = stats.contacts;
+  return (
+    <Card>
+      <Heading
+        title="Couples and vendors"
+        note="Are couples reaching vendors, and are vendors claiming their pages? Contact clicks, opened claim forms and empty searches are counted from the day this section was added."
+      />
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        <Kpi label="Contact clicks" value={count(phone + email + website)} sub={`${count(phone)} phone · ${count(email)} email · ${count(website)} website`} icon="heart" />
+        <Kpi label="Inquiries sent" value={count(stats.inquiries)} icon="send" />
+        <Kpi label="Searches with no results" value={count(stats.emptySearchTotal)} icon="external" />
+        <Kpi label="Claim forms opened" value={count(stats.claimsOpened)} icon="store" />
+        <Kpi label="Claim links sent" value={count(stats.claimLinksSent)} sub="asked for on the site" icon="send" />
+        <Kpi label="Claims finished" value={count(stats.claimsFinished)} icon="check" />
+      </div>
+      {stats.emptySearches.length > 0 && (
+        <p className="mt-4 text-sm text-ink-soft">
+          Most often searched and not found: {stats.emptySearches.map((s) => `${s.query} (${s.count})`).join(", ")}
+        </p>
+      )}
+    </Card>
+  );
+}
+
 function Heading({ title, note }: { title: string; note: string }) {
   return (
     <div className="mb-4">
       <h2 className="font-display text-lg font-medium text-ink">{title}</h2>
-      <p className="mt-0.5 text-xs leading-relaxed text-ink-soft/60">{note}</p>
+      <p className="mt-0.5 text-xs leading-relaxed text-ink-soft/70">{note}</p>
     </div>
   );
 }
@@ -358,7 +389,7 @@ function ShareTable({
             <td className={td}>
               <div className="break-all">{raw ? String(r.path) : pageLabel(r.path as string)}</div>
               <div className="mt-1.5 h-1.5 rounded-full bg-stone-4" aria-hidden>
-                <div className="h-1.5 rounded-full bg-gradient-to-r from-brand to-brand-dark" style={{ width: `${((Number(r[shareKey]) || 0) / max) * 100}%` }} />
+                <div className="h-1.5 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark" style={{ width: `${((Number(r[shareKey]) || 0) / max) * 100}%` }} />
               </div>
             </td>
             {cols.map(([label, fmt]) => (
@@ -388,7 +419,7 @@ function DailyChart({ daily }: { daily: Summary["daily"] }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="font-display text-lg font-medium text-ink">Visits per day</h2>
-          <p className="mt-0.5 text-xs text-ink-soft/60">
+          <p className="mt-0.5 text-xs text-ink-soft/70">
             {active
               ? `${shortDay(active.day)}: ${count(active.visits)} visits · ${count(active.views)} page views · ${count(active.signups)} new accounts`
               : "Hover a day for its visits, page views and new accounts."}
@@ -426,7 +457,7 @@ function DailyChart({ daily }: { daily: Summary["daily"] }) {
       ) : (
         <div className="mt-6">
           <div className="relative flex h-44 items-end gap-[2px] border-b border-stone-2" onMouseLeave={() => setHover(null)}>
-            <span className="pointer-events-none absolute -top-1 left-0 text-[10px] tabular-nums text-ink-soft/50">{count(max)}</span>
+            <span className="pointer-events-none absolute -top-1 left-0 text-[10px] tabular-nums text-ink-soft/70">{count(max)}</span>
             {daily.map((d, i) => (
               <button
                 key={d.day}
@@ -446,7 +477,7 @@ function DailyChart({ daily }: { daily: Summary["daily"] }) {
           </div>
           <div className="mt-1 flex gap-[2px]">
             {daily.map((d, i) => (
-              <span key={d.day} className="min-w-0 flex-1 text-center text-[10px] text-ink-soft/50">
+              <span key={d.day} className="min-w-0 flex-1 text-center text-[10px] text-ink-soft/70">
                 {i % labelEvery === 0 ? shortDay(d.day) : ""}
               </span>
             ))}

@@ -41,7 +41,7 @@ const SOURCE_LABEL: Record<string, string> = {
 };
 
 const btn =
-  "rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white transition-opacity disabled:opacity-50";
+  "rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white transition-opacity disabled:opacity-50";
 const btnGhost =
   "rounded-full border border-stone-2 px-4 py-2 text-sm font-semibold text-ink-soft transition-colors hover:border-brand hover:text-brand-text disabled:opacity-50";
 
@@ -338,7 +338,7 @@ export default function SiteBuilder(props: SiteBuilderProps) {
                     })}
                   </div>
                   <label className="mt-4 block text-sm font-medium text-ink">
-                    Headline <span className="font-normal text-ink-soft/60">(optional)</span>
+                    Headline <span className="font-normal text-ink-soft/70">(optional)</span>
                     <input
                       value={headline}
                       onChange={(e) => setHeadline(e.target.value)}
@@ -347,7 +347,7 @@ export default function SiteBuilder(props: SiteBuilderProps) {
                       className="mt-1 w-full rounded-lg border border-stone-2 px-3 py-2 text-sm focus:border-brand focus:outline-none"
                     />
                   </label>
-                  <p className="mt-2 text-xs text-ink-soft/60">
+                  <p className="mt-2 text-xs text-ink-soft/70">
                     Want a schedule, travel notes or FAQ? Ask the AI planner to &ldquo;make my wedding website&rdquo; and
                     tell it the details.
                   </p>
@@ -427,7 +427,7 @@ export default function SiteBuilder(props: SiteBuilderProps) {
                   >
                     {busy === "ai" ? "Designing… (about a minute)" : revise && hasDraft ? "Update my draft" : "Design my site"}
                   </button>
-                  <p className="mt-2 text-center text-xs text-ink-soft/60">Each design uses one AI generation from your plan.</p>
+                  <p className="mt-2 text-center text-xs text-ink-soft/70">Each design uses one AI generation from your plan.</p>
                 </div>
               )}
 
@@ -442,7 +442,7 @@ export default function SiteBuilder(props: SiteBuilderProps) {
                     placeholder={'<!doctype html>\n<html>\n<head><title>Our wedding</title></head>\n<body>\n  <h1 data-bt="names"></h1>\n  <p data-bt="date"></p>\n  <div data-bt="registry"></div>\n</body>\n</html>'}
                     className="w-full rounded-lg border border-stone-2 bg-stone-4/50 px-3 py-2 font-mono text-xs leading-relaxed focus:border-brand focus:outline-none"
                   />
-                  <div className="mt-1 flex justify-between text-xs text-ink-soft/60">
+                  <div className="mt-1 flex justify-between text-xs text-ink-soft/70">
                     <span>{code !== draft ? "Unsaved changes" : draftAt ? `Saved ${when(draftAt)}` : ""}</span>
                     <span className={codeBytes > MAX_SITE_BYTES ? "text-red-700" : ""}>
                       {(codeBytes / 1024).toFixed(0)} / 500 KB
@@ -586,7 +586,7 @@ export default function SiteBuilder(props: SiteBuilderProps) {
                           <li key={k.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
                             <span className="min-w-0">
                               <span className="block truncate font-medium text-ink">{k.label}</span>
-                              <span className="text-xs text-ink-soft/60">
+                              <span className="text-xs text-ink-soft/70">
                                 …{k.hint} · {k.last_used_at ? `last used ${when(k.last_used_at)}` : "not used yet"}
                               </span>
                             </span>
@@ -649,7 +649,7 @@ export default function SiteBuilder(props: SiteBuilderProps) {
                   <li key={v.id} className="flex items-center justify-between gap-3 py-2">
                     <span className="min-w-0">
                       <span className="block truncate text-ink">{v.note ?? SOURCE_LABEL[v.source]}</span>
-                      <span className="text-xs text-ink-soft/60">
+                      <span className="text-xs text-ink-soft/70">
                         {SOURCE_LABEL[v.source]} · {when(v.created_at)}
                         {i === 0 ? " · current draft" : ""}
                       </span>
@@ -693,7 +693,7 @@ export default function SiteBuilder(props: SiteBuilderProps) {
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-2 px-4 py-2.5">
             <p className="text-sm font-semibold text-ink">
               Draft preview
-              {draftSource && <span className="font-normal text-ink-soft/60"> · {SOURCE_LABEL[draftSource] ?? draftSource}</span>}
+              {draftSource && <span className="font-normal text-ink-soft/70"> · {SOURCE_LABEL[draftSource] ?? draftSource}</span>}
             </p>
             {hasDraft && (
               <div className="flex flex-wrap items-center gap-1.5">

@@ -190,9 +190,9 @@ export default function GuestList({
           ["Awaiting reply", String(awaiting), "households"],
         ].map(([label, value, sub]) => (
           <div key={label} className="rounded-2xl border border-stone-2 bg-white p-5 shadow-card">
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft/50">{label}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft/70">{label}</p>
             <p className="mt-2 text-2xl font-light text-ink">{value}</p>
-            <p className="text-xs text-ink-soft/50">{sub}</p>
+            <p className="text-xs text-ink-soft/70">{sub}</p>
           </div>
         ))}
       </div>
@@ -226,7 +226,7 @@ export default function GuestList({
           type="button"
           onClick={onAdd}
           disabled={busy || !raw.trim()}
-          className="mt-3 rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          className="mt-3 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
         >
           {busy ? "Working…" : "Add to list"}
         </button>
@@ -240,7 +240,7 @@ export default function GuestList({
             type="button"
             onClick={onSendAll}
             disabled={busy || uninvitedWithEmail === 0}
-            className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
             title={
               uninvitedWithEmail === 0
                 ? "Everyone with an email address has already been invited"
@@ -279,7 +279,7 @@ export default function GuestList({
         </div>
 
         {guests.length === 0 ? (
-          <p className="px-5 py-12 text-center text-sm text-ink-soft/60">
+          <p className="px-5 py-12 text-center text-sm text-ink-soft/70">
             {loadFailed
               ? "Couldn’t load your guest list."
               : "No guests yet. Add your first households above."}
@@ -291,7 +291,7 @@ export default function GuestList({
                 <div className="flex flex-wrap items-center gap-3">
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium text-ink">{g.household_name}</p>
-                  <p className="truncate text-xs text-ink-soft/60">
+                  <p className="truncate text-xs text-ink-soft/70">
                     {g.email ?? "No email — share their link by hand"}
                   </p>
                   {/* Who's coming and what each ordered. The totals in the
@@ -307,7 +307,7 @@ export default function GuestList({
                           {a.dish ? (
                             <span>— {a.dish}</span>
                           ) : (
-                            <span className="italic text-ink-soft/50">— no dish chosen</span>
+                            <span className="italic text-ink-soft/70">— no dish chosen</span>
                           )}
                           {/* Seating is done by typing a label, not by creating
                               a table first — couples move names around. */}
@@ -332,7 +332,7 @@ export default function GuestList({
                   )}
                 </div>
 
-                <label className="flex items-center gap-1.5 text-xs text-ink-soft/60">
+                <label className="flex items-center gap-1.5 text-xs text-ink-soft/70">
                   Seats
                   <input
                     type="number"
@@ -390,7 +390,7 @@ export default function GuestList({
                     type="button"
                     onClick={() => onRemove(g)}
                     aria-label={`Remove ${g.household_name}`}
-                    className="px-1 text-lg leading-none text-ink-soft/40 hover:text-red-600"
+                    className="px-1 text-lg leading-none text-ink-soft/70 hover:text-red-600"
                   >
                     ×
                   </button>

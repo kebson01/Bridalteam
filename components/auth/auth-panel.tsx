@@ -183,7 +183,7 @@ export default function AuthPanel({ mode, next: rawNext }: { mode: Mode; next?: 
           {!isSignup && "If it\u2019s expired or lost, send a new one below."}
         </p>
 
-        <p className="mx-auto mt-5 max-w-sm text-xs leading-relaxed text-ink-soft/60">
+        <p className="mx-auto mt-5 max-w-sm text-xs leading-relaxed text-ink-soft/70">
           Nothing there? Look in spam or promotions — it can take a minute to
           arrive. You need to confirm before you can log in.
         </p>
@@ -220,7 +220,7 @@ export default function AuthPanel({ mode, next: rawNext }: { mode: Mode; next?: 
 
         {/* This tab can't tell when the link is opened elsewhere, so the
             countdown keeps running after a successful confirmation. */}
-        <p className="mt-3 text-xs text-ink-soft/60">
+        <p className="mt-3 text-xs text-ink-soft/70">
           Already confirmed in another tab? You can close this one.
         </p>
 
@@ -276,7 +276,7 @@ export default function AuthPanel({ mode, next: rawNext }: { mode: Mode; next?: 
           className="mt-1.5 w-full rounded-lg border border-stone-2 px-4 py-3 text-sm text-ink outline-none focus:border-brand disabled:opacity-60"
         />
         {isSignup ? (
-          <span className="mt-1.5 block text-xs text-ink-soft/60">
+          <span className="mt-1.5 block text-xs text-ink-soft/70">
             At least 8 characters.
           </span>
         ) : (
@@ -303,7 +303,7 @@ export default function AuthPanel({ mode, next: rawNext }: { mode: Mode; next?: 
       <button
         type="submit"
         disabled={busy || (CAPTCHA_REQUIRED && !captchaToken)}
-        className="w-full rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
+        className="w-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
       >
         {busy ? "One moment…" : isSignup ? "Create my account" : "Log in"}
       </button>

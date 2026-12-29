@@ -94,7 +94,7 @@ export default function ResetPasswordPanel() {
             router.push("/dashboard");
             router.refresh();
           }}
-          className="mt-6 rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+          className="mt-6 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
         >
           Continue to my account
         </button>
@@ -120,7 +120,7 @@ export default function ResetPasswordPanel() {
           placeholder="••••••••"
           className="mt-1.5 w-full rounded-lg border border-stone-2 px-4 py-3 text-sm text-ink outline-none focus:border-brand disabled:opacity-60"
         />
-        <span className="mt-1.5 block text-xs text-ink-soft/60">At least 8 characters.</span>
+        <span className="mt-1.5 block text-xs text-ink-soft/70">At least 8 characters.</span>
       </label>
 
       <label className="mb-6 block">
@@ -147,7 +147,7 @@ export default function ResetPasswordPanel() {
       <button
         type="submit"
         disabled={busy}
-        className="w-full rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
+        className="w-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
       >
         {busy ? "Updating…" : "Update password"}
       </button>

@@ -120,7 +120,7 @@ export default function GuestEditor({
       </div>
 
       <div className="mt-4 border-t border-stone-2/70 pt-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft/60">
+        <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft/70">
           Their reply
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -134,7 +134,7 @@ export default function GuestEditor({
               onClick={() => setAttending(v as boolean)}
               className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
                 attending === v
-                  ? "border-brand bg-brand text-white"
+                  ? "border-brand bg-brand-btn text-white"
                   : "border-stone-2 text-ink-soft hover:border-brand"
               }`}
             >
@@ -183,7 +183,7 @@ export default function GuestEditor({
                       type="button"
                       onClick={() => setPeople((prev) => prev.filter((_, idx) => idx !== i))}
                       aria-label={`Remove guest ${i + 1}`}
-                      className="px-1 text-lg leading-none text-ink-soft/40 hover:text-red-600"
+                      className="px-1 text-lg leading-none text-ink-soft/70 hover:text-red-600"
                     >
                       ×
                     </button>
@@ -227,7 +227,7 @@ export default function GuestEditor({
           type="button"
           onClick={save}
           disabled={busy}
-          className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
+          className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
         >
           {busy ? "Saving…" : "Save"}
         </button>

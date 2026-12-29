@@ -87,7 +87,7 @@ export default async function GuidePage({
       <PageHero eyebrow={guide.category} title={guide.title} />
 
       <article className="mx-auto max-w-2xl px-5 py-14">
-        <p className="text-sm text-ink-soft/60">{guide.readMinutes} min read</p>
+        <p className="text-sm text-ink-soft/70">{guide.readMinutes} min read</p>
         <p className="mt-6 text-lg leading-relaxed text-ink-soft/90">{guide.intro}</p>
 
         {guide.downloads && guide.downloads.length > 0 && (
@@ -98,7 +98,7 @@ export default async function GuidePage({
                 href={d.href}
                 className={`inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold ${
                   i === 0
-                    ? "bg-gradient-to-r from-brand to-brand-dark text-white"
+                    ? "bg-gradient-to-r from-brand-btn to-brand-btn-dark text-white"
                     : "border border-stone-2 bg-white text-ink hover:border-brand"
                 }`}
               >
@@ -151,8 +151,8 @@ export default async function GuidePage({
           </div>
         )}
 
-        <div className="mt-12 rounded-2xl bg-gradient-to-r from-brand to-brand-dark p-8 text-center text-white">
-          <h2 className="text-xl font-light uppercase tracking-wide">
+        <div className="mt-12 rounded-2xl bg-gradient-to-r from-brand-btn to-brand-btn-dark p-8 text-center text-white">
+          <h2 className="text-xl font-medium">
             Turn this into your plan
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-white/85">
@@ -170,7 +170,7 @@ export default async function GuidePage({
 
       <section className="border-t border-stone-2 bg-stone-4 py-14">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="text-center text-2xl font-light uppercase tracking-wide text-ink">
+          <h2 className="text-center text-2xl font-medium text-ink">
             More guides
           </h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-3">

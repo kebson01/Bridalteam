@@ -117,13 +117,13 @@ export default function WeddingChecklist() {
                         className="mt-1 h-4 w-4 flex-none accent-brand-dark"
                       />
                       <span className="min-w-0 flex-1">
-                        <span className={`text-sm ${isDone ? "text-ink-soft/50 line-through" : "text-ink"}`}>
+                        <span className={`text-sm ${isDone ? "text-ink-soft/70 line-through" : "text-ink"}`}>
                           {t.title}
                         </span>
                         {t.due && (
                           <span
                             className={`mt-0.5 block text-xs ${
-                              t.overdue && !isDone ? "font-semibold text-red-700" : "text-ink-soft/60"
+                              t.overdue && !isDone ? "font-semibold text-red-700" : "text-ink-soft/70"
                             }`}
                           >
                             {t.overdue && !isDone ? "Past due · " : "By "}

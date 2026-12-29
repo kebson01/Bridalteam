@@ -116,7 +116,7 @@ export default async function RealWeddingPage({ params }: { params: Promise<{ sl
 
       {(otherVendors.length > 0 || credit) && (
         <section className="mt-12 rounded-3xl border border-stone-2 bg-white p-6">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-soft/60">The team behind the day</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-soft/70">The team behind the day</h2>
           <ul className="mt-3 space-y-1.5 text-ink-soft">
             {credit && (
               <li>
@@ -132,7 +132,7 @@ export default async function RealWeddingPage({ params }: { params: Promise<{ sl
         </section>
       )}
 
-      <p className="mt-10 text-sm text-ink-soft/60">
+      <p className="mt-10 text-sm text-ink-soft/70">
         Shared with the couple&apos;s permission. Photos by{" "}
         {credit ? <VendorName vendor={credit} /> : "the couple's photographer"}.
       </p>

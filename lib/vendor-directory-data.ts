@@ -1,6 +1,7 @@
 import { supabasePublic } from "@/lib/supabase";
 import { fetchAll, PAGE_SIZE } from "@/lib/supabase/fetch-all";
 import { publicPlan, PUBLIC_PLAN_COLUMN } from "@/lib/tiers";
+import { canonicalCategory } from "@/lib/categories";
 import type { DirectoryVendor } from "@/lib/vendor-directory";
 import { lowestPrice, readHighlights, readPackages } from "@/lib/vendor-extras";
 
@@ -72,6 +73,7 @@ async function read(): Promise<DirectoryVendor[] | null> {
         const r = ratings.get(v.org_id);
         return {
           ...v,
+          category: canonicalCategory(v.category),
           featured: publicPlan({ vendor_plan }) === "featured",
           packages_from: lowestPrice(readPackages(packages)),
           highlight: readHighlights(highlights)[0]?.title ?? null,

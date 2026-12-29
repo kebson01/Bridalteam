@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { arrangeFeed, seedAllowance } from "./seed-content";
+import { arrangeFeed, seedAllowance, takeTurns } from "./seed-content";
 
 const seed = (id: string, like_count = 0, retired_at: string | null = null) => ({ id, is_seed: true, like_count, retired_at });
 const real = (id: string) => ({ id, is_seed: false, like_count: 0, retired_at: null });
@@ -40,5 +40,20 @@ describe("arrangeFeed", () => {
     const out = arrangeFeed([seed("a", 0, "2026-11-03T00:00:00Z"), seed("b")]);
     expect(out.items.map((i) => i.id)).toEqual(["b"]);
     expect(out.seedRetired).toBe(1);
+  });
+});
+
+describe("vendors in the feed", () => {
+  const by = (vendor_id: string, id: string, title = "") => ({ id, vendor_id, title, is_seed: false });
+
+  it("takes turns, so one vendor's upload can't fill the first screen", () => {
+    const feed = [by("a", "a1"), by("a", "a2"), by("a", "a3"), by("b", "b1"), by("c", "c1"), by("b", "b2")];
+    expect(takeTurns(feed).map((i) => i.id)).toEqual(["a1", "b1", "c1", "a2", "b2", "a3"]);
+  });
+
+  it("leaves logos out, without counting them as retired", () => {
+    const out = arrangeFeed([by("a", "a1", "Booths logo"), by("a", "a2", "Logan & Kim")]);
+    expect(out.items.map((i) => i.id)).toEqual(["a2"]);
+    expect(out.seedRetired).toBe(0);
   });
 });

@@ -73,7 +73,7 @@ export default async function RsvpPage({
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#b34a04]">
             You&rsquo;re invited
           </p>
-          <h1 className="mt-3 text-4xl font-light uppercase tracking-wide sm:text-5xl">{couple}</h1>
+          <h1 className="mt-3 text-4xl font-medium sm:text-5xl">{couple}</h1>
           {when && <p className="mt-5 text-lg font-normal text-ink">{when}</p>}
           {where && <p className="mt-1 text-ink">{where}</p>}
         </div>

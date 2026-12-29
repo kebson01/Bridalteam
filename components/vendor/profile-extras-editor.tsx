@@ -24,7 +24,7 @@ const INPUT =
 const LABEL = "text-xs font-medium text-ink-soft";
 const ADD =
   "mt-3 inline-flex items-center gap-1.5 rounded-full border border-dashed border-stone-5 px-4 py-2 text-sm font-medium text-ink-soft hover:border-brand hover:text-brand-text disabled:opacity-50";
-const REMOVE = "text-xs font-medium text-ink-soft/60 hover:text-red-700";
+const REMOVE = "text-xs font-medium text-ink-soft/70 hover:text-red-700";
 
 type PackageDraft = Omit<VendorPackage, "price" | "includes"> & { price: string; includes: string };
 
@@ -113,7 +113,7 @@ export default function ProfileExtrasEditor({
                 }`}
               >
                 {t.label}
-                {t.hint && <span className="ml-1.5 text-xs text-ink-soft/60">{t.hint}</span>}
+                {t.hint && <span className="ml-1.5 text-xs text-ink-soft/70">{t.hint}</span>}
               </button>
             );
           })}

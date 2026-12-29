@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@/lib/events";
+
 /**
  * The "Visit" link on a vendor's public profile. Counts a link_click when a
  * person actually clicks it, the same way TrackView counts a profile view.
@@ -10,8 +12,17 @@
  * anyone clicking, and counting those once inflated a day's clicks to 445
  * against 2 profile views.
  */
-export default function VendorWebsiteLink({ orgId }: { orgId: string }) {
+export default function VendorWebsiteLink({
+  orgId,
+  className = "text-brand-text hover:underline",
+  children = "Visit",
+}: {
+  orgId: string;
+  className?: string;
+  children?: React.ReactNode;
+}) {
   const record = () => {
+    track("contact_website", `/v/${orgId}`);
     fetch("/api/vendor/track", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -28,9 +39,9 @@ export default function VendorWebsiteLink({ orgId }: { orgId: string }) {
       onAuxClick={(e) => {
         if (e.button === 1) record();
       }}
-      className="text-brand-text hover:underline"
+      className={className}
     >
-      Visit
+      {children}
     </a>
   );
 }

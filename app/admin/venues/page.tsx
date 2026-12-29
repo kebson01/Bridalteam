@@ -223,7 +223,7 @@ export default function AdminVenuesPage() {
         actions={
           <>
             <a href="#bulk-import" className={btn.secondary}>
-              <Icon name="upload" className="size-4 text-ink-soft/60" />
+              <Icon name="upload" className="size-4 text-ink-soft/70" />
               Bulk import
             </a>
             <a href="#venue-form" className={btn.primary}>
@@ -367,7 +367,7 @@ export default function AdminVenuesPage() {
                         <span className="font-medium text-ink">{v.name}</span>
                         {v.featured && <Badge tone="brand">Featured</Badge>}
                       </div>
-                      {v.category && <div className="text-xs text-ink-soft/60">{v.category}</div>}
+                      {v.category && <div className="text-xs text-ink-soft/70">{v.category}</div>}
                     </td>
                     <td className={`${table.td} text-ink-soft/65`}>{[v.city, v.state].filter(Boolean).join(", ") || "—"}</td>
                     <td className={`${table.td} text-ink-soft/85`}>{v.price || "—"}</td>

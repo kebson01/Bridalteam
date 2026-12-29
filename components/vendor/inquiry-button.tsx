@@ -45,7 +45,7 @@ export default function VendorInquiryButton({
     return (
       <Link
         href={loginHref}
-        className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white"
+        className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white"
       >
         Log in to send an inquiry
       </Link>
@@ -65,7 +65,7 @@ export default function VendorInquiryButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white"
+        className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white"
       >
         Send an inquiry
       </button>
@@ -101,7 +101,7 @@ export default function VendorInquiryButton({
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+        className="w-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
       >
         {pending ? "Sending…" : "Send inquiry"}
       </button>

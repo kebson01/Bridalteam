@@ -69,7 +69,7 @@ export default function VendorAccountActions({ orgId }: { orgId: string }) {
               type="button"
               onClick={() => setConfirmClose(false)}
               disabled={pending}
-              className="text-sm text-ink-soft/60"
+              className="text-sm text-ink-soft/70"
             >
               Cancel
             </button>

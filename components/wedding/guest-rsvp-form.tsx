@@ -146,7 +146,7 @@ export default function GuestRsvpForm({
             onClick={() => setAttending(value as boolean)}
             className={`flex-1 rounded-full border px-4 py-3 text-sm font-semibold transition-colors ${
               attending === value
-                ? "border-brand bg-brand text-white"
+                ? "border-brand bg-brand-btn text-white"
                 : "border-stone-2 text-ink-soft hover:border-brand"
             }`}
           >
@@ -190,7 +190,7 @@ export default function GuestRsvpForm({
                         type="button"
                         onClick={() => setPeople((prev) => prev.filter((_, idx) => idx !== i))}
                         aria-label={`Remove guest ${i + 1}`}
-                        className="px-1 text-lg leading-none text-ink-soft/40 hover:text-red-600"
+                        className="px-1 text-lg leading-none text-ink-soft/70 hover:text-red-600"
                       >
                         ×
                       </button>
@@ -217,7 +217,7 @@ export default function GuestRsvpForm({
             </div>
 
             {household.seats > 1 && (
-              <p className="mt-2 text-xs text-ink-soft/60">
+              <p className="mt-2 text-xs text-ink-soft/70">
                 {people.length < household.seats
                   ? `We'll let them know ${household.seats - people.length} of you can't make it.`
                   : "Remove anyone who can't make it — you can't add more than you were invited for."}
@@ -253,7 +253,7 @@ export default function GuestRsvpForm({
       <button
         type="submit"
         disabled={busy}
-        className="mt-6 w-full rounded-full bg-gradient-to-r from-brand to-brand-dark px-7 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
+        className="mt-6 w-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-7 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
       >
         {busy ? "Sending…" : alreadyReplied ? "Update my reply" : "Send my reply"}
       </button>

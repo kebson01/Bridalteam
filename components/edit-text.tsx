@@ -103,7 +103,7 @@ export default function EditText({
         <button
           type="submit"
           disabled={saving || missing}
-          className="rounded-full bg-brand px-4 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+          className="rounded-full bg-brand-btn px-4 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
         >
           {saving ? "Saving…" : "Save"}
         </button>

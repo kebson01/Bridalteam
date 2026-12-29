@@ -87,7 +87,7 @@ export function Card({ children, className = "", tone }: { children: ReactNode; 
 /** Small uppercase heading inside a card. */
 export function CardTitle({ children, count, tone }: { children: ReactNode; count?: number; tone?: "danger" }) {
   return (
-    <h2 className={`text-xs font-semibold uppercase tracking-wider ${tone === "danger" ? "text-red-600" : "text-ink-soft/60"}`}>
+    <h2 className={`text-xs font-semibold uppercase tracking-wider ${tone === "danger" ? "text-red-600" : "text-ink-soft/70"}`}>
       {children}
       {count !== undefined && <span className="ml-1 font-normal">({count.toLocaleString("en-US")})</span>}
     </h2>
@@ -126,7 +126,7 @@ export function Kpi({
 
 /** Nothing to show yet. */
 export function Empty({ children }: { children: ReactNode }) {
-  return <p className="rounded-2xl border border-dashed border-stone-2 px-4 py-10 text-center text-sm text-ink-soft/55">{children}</p>;
+  return <p className="rounded-2xl border border-dashed border-stone-2 px-4 py-10 text-center text-sm text-ink-soft/70">{children}</p>;
 }
 
 /** An inline message: error, success, or a neutral note. */
@@ -151,7 +151,7 @@ const BTN_BASE = "inline-flex items-center justify-center gap-2 rounded-full tex
 /** Class names for buttons and button-styled links. */
 export const btn = {
   /** The page's main action: orange gradient. */
-  primary: `${BTN_BASE} bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 font-semibold text-white hover:shadow-glow`,
+  primary: `${BTN_BASE} bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 font-semibold text-white hover:shadow-glow`,
   /** Secondary actions: white with a border. */
   secondary: `${BTN_BASE} border border-stone-2 bg-white px-4 py-2.5 font-medium text-ink hover:border-brand`,
   /** Small outlined action inside a row ("Publish"). */
@@ -161,7 +161,7 @@ export const btn = {
   /** Destructive action. */
   danger: `${BTN_BASE} bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700`,
   /** Quiet destructive text action inside a row ("Delete"). */
-  dangerQuiet: `${BTN_BASE} px-3 py-1 text-xs text-ink-soft/60 hover:text-red-600`,
+  dangerQuiet: `${BTN_BASE} px-3 py-1 text-xs text-ink-soft/70 hover:text-red-600`,
 };
 
 // ── Badges ──────────────────────────────────────────────────────────────────
@@ -172,7 +172,7 @@ const BADGE: Record<BadgeTone, { box: string; dot: string }> = {
   green: { box: "bg-green-50 text-green-800", dot: "bg-green-600" },
   grey: { box: "bg-stone-4 text-ink-soft/70", dot: "bg-stone-3" },
   brand: { box: "border border-brand/25 bg-brand-wash text-brand-text", dot: "bg-brand" },
-  brandSolid: { box: "bg-brand text-white", dot: "bg-white" },
+  brandSolid: { box: "bg-brand-btn text-white", dot: "bg-white" },
   amber: { box: "bg-amber-50 text-amber-900", dot: "bg-amber-500" },
   red: { box: "bg-red-50 text-red-700", dot: "bg-red-500" },
   blue: { box: "bg-sky-50 text-sky-800", dot: "bg-sky-500" },
@@ -202,7 +202,7 @@ export function Field({ label, hint, children, className = "" }: { label: string
     <label className={`block ${className}`}>
       <span className="text-xs font-semibold text-ink-soft">
         {label}
-        {hint && <span className="ml-1 text-[11px] font-normal text-ink-soft/50"> {hint}</span>}
+        {hint && <span className="ml-1 text-[11px] font-normal text-ink-soft/70"> {hint}</span>}
       </span>
       <span className="mt-1 block">{children}</span>
     </label>
@@ -213,8 +213,8 @@ export function Field({ label, hint, children, className = "" }: { label: string
 export function SearchBox(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div className="relative">
-      <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-soft/60" />
-      <input type="search" {...props} className={`${pillField} pl-10 placeholder:text-ink-soft/60 ${props.className ?? ""}`} />
+      <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-soft/70" />
+      <input type="search" {...props} className={`${pillField} pl-10 placeholder:text-ink-soft/70 ${props.className ?? ""}`} />
     </div>
   );
 }
@@ -226,7 +226,7 @@ export function PillSelect({ className = "", children, ...props }: React.SelectH
       <select {...props} className={`${pillField} cursor-pointer appearance-none pr-9`}>
         {children}
       </select>
-      <Icon name="chevron" className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-soft/60" />
+      <Icon name="chevron" className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-soft/70" />
     </div>
   );
 }
@@ -237,7 +237,7 @@ export function PillSelect({ className = "", children, ...props }: React.SelectH
 export const table = {
   wrap: "-mx-4 overflow-x-auto sm:mx-0",
   table: "w-full min-w-[720px] border-collapse text-left",
-  headRow: "border-b border-stone-2 text-xs uppercase tracking-wider text-ink-soft/60",
+  headRow: "border-b border-stone-2 text-xs uppercase tracking-wider text-ink-soft/70",
   th: "px-4 py-3.5 font-medium",
   body: "divide-y divide-stone-2/70 text-sm text-ink",
   row: "transition-colors hover:bg-stone-4/70",

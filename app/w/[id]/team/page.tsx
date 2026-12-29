@@ -85,7 +85,7 @@ export default async function TeamPage({
           <Link href={`/w/${id}`} className="text-sm font-semibold text-brand-text hover:text-brand-deep">
             ← Back to overview
           </Link>
-          <h1 className="mt-3 text-3xl font-light uppercase tracking-wide text-ink">Team</h1>
+          <h1 className="mt-3 text-3xl font-medium text-ink">Team</h1>
           {names && <p className="mt-1 text-sm text-ink-soft/70">{names}</p>}
           <WeddingNav weddingId={id} active="team" />
         </div>
@@ -107,7 +107,7 @@ export default async function TeamPage({
                 <span className="text-sm text-ink">
                   {ROLE_LABEL[m.role] ?? m.role}
                   {m.user_id === user.id && (
-                    <span className="ml-2 text-xs text-ink-soft/50">(you)</span>
+                    <span className="ml-2 text-xs text-ink-soft/70">(you)</span>
                   )}
                 </span>
               </div>
@@ -116,7 +116,7 @@ export default async function TeamPage({
 
           {pending.length > 0 && (
             <div className="mt-6">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-soft/50">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-soft/70">
                 Pending invites
               </h3>
               <div className="mt-3 space-y-2">
@@ -127,11 +127,11 @@ export default async function TeamPage({
                   >
                     <span className="text-sm text-ink-soft">
                       {inv.email}
-                      <span className="ml-2 text-xs text-ink-soft/50">
+                      <span className="ml-2 text-xs text-ink-soft/70">
                         {ROLE_LABEL[inv.role] ?? inv.role}
                       </span>
                     </span>
-                    <span className="text-xs text-ink-soft/50">Invited</span>
+                    <span className="text-xs text-ink-soft/70">Invited</span>
                   </div>
                 ))}
               </div>

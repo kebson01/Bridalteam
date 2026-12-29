@@ -26,7 +26,7 @@ export function InspirationHeader({ count }: { count: number }) {
 /** The mood board call to action, placed inside the gallery grid. */
 export function MoodBoardPromo() {
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-deep px-6 py-9 text-center text-white shadow-card sm:px-10">
+    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-btn to-brand-btn-dark px-6 py-9 text-center text-white shadow-card sm:px-10">
       <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-white/20" aria-hidden="true">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
           <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />

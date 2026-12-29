@@ -48,7 +48,7 @@ export default function PrintableChecklistPage() {
             <a
               href={PDF_PATH}
               download
-              className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-3 text-sm font-semibold text-white"
+              className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-3 text-sm font-semibold text-white"
             >
               Download the PDF
             </a>
@@ -81,7 +81,7 @@ export default function PrintableChecklistPage() {
           ))}
         </div>
 
-        <p className="mt-10 text-center text-xs text-ink-soft/60 print:mt-6 print:text-left">
+        <p className="mt-10 text-center text-xs text-ink-soft/70 print:mt-6 print:text-left">
           Get this checklist with due dates for your wedding, free, at {SITE_URL.replace("https://", "")}/wedding-checklist
         </p>
         <p className="mt-6 text-center text-sm text-ink-soft/80 print:hidden">

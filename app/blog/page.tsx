@@ -36,8 +36,8 @@ export default function BlogPage() {
             >
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-text">
                 <span>{p.category}</span>
-                <span className="text-stone-3">·</span>
-                <span className="text-ink-soft/60">{p.readMinutes} min read</span>
+                <span className="text-ink-soft/70">·</span>
+                <span className="text-ink-soft/70">{p.readMinutes} min read</span>
               </div>
               <h2 className="mt-3 text-lg font-medium leading-snug text-ink">{p.title}</h2>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft/80">{p.excerpt}</p>
@@ -50,7 +50,7 @@ export default function BlogPage() {
           <p className="text-ink-soft/70">Want answers now, not later?</p>
           <Link
             href="/planner"
-            className="mt-4 inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-8 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+            className="mt-4 inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-8 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
           >
             Ask the AI planner
           </Link>

@@ -73,7 +73,7 @@ export default function MenuManager({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-lg font-medium text-ink">Menu</h2>
         {totalChosen > 0 && (
-          <span className="text-xs text-ink-soft/60">
+          <span className="text-xs text-ink-soft/70">
             {totalChosen} {totalChosen === 1 ? "dish" : "dishes"} chosen so far
           </span>
         )}
@@ -122,12 +122,12 @@ export default function MenuManager({
                 <div className="min-w-0 flex-1">
                   <p className="font-medium text-ink">{o.name}</p>
                   {o.description && (
-                    <p className="truncate text-xs text-ink-soft/60">{o.description}</p>
+                    <p className="truncate text-xs text-ink-soft/70">{o.description}</p>
                   )}
                 </div>
                 <span
                   className={`flex-none rounded-full px-2.5 py-1 text-xs font-medium tabular-nums ${
-                    chosen > 0 ? "bg-brand/10 text-brand-text" : "bg-stone-4 text-ink-soft/60"
+                    chosen > 0 ? "bg-brand/10 text-brand-text" : "bg-stone-4 text-ink-soft/70"
                   }`}
                 >
                   {chosen} chosen
@@ -138,7 +138,7 @@ export default function MenuManager({
                   onClick={() => onDelete(o)}
                   disabled={busy}
                   aria-label={`Remove ${o.name}`}
-                  className="px-1 text-lg leading-none text-ink-soft/40 hover:text-red-600 disabled:opacity-50"
+                  className="px-1 text-lg leading-none text-ink-soft/70 hover:text-red-600 disabled:opacity-50"
                 >
                   ×
                 </button>
@@ -165,7 +165,7 @@ export default function MenuManager({
           type="button"
           onClick={onAdd}
           disabled={busy || !name.trim()}
-          className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-2 text-sm font-semibold text-white disabled:opacity-60"
+          className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-2 text-sm font-semibold text-white disabled:opacity-60"
         >
           Add dish
         </button>

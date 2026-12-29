@@ -56,7 +56,7 @@ function AmountInput({
   const [value, setValue] = useState(defaultCents ? dollars(defaultCents) : "");
   return (
     <div className="relative">
-      <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-ink-soft/50">$</span>
+      <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-ink-soft/70">$</span>
       <input
         inputMode="decimal"
         value={value}
@@ -128,14 +128,14 @@ export default function BudgetTable({
                     "— costs people forget" subtitle just said it twice. */}
                 {category}
               </h2>
-              <span className="text-xs text-ink-soft/60">
+              <span className="text-xs text-ink-soft/70">
                 {money(catPaid)} / {money(catEst)}
               </span>
             </header>
 
             <div className="divide-y divide-stone-2/60">
               {/* column labels */}
-              <div className="hidden px-5 py-2 text-xs font-medium uppercase tracking-wider text-ink-soft/40 sm:grid sm:grid-cols-[1fr_auto_auto_auto] sm:gap-4">
+              <div className="hidden px-5 py-2 text-xs font-medium uppercase tracking-wider text-ink-soft/70 sm:grid sm:grid-cols-[1fr_auto_auto_auto] sm:gap-4">
                 <span>Item</span>
                 <span className="w-28 text-right">Estimated</span>
                 <span className="w-28 text-right">Paid</span>
@@ -203,7 +203,7 @@ export default function BudgetTable({
             type="button"
             onClick={add}
             disabled={pending}
-            className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-2 text-sm font-semibold text-white disabled:opacity-60"
+            className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-2 text-sm font-semibold text-white disabled:opacity-60"
           >
             Add
           </button>

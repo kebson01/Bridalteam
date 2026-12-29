@@ -14,7 +14,7 @@ export default function VendorStats({ stats }: { stats: VendorStats }) {
         {cells.map((c) => (
           <div key={c.label} className="rounded-xl bg-stone-1 p-4 text-center">
             <p className="text-2xl font-semibold text-ink">{c.value.toLocaleString()}</p>
-            <p className="mt-1 text-xs text-ink-soft/60">{c.label}</p>
+            <p className="mt-1 text-xs text-ink-soft/70">{c.label}</p>
           </div>
         ))}
       </div>

@@ -115,7 +115,7 @@ export default function VendorMediaManager({
                 onClick={() => setType(t)}
                 aria-pressed={type === t}
                 className={`rounded-full border px-4 py-1.5 text-sm capitalize transition-colors ${
-                  type === t ? "border-brand bg-brand text-white" : "border-stone-2 text-ink-soft hover:border-brand"
+                  type === t ? "border-brand bg-brand-btn text-white" : "border-stone-2 text-ink-soft hover:border-brand"
                 }`}
               >
                 {t}
@@ -139,9 +139,9 @@ export default function VendorMediaManager({
                 accept="image/*"
                 disabled={pending || uploading}
                 onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])}
-                className="block w-full text-sm text-ink-soft file:mr-3 file:rounded-full file:border-0 file:bg-brand file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
+                className="block w-full text-sm text-ink-soft file:mr-3 file:rounded-full file:border-0 file:bg-brand-btn file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
               />
-              {uploading && <p className="mt-2 text-xs text-ink-soft/60">Uploading…</p>}
+              {uploading && <p className="mt-2 text-xs text-ink-soft/70">Uploading…</p>}
               {uploadError && <p className="mt-2 text-xs text-red-600">{uploadError}</p>}
               {uploadUrl && !uploading && (
                 <div className="mt-2 flex items-center gap-2">
@@ -178,7 +178,7 @@ export default function VendorMediaManager({
           <button
             type="submit"
             disabled={pending || uploading || (type === "photo" && !uploadUrl)}
-            className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+            className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {pending ? "Adding…" : "Add to gallery"}
           </button>
@@ -187,7 +187,7 @@ export default function VendorMediaManager({
 
       {media.length > 0 && (
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-soft/50">Your gallery ({media.length})</h3>
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-soft/70">Your gallery ({media.length})</h3>
           <div className="mt-3 grid gap-4 sm:grid-cols-3">
             {media.map((m) => {
               const still = posterFor(m);
@@ -256,7 +256,7 @@ function MediaCaption({
           onClick={onDelete}
           disabled={deleting}
           aria-label={`Remove ${item.title}`}
-          className="text-ink-soft/40 hover:text-red-600 disabled:opacity-40"
+          className="text-ink-soft/70 hover:text-red-600 disabled:opacity-40"
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path d="M18 6 6 18M6 6l12 12" />

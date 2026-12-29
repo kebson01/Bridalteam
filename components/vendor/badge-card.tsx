@@ -68,7 +68,7 @@ export default function VendorBadgeCard({
       </div>
 
       <label className="mt-4 block">
-        <span className="text-xs font-semibold uppercase tracking-wider text-ink-soft/60">
+        <span className="text-xs font-semibold uppercase tracking-wider text-ink-soft/70">
           Paste this into your website&apos;s HTML
         </span>
         <textarea
@@ -83,7 +83,7 @@ export default function VendorBadgeCard({
         <button
           type="button"
           onClick={() => copy("code")}
-          className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white"
+          className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white"
         >
           {copied === "code" ? "Copied" : "Copy badge code"}
         </button>
@@ -95,7 +95,7 @@ export default function VendorBadgeCard({
           {copied === "link" ? "Copied" : "Copy profile link"}
         </button>
       </div>
-      <p className="mt-3 text-xs leading-relaxed text-ink-soft/60">
+      <p className="mt-3 text-xs leading-relaxed text-ink-soft/70">
         Using Wix, Squarespace or WordPress? Add an &ldquo;HTML&rdquo; or &ldquo;Embed code&rdquo; block and paste the
         code. Or link to your profile from your website, Instagram bio or email signature: {link}
       </p>

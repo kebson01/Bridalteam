@@ -62,7 +62,7 @@ const num = (n: number) => n.toLocaleString("en-US");
 const where = (v: VendorRow) => [v.city, v.region].filter(Boolean).join(", ");
 
 function PlanBadge({ v }: { v: VendorRow }) {
-  if (v.plan === "free") return <span className="text-xs text-ink-soft/60">Free</span>;
+  if (v.plan === "free") return <span className="text-xs text-ink-soft/70">Free</span>;
   const how = v.plan_source === "paid" ? "" : v.plan_source === "comp" ? " · granted" : " · promo";
   return (
     <Badge tone={v.plan === "featured" ? "brandSolid" : "brand"}>
@@ -97,7 +97,7 @@ function toCsv(rows: VendorRow[]): string {
 // ── Add vendor ──────────────────────────────────────────────────────────────
 
 const FIELD = field;
-const OPT = "ml-1 text-[11px] font-normal text-ink-soft/50";
+const OPT = "ml-1 text-[11px] font-normal text-ink-soft/70";
 
 interface Duplicate {
   orgId: string;
@@ -180,7 +180,7 @@ function AddVendorPanel({ categories, onClose, onCreated }: { categories: string
             Creates a draft listing with a claim link. Publish it from the table when it&rsquo;s ready.
           </p>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-2 text-ink-soft/60 hover:bg-stone-4 hover:text-ink">
+        <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-2 text-ink-soft/70 hover:bg-stone-4 hover:text-ink">
           <Icon name="close" className="size-5" />
         </button>
       </div>
@@ -293,7 +293,7 @@ function AddVendorPanel({ categories, onClose, onCreated }: { categories: string
           <button
             type="submit"
             disabled={busy}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             <Icon name="plus" className="size-4" />
             {busy ? "Adding…" : "Add vendor"}
@@ -400,7 +400,7 @@ export default function AdminDashboardPage() {
       actions={
         <>
           <button type="button" onClick={exportCsv} disabled={!data} className={btn.secondary}>
-            <Icon name="download" className="size-4 text-ink-soft/60" />
+            <Icon name="download" className="size-4 text-ink-soft/70" />
             Export CSV
           </button>
           <button type="button" onClick={() => setAdding(true)} aria-expanded={adding} className={btn.primary}>
@@ -467,7 +467,7 @@ export default function AdminDashboardPage() {
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-ink">{r.inspiration_images?.title ?? "(image removed)"}</p>
                 <p className="text-sm text-ink-soft/80">{r.reason ? `“${r.reason}”` : "No reason given"}</p>
-                <p className="mt-0.5 text-xs text-ink-soft/50">{fmt(r.created_at)}</p>
+                <p className="mt-0.5 text-xs text-ink-soft/70">{fmt(r.created_at)}</p>
               </div>
               <div className="flex flex-none items-center gap-2">
                 <button onClick={() => act("dismiss_report", r.id)} disabled={busy} className={btn.quiet}>
@@ -525,7 +525,7 @@ export default function AdminDashboardPage() {
             <tbody className={table.body}>
               {shown.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-10 text-center text-ink-soft/50">
+                  <td colSpan={6} className="px-4 py-10 text-center text-ink-soft/70">
                     {vendors?.length ? "No vendors match these filters." : "No vendors yet."}
                   </td>
                 </tr>
@@ -542,7 +542,7 @@ export default function AdminDashboardPage() {
                           {v.plan === "featured" && <Icon name="badge" className="size-4 flex-none text-brand-text" />}
                           {v.claimed && <Badge tone="green">Claimed</Badge>}
                         </div>
-                        {v.email && <div className="text-xs text-ink-soft/60">{v.email}</div>}
+                        {v.email && <div className="text-xs text-ink-soft/70">{v.email}</div>}
                       </td>
                       <td className={`${table.td} text-ink-soft/85`}>{v.category ?? "—"}</td>
                       <td className={`${table.td} text-ink-soft/65`}>{where(v) || "—"}</td>
@@ -592,7 +592,7 @@ export default function AdminDashboardPage() {
               </button>
               {pageList(current, pages).map((p, i) =>
                 p === "gap" ? (
-                  <span key={`gap-${i}`} className="px-1 text-xs text-stone-3">
+                  <span key={`gap-${i}`} className="px-1 text-xs text-ink-soft/70">
                     …
                   </span>
                 ) : (
@@ -627,14 +627,14 @@ export default function AdminDashboardPage() {
       <Card className="space-y-3">
         <CardTitle count={comments.length}>Recent inspiration comments</CardTitle>
         {comments.length === 0 ? (
-          <p className="text-sm text-ink-soft/50">No comments yet.</p>
+          <p className="text-sm text-ink-soft/70">No comments yet.</p>
         ) : (
           <div className="divide-y divide-stone-2/70">
             {comments.map((c) => (
               <div key={c.id} className="flex items-start justify-between gap-3 py-3">
                 <div className="min-w-0">
                   <p className="text-sm text-ink">
-                    <span className="font-semibold">{c.author_name}</span> <span className="text-ink-soft/60">· {fmt(c.created_at)}</span>
+                    <span className="font-semibold">{c.author_name}</span> <span className="text-ink-soft/70">· {fmt(c.created_at)}</span>
                   </p>
                   <p className="mt-1 text-sm text-ink-soft/85">{c.body}</p>
                 </div>
@@ -647,7 +647,7 @@ export default function AdminDashboardPage() {
         )}
       </Card>
 
-      <p className="text-xs text-ink-soft/50">For anything not shown here (user accounts, payments), use the Supabase and Stripe dashboards.</p>
+      <p className="text-xs text-ink-soft/70">For anything not shown here (user accounts, payments), use the Supabase and Stripe dashboards.</p>
     </div>
   );
 }

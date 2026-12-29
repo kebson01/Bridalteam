@@ -187,7 +187,7 @@ export default function AdminClaimsPage() {
             {busy ? "…" : "Search"}
           </button>
         </form>
-        <p className="flex items-start gap-2 text-xs leading-relaxed text-ink-soft/60">
+        <p className="flex items-start gap-2 text-xs leading-relaxed text-ink-soft/70">
           <Icon name="lock" className="mt-px size-4 flex-none text-brand-text" />
           The call never completes a claim on its own: saving an email only lets a confirmed account on that address
           claim the listing.
@@ -219,7 +219,7 @@ export default function AdminClaimsPage() {
                   <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-soft/75">
                     {r.phone && <span className="font-medium text-ink">{r.phone}</span>}
                     {r.website && (
-                      <span className="flex min-w-0 max-w-full items-center gap-1.5 text-xs text-ink-soft/60">
+                      <span className="flex min-w-0 max-w-full items-center gap-1.5 text-xs text-ink-soft/70">
                         <Icon name="globe" className="size-3.5 flex-none" />
                         <span className="truncate">{r.website}</span>
                       </span>
@@ -237,7 +237,7 @@ export default function AdminClaimsPage() {
                 ) : (
                   <div className="mt-4 space-y-2 border-t border-stone-2/70 pt-4">
                     {r.contact_email && (
-                      <p className="text-xs text-ink-soft/60">
+                      <p className="text-xs text-ink-soft/70">
                         Currently set to <strong className="text-ink-soft">{r.contact_email}</strong>. Saving replaces it.
                       </p>
                     )}

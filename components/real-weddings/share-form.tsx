@@ -225,11 +225,11 @@ export default function ShareWeddingForm({ userId }: { userId: string }) {
           <input id="rw-city" className={input} value={city} onChange={(e) => setCity(e.target.value)} placeholder="Boca Raton" maxLength={80} required />
         </div>
         <div>
-          <label htmlFor="rw-venue" className={label}>Venue <span className="font-normal text-ink-soft/60">(optional)</span></label>
+          <label htmlFor="rw-venue" className={label}>Venue <span className="font-normal text-ink-soft/70">(optional)</span></label>
           <input id="rw-venue" className={input} value={venue} onChange={(e) => setVenue(e.target.value)} maxLength={120} />
         </div>
         <div>
-          <label htmlFor="rw-title" className={label}>A title <span className="font-normal text-ink-soft/60">(optional)</span></label>
+          <label htmlFor="rw-title" className={label}>A title <span className="font-normal text-ink-soft/70">(optional)</span></label>
           <input id="rw-title" className={input} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Sneakers and sunset at the lake" maxLength={120} />
         </div>
       </fieldset>
@@ -305,11 +305,11 @@ export default function ShareWeddingForm({ userId }: { userId: string }) {
           <input id="rw-photographer" className={input} value={photographer} onChange={(e) => setPhotographer(e.target.value)} placeholder="Who took the photos" maxLength={120} required />
         </div>
         <div>
-          <label htmlFor="rw-photographer-url" className={label}>Their website <span className="font-normal text-ink-soft/60">(optional)</span></label>
+          <label htmlFor="rw-photographer-url" className={label}>Their website <span className="font-normal text-ink-soft/70">(optional)</span></label>
           <input id="rw-photographer-url" type="url" className={input} value={photographerUrl} onChange={(e) => setPhotographerUrl(e.target.value)} placeholder="https://" maxLength={300} />
         </div>
         <div className="sm:col-span-2">
-          <p className={label}>Other vendors <span className="font-normal text-ink-soft/60">(optional)</span></p>
+          <p className={label}>Other vendors <span className="font-normal text-ink-soft/70">(optional)</span></p>
           <p className={hint}>Your venue, florist, DJ, cake… they&apos;ll be credited on your story.</p>
           <div className="mt-3 space-y-2">
             {vendors.map((v, i) => (
@@ -328,7 +328,7 @@ export default function ShareWeddingForm({ userId }: { userId: string }) {
           )}
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="rw-video" className={label}>Wedding video <span className="font-normal text-ink-soft/60">(optional)</span></label>
+          <label htmlFor="rw-video" className={label}>Wedding video <span className="font-normal text-ink-soft/70">(optional)</span></label>
           <input id="rw-video" type="url" className={input} value={video} onChange={(e) => setVideo(e.target.value)} placeholder="YouTube or Vimeo link" maxLength={300} />
         </div>
       </fieldset>
@@ -395,7 +395,7 @@ export default function ShareWeddingForm({ userId }: { userId: string }) {
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-7 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
+          className="inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-7 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
         >
           {busy ? "Sending…" : "Send our story"}
         </button>

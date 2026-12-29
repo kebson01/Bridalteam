@@ -65,7 +65,7 @@ export default function ClaimableListingPrompt({
               <button
                 type="submit"
                 disabled={pending}
-                className="shrink-0 rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
+                className="shrink-0 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
               >
                 {pending ? "Claiming…" : "This is mine"}
               </button>
@@ -80,7 +80,7 @@ export default function ClaimableListingPrompt({
         </p>
       )}
 
-      <p className="mt-4 text-xs leading-relaxed text-ink-soft/60">
+      <p className="mt-4 text-xs leading-relaxed text-ink-soft/70">
         Not your business? Ignore this and fill in the form below.
       </p>
     </section>

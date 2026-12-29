@@ -25,10 +25,18 @@
     darkened until it clears that bar (4.7:1), so links and eyebrow labels stay
     recognisably Bridal Team orange without failing contrast.
 
-    Rule of thumb: brand as a background -> --color-brand / --color-brand-dark.
-    Brand as text -> --color-brand-text.
+    Rule of thumb: brand as text -> --color-brand-text; brand behind white
+    text -> --color-brand-btn / --color-brand-btn-dark; brand as decoration
+    with no text on it -> --color-brand / --color-brand-dark.
   */
   --color-brand-text: #c35004;
+
+  /*
+    Behind white text: buttons, badges, selected chips. White on --color-brand
+    is 2.3:1 and on --color-brand-dark 3.1:1; on these it is 4.6:1 and 5.4:1.
+  */
+  --color-brand-btn: #c65104;
+  --color-brand-btn-dark: #b34a04;
 
   /*
     The flat cream behind small callouts (the planner's sign-up nudge and

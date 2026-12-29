@@ -8,7 +8,7 @@ import type { FloorSource } from "@/lib/venue-layout";
 
 const INPUT =
   "mt-1 w-full rounded-lg border border-stone-2 px-3 py-2.5 text-sm text-ink outline-none focus:border-brand";
-const BTN = "rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-deep disabled:opacity-50";
+const BTN = "rounded-full bg-brand-btn px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-btn-dark disabled:opacity-50";
 const BTN_GHOST =
   "rounded-full border border-stone-2 px-5 py-2.5 text-sm font-semibold text-ink-soft hover:border-brand hover:text-brand-text disabled:opacity-50";
 
@@ -329,7 +329,7 @@ export default function FloorSetup({
             <figure className="w-40">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={preview.url} alt="The room photo flattened to a view from above" className="w-full rounded-lg border border-stone-2 opacity-80" />
-              <figcaption className="mt-1 text-xs text-ink-soft/60">
+              <figcaption className="mt-1 text-xs text-ink-soft/70">
                 Reference only. If the floor edges look bent, adjust the corners.
               </figcaption>
             </figure>

@@ -39,7 +39,7 @@ export default async function VendorWebsitePage({ params }: { params: Promise<{ 
         referrerPolicy="no-referrer"
         className="min-h-0 w-full flex-1 border-0"
       />
-      <div className="flex flex-none items-center justify-center gap-3 border-t border-stone-2 bg-white px-4 py-1.5 text-[11px] text-ink-soft/60">
+      <div className="flex flex-none items-center justify-center gap-3 border-t border-stone-2 bg-white px-4 py-1.5 text-[11px] text-ink-soft/70">
         <Link href={`/v/${site.org_id}`} className="hover:text-brand-text">
           On Bridal Team
         </Link>

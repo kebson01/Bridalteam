@@ -49,7 +49,7 @@ export default async function LayoutPage({
     <div className="min-h-screen bg-stone-4/40">
       <div className="mx-auto max-w-[1440px] px-3 py-5 sm:px-5">
         <nav className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em]">
-          <Link href={`/w/${id}/layout`} className="text-ink-soft/60 hover:text-brand-text">
+          <Link href={`/w/${id}/layout`} className="text-ink-soft/70 hover:text-brand-text">
             ← {couple || "Wedding"} · Spaces
           </Link>
           <span className="text-ink-soft/30" aria-hidden>

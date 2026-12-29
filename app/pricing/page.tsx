@@ -77,7 +77,7 @@ export default function PricingPage() {
       {/* Couples */}
       <section className="mx-auto max-w-3xl px-5 pt-14">
         <div className="rounded-3xl border border-brand bg-ink p-8 text-white shadow-card">
-          <span className="mb-3 inline-flex w-fit rounded-full bg-brand px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+          <span className="mb-3 inline-flex w-fit rounded-full bg-brand-btn px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
             Free forever
           </span>
           <h2 className="text-lg font-medium text-brand-amber">Couples</h2>
@@ -100,7 +100,7 @@ export default function PricingPage() {
       {/* Vendors */}
       <section className="mx-auto max-w-5xl px-5 py-14">
         <div className="mb-8 text-center">
-          <h2 className="text-2xl font-light uppercase tracking-wide text-ink">For vendors</h2>
+          <h2 className="text-2xl font-medium text-ink">For vendors</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-ink-soft/75">
             Start free, upgrade when you&rsquo;re ready to grow. Cancel anytime.
           </p>
@@ -114,14 +114,14 @@ export default function PricingPage() {
               }`}
             >
               {t.highlight && (
-                <span className="mb-3 inline-flex w-fit rounded-full bg-brand px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+                <span className="mb-3 inline-flex w-fit rounded-full bg-brand-btn px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
                   Most popular
                 </span>
               )}
               <h3 className="text-lg font-medium text-brand-text">{t.name}</h3>
               <div className="mt-3 flex items-end gap-1">
                 <span className="text-4xl font-semibold text-ink">{t.price}</span>
-                <span className="mb-1 text-sm text-ink-soft/60">{t.note}</span>
+                <span className="mb-1 text-sm text-ink-soft/70">{t.note}</span>
               </div>
               <p className="mt-2 text-sm text-ink-soft/75">{t.blurb}</p>
               <ul className="mt-6 flex-1 space-y-3">
@@ -138,7 +138,7 @@ export default function PricingPage() {
               </ul>
               <Link
                 href="/for-vendors"
-                className="mt-8 rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-center text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+                className="mt-8 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-center text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
               >
                 {t.cta}
               </Link>

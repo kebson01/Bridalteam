@@ -124,7 +124,7 @@ export default function WebsiteManager({
         </label>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <div className="flex min-w-0 flex-[1_1_16rem] items-center rounded-lg border border-stone-2 focus-within:border-brand">
-            <span className="whitespace-nowrap pl-3 text-sm text-ink-soft/60">{host}/wedding/</span>
+            <span className="whitespace-nowrap pl-3 text-sm text-ink-soft/70">{host}/wedding/</span>
             <input
               id="wedding-slug"
               value={slugInput}
@@ -148,7 +148,7 @@ export default function WebsiteManager({
             {slug ? "Change address" : "Save address"}
           </button>
         </div>
-        <p className={`mt-1.5 text-xs ${slugMsg && !slugMsg.ok ? "text-red-700" : "text-ink-soft/60"}`} role={slugMsg ? "status" : undefined}>
+        <p className={`mt-1.5 text-xs ${slugMsg && !slugMsg.ok ? "text-red-700" : "text-ink-soft/70"}`} role={slugMsg ? "status" : undefined}>
           {slugMsg?.text ??
             (typedSlug && typedSlug !== slugInput.trim()
               ? `Will be saved as ${typedSlug}.`
@@ -175,7 +175,7 @@ export default function WebsiteManager({
               type="button"
               onClick={() => save(true)}
               disabled={pending}
-              className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
             >
               {pending ? "Saving…" : "Save changes"}
             </button>
@@ -193,7 +193,7 @@ export default function WebsiteManager({
             type="button"
             onClick={() => save(true)}
             disabled={pending}
-            className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+            className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
           >
             {pending ? "Publishing…" : "Publish site"}
           </button>

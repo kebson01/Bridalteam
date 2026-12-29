@@ -74,11 +74,11 @@ export default function PostComments({
     <div className="mt-3 border-t border-stone-2 pt-3">
       <div className="space-y-3">
         {loading ? (
-          <p className="text-sm text-ink-soft/50">Loading…</p>
+          <p className="text-sm text-ink-soft/70">Loading…</p>
         ) : loadFailed ? (
           <p className="text-sm text-red-700">Couldn&rsquo;t load replies. Please try again.</p>
         ) : comments.length === 0 ? (
-          <p className="text-sm text-ink-soft/50">No replies yet.</p>
+          <p className="text-sm text-ink-soft/70">No replies yet.</p>
         ) : (
           comments.map((c) => (
             <div key={c.id} className="group flex items-start gap-2">
@@ -146,7 +146,7 @@ export default function PostComments({
           type="button"
           onClick={submit}
           disabled={pending || !text.trim()}
-          className="flex-none rounded-full bg-gradient-to-r from-brand to-brand-dark px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          className="flex-none rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
         >
           Reply
         </button>

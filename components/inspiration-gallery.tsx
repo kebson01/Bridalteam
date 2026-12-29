@@ -20,6 +20,7 @@ export interface InspirationImage {
   media_url: string | null;
   like_count?: number;
   source?: string;
+  vendor_id?: string | null;
   is_seed?: boolean | null;
   retired_at?: string | null;
 }
@@ -262,7 +263,7 @@ export default function InspirationGallery({
       )}
 
       {shown.length !== images.length && (
-        <p className="mt-5 text-center text-sm text-ink-soft/60">
+        <p className="mt-5 text-center text-sm text-ink-soft/70">
           {shown.length} of {images.length} looks
         </p>
       )}
@@ -334,7 +335,7 @@ export default function InspirationGallery({
           {nudge && !signedIn ? (
             <div className="flex items-center gap-3 rounded-full bg-ink py-2 pl-4 pr-2 text-sm text-white shadow-lg">
               <span>Sign up free to save looks</span>
-              <Link href={SIGNUP_URL} className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-4 py-1.5 font-semibold">
+              <Link href={SIGNUP_URL} className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-4 py-1.5 font-semibold">
                 Sign up
               </Link>
               <button type="button" onClick={() => setNudge(false)} aria-label="Dismiss" className="px-1 text-white/60 hover:text-white">
@@ -453,7 +454,7 @@ function Lightbox({
           <h2 className="text-xl font-medium text-ink">{image.title}</h2>
           {image.theme && <p className="mt-1 text-sm text-ink-soft/70">{image.theme}</p>}
           {image.is_seed && (
-            <p className="mt-2 text-xs text-ink-soft/60">
+            <p className="mt-2 text-xs text-ink-soft/70">
               {SEED_LABEL}: a look picked by the Bridal Team, not a couple&apos;s or vendor&apos;s own wedding.
             </p>
           )}
@@ -498,7 +499,7 @@ function Lightbox({
             ) : status === "signin" ? (
               <div className="text-center">
                 <p className="text-sm text-ink-soft/75">Sign up free to save ideas to your wedding.</p>
-                <Link href={SIGNUP_URL} className="mt-3 inline-flex rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white">
+                <Link href={SIGNUP_URL} className="mt-3 inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white">
                   Sign up to save
                 </Link>
               </div>
@@ -511,7 +512,7 @@ function Lightbox({
                 type="button"
                 onClick={save}
                 disabled={pending}
-                className="w-full rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white disabled:opacity-70"
+                className="w-full rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white disabled:opacity-70"
               >
                 {pending ? "Saving…" : "♥ Save this idea"}
               </button>
@@ -524,7 +525,7 @@ function Lightbox({
           {/* Report */}
           <div className="mt-4 border-t border-stone-2 pt-3 text-center">
             {report === "sent" ? (
-              <p className="text-xs text-ink-soft/60">Thanks — we&rsquo;ll review this image.</p>
+              <p className="text-xs text-ink-soft/70">Thanks — we&rsquo;ll review this image.</p>
             ) : report === "open" ? (
               <div className="space-y-2">
                 <input
@@ -546,7 +547,7 @@ function Lightbox({
                   <button
                     type="button"
                     onClick={() => setReport("idle")}
-                    className="text-xs text-ink-soft/50"
+                    className="text-xs text-ink-soft/70"
                   >
                     Cancel
                   </button>
@@ -556,7 +557,7 @@ function Lightbox({
               <button
                 type="button"
                 onClick={() => setReport("open")}
-                className="text-xs text-ink-soft/50 hover:text-red-600"
+                className="text-xs text-ink-soft/70 hover:text-red-600"
               >
                 ⚑ Report this image
               </button>

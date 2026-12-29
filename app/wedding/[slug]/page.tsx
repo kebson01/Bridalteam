@@ -85,7 +85,7 @@ export default async function PublicWeddingPage({
           referrerPolicy="no-referrer"
           className="min-h-0 w-full flex-1 border-0"
         />
-        <div className="flex flex-none items-center justify-center gap-3 border-t border-stone-2 bg-white px-4 py-1.5 text-[11px] text-ink-soft/60">
+        <div className="flex flex-none items-center justify-center gap-3 border-t border-stone-2 bg-white px-4 py-1.5 text-[11px] text-ink-soft/70">
           <Link href="/" className="hover:text-brand-text">Made with Bridal Team</Link>
           <span aria-hidden="true">·</span>
           <Link href="/contact" className="hover:text-brand-text">
@@ -174,7 +174,7 @@ export default async function PublicWeddingPage({
           </div>
         )}
 
-        <p className="mt-12 text-center text-xs text-ink-soft/40">
+        <p className="mt-12 text-center text-xs text-ink-soft/70">
           Powered by Bridal Team
         </p>
       </section>

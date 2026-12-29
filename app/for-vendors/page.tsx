@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PageHero from "@/components/page-hero";
+import ProfileExample from "@/components/vendor/profile-example";
 import { pageMetadata } from "@/lib/site";
 import { VENDOR_SIGNUP_URL, LOGIN_URL } from "@/lib/config";
 import { loadDirectory } from "@/lib/vendor-directory-data";
@@ -54,13 +55,13 @@ export default async function ForVendorsPage({ searchParams }: { searchParams: P
       <section className="mx-auto max-w-5xl px-5 py-16">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="text-2xl font-light uppercase tracking-wide text-ink">
+            <h2 className="text-2xl font-medium text-ink">
               Why vendors love Bridal Team
             </h2>
             <div className="mt-8 space-y-6">
               {BENEFITS.map(([title, body]) => (
                 <div key={title} className="flex gap-4">
-                  <div className="mt-1 flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-gradient-to-br from-brand to-brand-dark text-white">
+                  <div className="mt-1 flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-gradient-to-br from-brand-btn to-brand-btn-dark text-white">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="m20 6-11 11-5-5" />
                     </svg>
@@ -97,7 +98,7 @@ export default async function ForVendorsPage({ searchParams }: { searchParams: P
                 autoComplete="organization"
                 className="min-w-0 flex-1 rounded-full border border-stone-2 px-5 py-3 text-sm text-ink outline-none focus:border-brand"
               />
-              <button type="submit" className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white">
+              <button type="submit" className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white">
                 Find my business
               </button>
             </form>
@@ -167,6 +168,7 @@ export default async function ForVendorsPage({ searchParams }: { searchParams: P
           </div>
         </div>
       </section>
+      <ProfileExample />
     </>
   );
 }
