@@ -20,8 +20,12 @@ const VENDORS_EMAIL = "vendors@bridalteam.com";
 export const REQUESTS_PER_LISTING = 3;
 export const REQUESTS_PER_DAY = 60;
 
-/** Where new requests and automatic claims are announced. */
-const claimsInbox = () => process.env.VENDOR_CLAIMS_INBOX?.trim() || VENDORS_EMAIL;
+/**
+ * Where new requests and automatic claims are announced. The Gmail inbox itself
+ * rather than vendors@: a notice from noreply@bridalteam.com to vendors@ didn't
+ * arrive in testing (2026-12-29), while mail sent straight to Gmail does.
+ */
+const claimsInbox = () => process.env.VENDOR_CLAIMS_INBOX?.trim() || "thebridalteam@gmail.com";
 
 /** The listing fields kept from before a claim, and put back if it's undone. */
 export const SNAPSHOT_FIELDS = "business_name, category, city, region, website, phone, email, description";

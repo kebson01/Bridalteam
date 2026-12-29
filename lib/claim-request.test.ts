@@ -58,7 +58,7 @@ describe("submitClaimRequest", () => {
     expect(t.vendor_claims[0].token_hash).toBe("old");
     expect(t.vendor_claim_requests.at(-1)).toMatchObject({ status: "pending", review_reason: reason });
     expect(sendEmail).toHaveBeenCalledTimes(1);
-    expect(sendEmail.mock.calls[0][0]).toMatchObject({ to: "vendors@bridalteam.com" });
+    expect(sendEmail.mock.calls[0][0]).toMatchObject({ to: "thebridalteam@gmail.com" });
   }
 
   it("holds a personal address for review", () => reviewed(world(), "free_email", "maria@gmail.com"));
