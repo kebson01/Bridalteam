@@ -287,7 +287,7 @@ website they added stay, so check the page afterwards.
 
 Limits: one link a day per listing, 40 a day from public pages, 3 requests a
 day per listing and 60 overall. Opted-out addresses are never emailed. Notices
-go to `VENDOR_CLAIMS_INBOX` (default thebridalteam@gmail.com). Free-mail, shared-site and
+go to `VENDOR_CLAIMS_INBOX` (default vendors@bridalteam.com). Free-mail, shared-site and
 chain domains are listed in `lib/work-email.ts`; rules are in
 `lib/claim-request.ts`; the table is `vendor_claim_requests`.
 
