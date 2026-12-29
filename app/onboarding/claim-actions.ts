@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { recordClaimCompleted } from "@/lib/claim-request";
 import { sendListingClaimLink, type ClaimLinkResult } from "@/lib/claim-link";
 
 export type ClaimableListing = {
@@ -56,6 +57,10 @@ export async function claimListingByEmail(
     return { error: error.message || "We couldn't claim that listing." };
   }
 
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (user) await recordClaimCompleted(supabaseAdmin(), orgId, user.id);
   redirect("/vendor");
 }
 

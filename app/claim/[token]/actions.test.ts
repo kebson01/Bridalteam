@@ -20,6 +20,9 @@ const redirect = vi.fn(() => {
 vi.mock("@/lib/supabase/server", () => ({
   supabaseServer: async () => ({ rpc, auth: { getUser } }),
 }));
+const recordClaimCompleted = vi.fn();
+vi.mock("@/lib/claim-request", () => ({ recordClaimCompleted }));
+vi.mock("@/lib/supabase/admin", () => ({ supabaseAdmin: () => null }));
 vi.mock("next/navigation", () => ({ redirect }));
 
 async function claim(token = "tok") {
@@ -31,6 +34,7 @@ beforeEach(() => {
   vi.resetModules();
   rpc.mockReset();
   getUser.mockReset();
+  recordClaimCompleted.mockReset();
   redirect.mockClear();
   getUser.mockResolvedValue({ data: { user: { id: "u1" } } });
 });
@@ -54,6 +58,13 @@ describe("claimListing", () => {
     rpc.mockResolvedValue({ data: "org-1", error: null });
     await claim().catch(() => {});
     expect(redirect).toHaveBeenCalledWith("/vendor");
+    expect(recordClaimCompleted).toHaveBeenCalledWith(null, "org-1", "u1");
+  });
+
+  it("records nothing when the claim is refused", async () => {
+    rpc.mockResolvedValue({ data: null, error: { code: "P0001", message: "That claim link has expired" } });
+    await claim();
+    expect(recordClaimCompleted).not.toHaveBeenCalled();
   });
 
   it.each([

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { adminGuard } from "@/lib/admin-auth";
+import { fetchAll } from "@/lib/fetch-all";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,6 +20,17 @@ export const dynamic = "force-dynamic";
  * listing claimable BY a confirmed account on that address, which is the
  * credential. Caller ID is not, and is never treated as one.
  */
+
+type ProfileRow = {
+  org_id: string;
+  business_name: string | null;
+  category: string | null;
+  city: string | null;
+  region: string | null;
+  website: string | null;
+  phone: string | null;
+  status: string;
+};
 
 /** Digits only, so (954) 721-9911, 954-721-9911 and 9547219911 all match. */
 function digits(value: string): string {
@@ -46,31 +58,29 @@ export async function GET(req: Request) {
   //
   // Unclaimed only: a claimed listing is somebody's account now, and showing
   // it here would invite attaching an email to a live business.
-  const { data: claims, error: claimErr } = await admin
-    .from("vendor_claims")
-    .select("org_id, contact_email, expires_at")
-    .is("claimed_at", null)
-    .limit(1000);
-
-  if (claimErr) {
-    console.error("vendor-claims search failed:", claimErr.code, claimErr.message);
+  //
+  // Paged, because PostgREST stops at 1,000 rows: with one capped query most
+  // listings came back "not found" once there were more unclaimed than that.
+  let claims: { org_id: string; contact_email: string | null; expires_at: string }[];
+  let profiles: ProfileRow[];
+  try {
+    [claims, profiles] = await Promise.all([
+      fetchAll<(typeof claims)[number]>((a, b) =>
+        admin.from("vendor_claims").select("org_id, contact_email, expires_at").is("claimed_at", null).order("id").range(a, b),
+      ),
+      fetchAll<ProfileRow>((a, b) =>
+        admin
+          .from("vendor_profiles")
+          .select("org_id, business_name, category, city, region, website, phone, status")
+          .order("org_id")
+          .range(a, b),
+      ),
+    ]);
+  } catch (err) {
+    console.error("vendor-claims search failed:", err);
     return NextResponse.json({ error: "Lookup failed." }, { status: 500 });
   }
-
-  const claimByOrg = new Map(
-    (claims ?? []).map((c) => [c.org_id as string, c as { contact_email: string | null; expires_at: string }]),
-  );
-  if (claimByOrg.size === 0) return NextResponse.json({ results: [] });
-
-  const { data: profiles, error: profErr } = await admin
-    .from("vendor_profiles")
-    .select("org_id, business_name, category, city, region, website, phone, status")
-    .in("org_id", [...claimByOrg.keys()]);
-
-  if (profErr) {
-    console.error("vendor-claims profiles failed:", profErr.code, profErr.message);
-    return NextResponse.json({ error: "Lookup failed." }, { status: 500 });
-  }
+  const claimByOrg = new Map(claims.map((c) => [c.org_id, c]));
 
   // Phone matching happens here rather than in SQL because the stored numbers
   // came from whatever format each vendor's own website published. Normalising
@@ -80,12 +90,13 @@ export async function GET(req: Request) {
   const byPhone = needle.length >= 7;
   const text = q.toLowerCase();
 
-  const rows = (profiles ?? []).filter((p) => {
+  const rows = profiles.filter((p) => {
+    if (!claimByOrg.has(p.org_id)) return false;
     if (byPhone && p.phone) {
       const stored = digits(p.phone);
       // endsWith both ways, so a 7-digit local number still matches a stored
       // 10-digit one and vice versa.
-      if (stored.endsWith(needle) || needle.endsWith(stored)) return true;
+      if (stored.length >= 7 && (stored.endsWith(needle) || needle.endsWith(stored))) return true;
     }
     return (p.business_name ?? "").toLowerCase().includes(text);
   });
@@ -126,15 +137,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "That doesn't look like an email address." }, { status: 400 });
   }
 
-  // Refreshed as well as set. An import from months ago would otherwise have a
-  // claim row past its 60-day expiry, and the vendor on the phone right now
-  // would be told their listing is no longer available.
+  // expires_at is left alone: it only limits claim links, and claiming with
+  // the address on file never expires.
   const { data, error } = await admin
     .from("vendor_claims")
-    .update({
-      contact_email: email,
-      expires_at: new Date(Date.now() + 60 * 864e5).toISOString(),
-    })
+    .update({ contact_email: email })
     .eq("org_id", orgId)
     .is("claimed_at", null)
     .select("org_id")

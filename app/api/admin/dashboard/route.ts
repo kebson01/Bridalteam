@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { adminGuard } from "@/lib/admin-auth";
+import { fetchAll } from "@/lib/fetch-all";
 import { PLAN_COLUMNS, TIERS, planGrant, type PlanSource } from "@/lib/tiers";
 import { findListingsByName } from "@/lib/listing-match";
 import { readOutreachConfig } from "@/lib/outreach/config";
@@ -12,18 +13,6 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const COUNT = { count: "exact" as const, head: true };
-
-/** PostgREST returns at most 1,000 rows per request; page through everything. */
-async function all<T>(query: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<T[]> {
-  const out: T[] = [];
-  for (let from = 0; from < 20_000; from += 1000) {
-    const { data, error } = await query(from, from + 999);
-    if (error) throw new Error(`admin dashboard query failed: ${JSON.stringify(error)}`);
-    out.push(...(data ?? []));
-    if (!data || data.length < 1000) break;
-  }
-  return out;
-}
 
 type OrgRow = PlanSource & { subscription_status: string | null };
 type ProfileRow = {
@@ -62,7 +51,7 @@ export async function GET(req: Request) {
   let members: { org_id: string }[];
   try {
     [profiles, claims, members] = await Promise.all([
-      all<ProfileRow>((a, b) =>
+      fetchAll<ProfileRow>((a, b) =>
         admin
           .from("vendor_profiles")
           .select(`org_id, business_name, category, city, region, status, email, created_at, organizations(subscription_status, ${PLAN_COLUMNS})`)
@@ -70,8 +59,8 @@ export async function GET(req: Request) {
           .order("org_id")
           .range(a, b) as unknown as PromiseLike<{ data: ProfileRow[] | null; error: unknown }>,
       ),
-      all<{ org_id: string; contact_email: string | null }>((a, b) => admin.from("vendor_claims").select("org_id, contact_email").order("id").range(a, b)),
-      all<{ org_id: string }>((a, b) => admin.from("org_members").select("org_id").order("org_id").range(a, b)),
+      fetchAll<{ org_id: string; contact_email: string | null }>((a, b) => admin.from("vendor_claims").select("org_id, contact_email").order("id").range(a, b)),
+      fetchAll<{ org_id: string }>((a, b) => admin.from("org_members").select("org_id").order("org_id").range(a, b)),
     ]);
   } catch (err) {
     console.error(err);

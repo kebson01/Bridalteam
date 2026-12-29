@@ -32,6 +32,7 @@ function fakeAdmin(handler: Handler) {
     b.eq = chain((k, v) => (call.filters[k as string] = v));
     b.is = chain((k, v) => (call.filters[`is:${k}`] = v));
     b.not = chain((k) => (call.filters[`not:${k}`] = true));
+    b.in = chain((k, v) => (call.filters[k as string] = v));
     b.gte = chain((k) => (call.filters[`gte:${k}`] = true));
     b.limit = chain(() => {});
     b.maybeSingle = () => (calls.push(call), Promise.resolve(handler(call)));
@@ -59,7 +60,7 @@ function world(w: World): Handler {
       const claim = w.claim === undefined ? { id: "c1", contact_email: "Owner@Example.com", claimed_at: null, expires_at: new Date().toISOString() } : w.claim;
       return { data: claim };
     }
-    if (c.table === "vendor_claims") return { error: null };
+    if (c.table === "vendor_claims") return { data: { id: "c1" }, error: null };
     if (c.table === "outreach_suppressions") return { count: w.suppressed ?? 0 };
     if (c.table === "outreach_events" && c.op === "insert") return { error: null };
     if (c.table === "outreach_events") {

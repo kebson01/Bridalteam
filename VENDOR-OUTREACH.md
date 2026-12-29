@@ -267,6 +267,30 @@ never appears and they end up with a second listing (four did in November
   same name would lose the unowned one's emails; rare, and safer than the
   reverse.
 
+## Claiming with a work email
+
+Most listings have no contact address, so the campaign can't reach them and
+"Claim it" had nowhere to send a link. On those pages, and for "No longer use
+that address?", the owner now gives a work email:
+
+- **At the listing's own website domain:** the claim link is emailed at once,
+  and the team gets a "Claimed automatically" email when it's used.
+- **Anything else** (Gmail, no website, chains like Marriott, a domain shared
+  by several listings, a listing that already has a contact address, or one
+  whose claim was undone before): it waits in **admin → Listing claims**.
+  Check it against the listing's own phone or website, never against contact
+  details in the request, then approve or decline. Declining emails nobody.
+
+**Undo** on a claimed request removes their access, kills the link and puts
+back the listing's original text and contact details. Photos or a vendor
+website they added stay, so check the page afterwards.
+
+Limits: one link a day per listing, 40 a day from public pages, 3 requests a
+day per listing and 60 overall. Opted-out addresses are never emailed. Notices
+go to `VENDOR_CLAIMS_INBOX` (default vendors@bridalteam.com). Free-mail, shared-site and
+chain domains are listed in `lib/work-email.ts`; rules are in
+`lib/claim-request.ts`; the table is `vendor_claim_requests`.
+
 ## Setting it up (once)
 
 1. **Mailing address.** Done: `Bridal Team, 2139 N University Dr #2055, Coral Springs, FL 33071, United States`.
@@ -343,7 +367,7 @@ insert into outreach_events (kind, detail) values ('resumed', '{"note":"<what wa
 
 **Someone replies "no", "not interested" or "delete".** Do it the same day:
 the follow-up and final note are automatic and will still go out otherwise.
-In the admin, **Claims by phone → Vendor replied "no"**: paste the address
+In the admin, **Listing claims → Vendor replied "no"**: paste the address
 they replied from, tick the box if they asked for the listing to come down.
 That suppresses the address and marks every listing sent to it unsubscribed.
 The SQL equivalent:

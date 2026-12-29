@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/page-hero";
 import ClaimButton from "@/components/claim-button";
+import ResendClaimLink from "@/components/resend-claim-link";
+import { getClaimOffer } from "@/lib/claim-link";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 import { supabaseServer } from "@/lib/supabase/server";
 
 /**
@@ -69,8 +72,8 @@ export default async function ClaimPage({ params }: { params: Promise<{ token: s
     return (
       <Shell title="This link isn't valid">
         <Note>
-          We couldn&rsquo;t find a listing for this link. It may have been mistyped, or
-          the listing may have been removed. If someone from Bridal Team emailed you,
+          We couldn&rsquo;t find a listing for this link. It may have been mistyped, replaced
+          by a newer link we emailed, or the listing may have been removed. If someone from Bridal Team emailed you,
           reply to that message and we&rsquo;ll sort it out.
         </Note>
       </Shell>
@@ -90,12 +93,25 @@ export default async function ClaimPage({ params }: { params: Promise<{ token: s
   }
 
   if (preview.expired) {
+    const offer = await getClaimOffer(supabaseAdmin(), preview.org_id);
     return (
       <Shell title="This link has expired">
-        <Note>
-          The claim link for <strong className="text-ink">{preview.business_name}</strong>{" "}
-          has expired. Reply to the email we sent and we&rsquo;ll send you a fresh one.
-        </Note>
+        <div className="rounded-2xl border border-stone-2 bg-white p-8 text-center shadow-card">
+          <p className="text-sm leading-relaxed text-ink-soft/80">
+            The claim link for <strong className="text-ink">{preview.business_name}</strong> has
+            expired, but the page is still yours to claim.
+          </p>
+          {offer?.maskedEmail ? (
+            <ResendClaimLink token={token} maskedEmail={offer.maskedEmail} />
+          ) : (
+            <Link
+              href={`/v/${preview.org_id}`}
+              className="mt-6 inline-block rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white"
+            >
+              Go to the page and press &ldquo;Claim it&rdquo;
+            </Link>
+          )}
+        </div>
       </Shell>
     );
   }

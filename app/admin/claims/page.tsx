@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useAdmin } from "@/components/admin/admin-shell";
+import ClaimRequests from "@/components/admin/claim-requests";
 import { Badge, Card, CardTitle, Empty, Icon, Notice, PageHeader, SearchBox, btn, field } from "@/components/admin/ui";
 
 /**
@@ -163,12 +164,14 @@ export default function AdminClaimsPage() {
     <div className="space-y-8">
       <PageHeader
         eyebrow="Vendors"
-        title="Claims by phone"
-        subtitle="Search the number they are calling from, confirm the business with them, then type the email address they want to use. They sign up at the site with that address and their listing is offered to them on arrival."
+        title="Listing claims"
+        subtitle="Requests we couldn't confirm automatically wait here for you. For a vendor on the phone, find their listing below and save the email they want to use."
       />
 
+      <ClaimRequests />
+
       <Card className="space-y-4">
-        <CardTitle>Find the listing</CardTitle>
+        <CardTitle>Vendor on the phone: find the listing</CardTitle>
         <form onSubmit={search} className="flex flex-col gap-3 sm:flex-row">
           <div className="min-w-0 flex-1">
             <SearchBox

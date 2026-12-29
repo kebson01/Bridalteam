@@ -1,6 +1,9 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { resendExpiredClaimLink, type ClaimLinkResult } from "@/lib/claim-link";
+import { recordClaimCompleted } from "@/lib/claim-request";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 import { supabaseServer } from "@/lib/supabase/server";
 
 export type ClaimState = { error: string | null };
@@ -38,5 +41,11 @@ export async function claimListing(
   }
 
   if (!data) return { error: "That claim link is not valid." };
+  await recordClaimCompleted(supabaseAdmin(), String(data), user.id);
   redirect("/vendor");
+}
+
+/** "Send me a new link" on an expired link. It goes to the address on file, never to the person asking. */
+export async function resendClaimLink(token: string, _prev: ClaimLinkResult, _formData: FormData): Promise<ClaimLinkResult> {
+  return resendExpiredClaimLink(supabaseAdmin(), String(token));
 }

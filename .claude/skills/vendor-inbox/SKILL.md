@@ -108,7 +108,7 @@ vendor never opened the claim link.
 | Failed sign-ins (`invalid_credentials`) before a signup | Tried to sign in before having an account | Create an account from the claim page instead of signing in |
 | Listing claimed, `status = 'draft'` | Claimed but not published, so couples can't see it | Publish it from the vendor dashboard |
 | Listing claimed and published | Done | Point them at adding a description, photos and packages; ask for a link from their own site (VENDOR-OUTREACH.md, "Ask for the link") |
-| "No", "not interested", "remove us" | Opt-out | Don't draft a pitch. Tell the user: it must be handled the same day in the admin (Claims by phone → Vendor replied "no"), or the automatic follow-ups still go out |
+| "No", "not interested", "remove us" | Opt-out | Don't draft a pitch. Tell the user: it must be handled the same day in the admin (Listing claims → Vendor replied "no"), or the automatic follow-ups still go out |
 
 If the logs show a real fault on the site (an error, a broken link, the claim
 call failing), say so plainly in your summary. That's a bug to fix, not

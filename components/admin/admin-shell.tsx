@@ -23,7 +23,7 @@ const NAV: { title: string; items: NavItem[] }[] = [
     title: "Vendors",
     items: [
       { href: "/admin/leads", label: "Vendor leads", icon: "inbox" },
-      { href: "/admin/claims", label: "Claims by phone", icon: "key" },
+      { href: "/admin/claims", label: "Listing claims", icon: "key" },
       { href: "/admin/promotions", label: "Promotions", icon: "tag" },
       { href: "/admin/vendor-sites", label: "Vendor websites", icon: "globe" },
     ],
