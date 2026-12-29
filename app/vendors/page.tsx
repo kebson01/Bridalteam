@@ -1,83 +1,64 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import VendorDirectoryHeader from "@/components/vendor-directory-header";
-import { fetchAll } from "@/lib/supabase/fetch-all";
 import RecommendVendor from "@/components/recommend-vendor";
-import VendorDirectoryList, { type DirectoryVendor } from "@/components/vendor-directory-list";
+import VendorDirectoryList from "@/components/vendor-directory-list";
 import { supabaseServer } from "@/lib/supabase/server";
 import { pageMetadata } from "@/lib/site";
 import JsonLd from "@/components/json-ld";
 import { vendorItemListSchema } from "@/lib/structured-data";
 import { hasIndexableContent } from "@/lib/vendor-content";
-import { publicPlan, PUBLIC_PLAN_COLUMN } from "@/lib/tiers";
-import { lowestPrice, readHighlights, readPackages } from "@/lib/vendor-extras";
+import { directoryHref, directoryPage, NO_FILTERS, readFilters } from "@/lib/vendor-directory";
+import { loadDirectory } from "@/lib/vendor-directory-data";
 
-export const metadata = pageMetadata({
-  path: "/vendors",
-  title: "Find Wedding Vendors",
-  description:
-    "Browse photographers, venues, florists, DJs and more — see their work, save what you love, and reach out.",
-});
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
+  const { q, type, metro, area, page } = readFilters(await searchParams);
+  // Later pages of the full list are pages of their own to a search engine,
+  // since they link to different vendors. Filtered views all point at the list.
+  const own = page > 1 && !q && !type && !metro && !area;
+  return pageMetadata({
+    path: own ? directoryHref({ ...NO_FILTERS, page }) : "/vendors",
+    title: own ? `Find Wedding Vendors, page ${page}` : "Find Wedding Vendors",
+    description:
+      "Browse photographers, venues, florists, DJs and more — see their work, save what you love, and reach out.",
+  });
+}
 
 export const dynamic = "force-dynamic";
 
-export default async function VendorsPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
-  const { type } = await searchParams;
+async function signedIn() {
   const supabase = await supabaseServer();
+  const { data } = await supabase.auth.getUser();
+  return Boolean(data.user);
+}
 
-  // Only published vendor profiles are visible (RLS enforces this too). We pull
-  // the org's plan so Featured vendors can be surfaced first.
-  const [{ data: vendors }, { data: auth }, { data: reviewRows }] = await Promise.all([
-    // Paged: one request stops at 1,000 rows without saying so (lib/supabase/fetch-all.ts).
-    fetchAll((from, to) =>
-      supabase
-        .from("vendor_profiles")
-        .select(
-          `org_id, business_name, category, description, city, region, logo_url, cover_url, price_tier, packages, highlights, ${PUBLIC_PLAN_COLUMN}`,
-        )
-        .eq("status", "published")
-        .order("business_name")
-        .order("org_id")
-        .range(from, to),
-    ),
-    supabase.auth.getUser(),
-    // Ratings for the cards. Reviews are public, as on each profile.
-    fetchAll((from, to) => supabase.from("vendor_reviews").select("vendor_org_id, rating").order("id").range(from, to)),
-  ]);
-
-  const ratings = new Map<string, { sum: number; count: number }>();
-  for (const r of reviewRows ?? []) {
-    if (!(r.rating >= 1 && r.rating <= 5)) continue;
-    const t = ratings.get(r.vendor_org_id) ?? { sum: 0, count: 0 };
-    t.sum += r.rating;
-    t.count += 1;
-    ratings.set(r.vendor_org_id, t);
-  }
-
-  const list: DirectoryVendor[] = (vendors ?? [])
-    .map(({ packages, highlights, vendor_plan, ...v }) => {
-      const r = ratings.get(v.org_id);
-      const top = readHighlights(highlights)[0];
-      return {
-        ...v,
-        featured: publicPlan({ vendor_plan }) === "featured",
-        packages_from: lowestPrice(readPackages(packages)),
-        highlight: top ? top.title : null,
-        rating: r ? { average: r.sum / r.count, count: r.count } : null,
-      };
-    })
-    // Featured first, then alphabetical (already ordered by name).
-    .sort((a, b) => Number(b.featured) - Number(a.featured)) as DirectoryVendor[];
-
-  const indexable = list.filter((v) => hasIndexableContent(v));
+export default async function VendorsPage({ searchParams }: { searchParams: SearchParams }) {
+  const [params, vendors, isSignedIn] = await Promise.all([searchParams, loadDirectory(), signedIn()]);
+  const result = vendors ? directoryPage(vendors, readFilters(params)) : null;
+  const indexable = result ? [...result.spotlight, ...result.vendors].filter((v) => hasIndexableContent(v)) : [];
 
   return (
     <>
-      {/* Same listings the sitemap offers: an empty shell is noindex on its own page (lib/vendor-content.ts). */}
+      {/* The listings on this page that have content of their own: an empty shell is noindex (lib/vendor-content.ts). */}
       {indexable.length > 0 && <JsonLd data={vendorItemListSchema(indexable)} />}
       <section className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:pt-14">
-        <VendorDirectoryHeader count={list.length} />
+        <VendorDirectoryHeader count={result?.total ?? 0} />
         <div className="mt-8">
-          {list.length === 0 ? (
+          {!result ? (
+            <div role="alert" className="rounded-3xl border border-dashed border-stone-2 bg-white p-12 text-center">
+              <h2 className="text-lg font-medium text-ink">We couldn&rsquo;t load the directory just now</h2>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft/75">
+                The vendors are still here. Please try again in a moment.
+              </p>
+              {/* A plain link: a full reload is the point. */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+              <a href="/vendors" className="mt-6 inline-flex rounded-full border border-stone-2 px-6 py-3 text-sm font-semibold text-ink-soft hover:border-brand">
+                Try again
+              </a>
+            </div>
+          ) : result.total === 0 ? (
             <div className="rounded-3xl border border-dashed border-stone-2 bg-white p-12 text-center">
               <h2 className="text-lg font-medium text-ink">Vendors are joining now</h2>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft/75">
@@ -94,11 +75,11 @@ export default async function VendorsPage({ searchParams }: { searchParams: Prom
               </div>
             </div>
           ) : (
-            <VendorDirectoryList vendors={list} initialCategory={typeof type === "string" ? type : null} />
+            <VendorDirectoryList result={result} />
           )}
         </div>
 
-        <RecommendVendor signedIn={Boolean(auth.user)} />
+        <RecommendVendor signedIn={isSignedIn} />
       </section>
     </>
   );

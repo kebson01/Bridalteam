@@ -1,43 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { LAUNCH_CITY } from "@/lib/site";
-import { sortCategories } from "@/lib/categories";
-import {
-  AREAS,
-  type AreaId,
-  METROS,
-  type MetroId,
-  areasPresent,
-  isRegionWide,
-  matchesArea,
-  matchesMetro,
-  metrosPresent,
-  regionScope,
-} from "@/lib/areas";
+import { type AreaId, METROS, type MetroId, isRegionWide, regionScope } from "@/lib/areas";
+import { type DirectoryFilters, type DirectoryPage, type DirectoryVendor, DIRECTORY_PAGE_SIZE, directoryHref, NO_FILTERS } from "@/lib/vendor-directory";
 
-export interface DirectoryVendor {
-  org_id: string;
-  business_name: string;
-  category: string | null;
-  description: string | null;
-  city: string | null;
-  region: string | null;
-  logo_url: string | null;
-  cover_url: string | null;
-  featured?: boolean;
-  /** 1-4 ($ to $$$$), from the vendor's profile. */
-  price_tier?: number | null;
-  /** Lowest package starting price in USD. */
-  packages_from?: number | null;
-  /** The vendor's first highlight, e.g. "Bilingual". */
-  highlight?: string | null;
-  rating?: { average: number; count: number } | null;
-}
-
-/** Featured vendors shown as large spotlight cards above the list. */
-const SPOTLIGHT_MAX = 3;
+/** How long after the last keystroke a search runs. */
+const TYPING_PAUSE_MS = 300;
 
 const TIER_LABEL: Record<number, string> = { 1: "$", 2: "$$", 3: "$$$", 4: "$$$$" };
 
@@ -63,108 +34,62 @@ function money(n: number) {
   return `$${n.toLocaleString("en-US")}`;
 }
 
-export default function VendorDirectoryList({
-  vendors,
-  initialCategory = null,
-}: {
-  vendors: DirectoryVendor[];
-  /** From /vendors?type=..., e.g. the homepage's type chips. Ignored unless some listing has it. */
-  initialCategory?: string | null;
-}) {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<string | null>(() =>
-    initialCategory && vendors.some((v) => v.category === initialCategory) ? initialCategory : null,
-  );
-  const [metro, setMetro] = useState<MetroId | null>(null);
-  const [area, setArea] = useState<AreaId | null>(null);
+/**
+ * The directory's filters and one page of results.
+ *
+ * Filtering happens on the server (lib/vendor-directory.ts). Changing a filter
+ * changes the address, and the page comes back with the matching vendors, so a
+ * search can be bookmarked and shared and Back returns to it.
+ */
+export default function VendorDirectoryList({ result }: { result: DirectoryPage }) {
+  const { filters, spotlight, vendors: visible, types, metros, areas: areaChips } = result;
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+  // What was last asked for. While that loads the menus show it, and a second
+  // change builds on it, so picking a type and then a metro keeps both.
+  const [wanted, setWanted] = useState(filters);
+  const current = pending ? wanted : filters;
+  const { type: category, metro, area } = current;
 
+  // The box is ahead of the address while someone types. When the address
+  // changes for another reason (Back, Clear filters), the box follows it.
+  const [query, setQuery] = useState(filters.q);
+  const sent = useRef(filters.q);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    if (filters.q === sent.current) return;
+    sent.current = filters.q;
+    setQuery(filters.q);
+  }, [filters.q]);
+  const stopTimer = () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+  };
+  useEffect(() => stopTimer, []);
 
-  const categories = useMemo(() => sortCategories(vendors.map((v) => v.category)), [vendors]);
-
-  // Only offer a metro or area that something is actually in, so a filter can
-  // never lead to an empty page.
-  const cities = useMemo(() => vendors.map((v) => v.city), [vendors]);
-  const metroIds = useMemo(() => metrosPresent(cities), [cities]);
-  const metroChips = useMemo(() => METROS.filter((m) => metroIds.includes(m.id)), [metroIds]);
-
-  // The area row belongs to the selected metro. Only South Florida has areas
-  // defined, so the row simply does not render for the others -- better than a
-  // row containing one chip that filters nothing.
-  const areaIds = useMemo(() => (metro ? areasPresent(cities, metro) : []), [cities, metro]);
-  const areaChips = useMemo(() => AREAS.filter((a) => areaIds.includes(a.id)), [areaIds]);
-
-  // Switching metro must drop the area, or a Broward filter survives into
-  // Orlando and silently returns nothing. Unlike the chips this replaced, a
-  // select cannot toggle: re-choosing the current metro fires no change event,
-  // and clearing is what the "Anywhere" option is for.
-  const selectMetro = (id: MetroId | null) => {
-    setMetro(id);
-    setArea(null);
+  /** Applies a change on top of the current filters, back at page 1. */
+  const apply = (change: Partial<DirectoryFilters>, how: "push" | "replace" = "push") => {
+    stopTimer();
+    const next = { ...current, q: query, page: 1, ...change };
+    next.q = next.q.trim();
+    sent.current = next.q;
+    setWanted(next);
+    startTransition(() => router[how](directoryHref(next), { scroll: false }));
   };
 
-  /**
-   * Everything except the location filters. The metro dropdown counts with it
-   * too, so a count can never disagree with the list it is counting -- which is
-   * the whole risk of putting a number next to a filter.
-   */
-  const matchesSearch = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return (v: DirectoryVendor) => {
-      if (category && v.category !== category) return false;
-      if (!q) return true;
-      return [v.business_name, v.category, v.city, v.region, v.description]
-        .filter(Boolean)
-        .some((f) => String(f).toLowerCase().includes(q));
-    };
-  }, [query, category]);
+  const type = (value: string) => {
+    setQuery(value);
+    stopTimer();
+    // Replaces, so Back leaves the search rather than undoing it by letters.
+    timer.current = setTimeout(() => apply({ q: value }, "replace"), TYPING_PAUSE_MS);
+  };
 
-  /** How many listings each type would show, given location and search. */
-  const categoryCounts = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const counts = new Map<string, number>();
-    let all = 0;
-    for (const v of vendors) {
-      if (metro && !matchesMetro(v.city, metro)) continue;
-      if (area && !matchesArea(v.city, area)) continue;
-      if (q && ![v.business_name, v.category, v.city, v.region, v.description].filter(Boolean).some((f) => String(f).toLowerCase().includes(q))) continue;
-      all++;
-      if (v.category) counts.set(v.category, (counts.get(v.category) ?? 0) + 1);
-    }
-    return { all, counts };
-  }, [vendors, query, metro, area]);
+  const clearAll = () => {
+    setQuery("");
+    apply(NO_FILTERS);
+  };
 
-  const filtered = useMemo(
-    () =>
-      vendors.filter((v) => {
-        if (!matchesSearch(v)) return false;
-        if (metro && !matchesMetro(v.city, metro)) return false;
-        if (area && !matchesArea(v.city, area)) return false;
-        return true;
-      }),
-    [vendors, matchesSearch, metro, area],
-  );
-
-  /**
-   * How many listings each metro would show if picked, given the type and text
-   * already chosen. Coverage is very uneven -- hundreds in South Florida
-   * against a few dozen on the Space Coast -- so saying so up front beats
-   * letting a couple pick a metro and find it nearly empty.
-   */
-  const metroCounts = useMemo(() => {
-    const base = vendors.filter(matchesSearch);
-    const counts = new Map<MetroId | "any", number>([["any", base.length]]);
-    for (const m of METROS) {
-      counts.set(m.id, base.filter((v) => matchesMetro(v.city, m.id)).length);
-    }
-    return counts;
-  }, [vendors, matchesSearch]);
-
-  const spotlight = filtered.filter((v) => v.featured).slice(0, SPOTLIGHT_MAX);
-  const spotIds = new Set(spotlight.map((v) => v.org_id));
-  const rest = filtered.filter((v) => !spotIds.has(v.org_id));
-  // Every matching vendor shows at once; people just scroll.
-  const visible = rest;
-  const anyFilter = Boolean(query || category || metro || area);
+  const anyFilter = Boolean(current.q || category || metro || area);
 
   return (
     <>
@@ -187,7 +112,15 @@ export default function VendorDirectoryList({
       </Link>
 
       {/* Search, type and location */}
-      <div className="mt-5 flex flex-col gap-2 lg:flex-row lg:items-center">
+      <form
+        role="search"
+        action="/vendors"
+        onSubmit={(e) => {
+          e.preventDefault();
+          apply({}, "replace");
+        }}
+        className="mt-5 flex flex-col gap-2 lg:flex-row lg:items-center"
+      >
         <label className="flex flex-1 items-center gap-3 rounded-full border border-stone-2 bg-white px-4 shadow-sm focus-within:border-brand">
           <svg aria-hidden viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 shrink-0 text-stone-3">
             <circle cx="9" cy="9" r="6" />
@@ -195,8 +128,10 @@ export default function VendorDirectoryList({
           </svg>
           <input
             type="search"
+            name="q"
+            maxLength={100}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => type(e.target.value)}
             placeholder={`Search vendor name, style or specialty, e.g. 'photographer in ${LAUNCH_CITY}'`}
             aria-label="Search vendors"
             className="w-full bg-transparent py-3 text-sm text-ink outline-none placeholder:text-stone-3"
@@ -216,20 +151,21 @@ export default function VendorDirectoryList({
           of them. Each option carries how many listings it would show, given
           the location and search already chosen.
         */}
-        {categories.length > 0 && (
-          <div className={`relative ${metroChips.length > 0 ? "" : "col-span-2"}`}>
+        {types.options.length > 0 && (
+          <div className={`relative ${metros.options.length > 0 ? "" : "col-span-2"}`}>
             <select
               aria-label="Vendor type"
+              name="type"
               value={category ?? ""}
-              onChange={(e) => setCategory(e.target.value || null)}
+              onChange={(e) => apply({ type: e.target.value || null })}
               className={`w-full cursor-pointer appearance-none truncate rounded-full border py-3 pl-4 pr-10 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-brand lg:w-56 ${
                 category ? "border-ink bg-ink text-white" : "border-stone-2 bg-white text-ink"
               }`}
             >
-              <option value="">All types ({categoryCounts.all})</option>
-              {categories.map((c) => (
-                <option key={c} value={c}>
-                  {c} ({categoryCounts.counts.get(c) ?? 0})
+              <option value="">All types ({types.all})</option>
+              {types.options.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.label} ({c.count})
                 </option>
               ))}
             </select>
@@ -246,20 +182,22 @@ export default function VendorDirectoryList({
           </div>
         )}
 
-        {metroChips.length > 0 && (
-          <div className={`relative ${categories.length > 0 ? "" : "col-span-2"}`}>
+        {metros.options.length > 0 && (
+          <div className={`relative ${types.options.length > 0 ? "" : "col-span-2"}`}>
             <select
               aria-label="Metro"
+              name="metro"
               value={metro ?? ""}
-              onChange={(e) => selectMetro((e.target.value || null) as MetroId | null)}
+              // The area belongs to the metro, so a new metro drops it.
+              onChange={(e) => apply({ metro: (e.target.value || null) as MetroId | null, area: null })}
               className={`w-full cursor-pointer appearance-none rounded-full border py-3 pl-4 pr-10 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-brand lg:w-52 ${
                 metro ? "border-ink bg-ink text-white" : "border-stone-2 bg-white text-ink"
               }`}
             >
-              <option value="">Anywhere ({metroCounts.get("any") ?? 0})</option>
-              {metroChips.map((m) => (
+              <option value="">Anywhere ({metros.any})</option>
+              {metros.options.map((m) => (
                 <option key={m.id} value={m.id}>
-                  {m.label} ({metroCounts.get(m.id) ?? 0})
+                  {m.label} ({m.count})
                 </option>
               ))}
             </select>
@@ -276,7 +214,7 @@ export default function VendorDirectoryList({
           </div>
         )}
         </div>
-      </div>
+      </form>
 
       {areaChips.length > 0 && (
         <div role="group" aria-label="Area" className="mt-3 flex flex-wrap items-center gap-2">
@@ -285,7 +223,7 @@ export default function VendorDirectoryList({
             <button
               key={a.id ?? "all"}
               type="button"
-              onClick={() => setArea(a.id === area ? null : a.id)}
+              onClick={() => apply({ area: a.id === area ? null : a.id })}
               aria-pressed={a.id === area}
               className={`whitespace-nowrap rounded-full border px-3 py-1 text-[13px] transition-colors ${
                 a.id === area
@@ -361,23 +299,18 @@ export default function VendorDirectoryList({
       )}
 
       {/* Everyone else */}
-      <div className="mt-10 flex flex-wrap items-end justify-between gap-3">
+      <div id="results" className="mt-10 scroll-mt-28 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-2xl font-medium text-ink">{spotlight.length > 0 ? "All Florida wedding pros" : "Florida wedding pros"}</h2>
-          <p className="mt-1 text-sm text-ink-soft/60">
-            {filtered.length === vendors.length ? `${vendors.length} vendors` : `${filtered.length} of ${vendors.length} vendors`}
-            {(metro || area) && filtered.some((v) => isRegionWide(v.city)) && (
+          <p className="mt-1 text-sm text-ink-soft/80" role="status">
+            {result.matching === result.total ? `${result.total} vendors` : `${result.matching} of ${result.total} vendors`}
+            {result.includesRegionWide && (
               <span> &middot; includes vendors who cover the whole area</span>
             )}
             {anyFilter && (
               <button
                 type="button"
-                onClick={() => {
-                  setQuery("");
-                  setCategory(null);
-                  setMetro(null);
-                  setArea(null);
-                }}
+                onClick={clearAll}
                 className="ml-3 font-medium text-brand-text hover:text-brand-deep"
               >
                 Clear filters
@@ -387,12 +320,12 @@ export default function VendorDirectoryList({
         </div>
       </div>
 
-      {filtered.length === 0 ? (
-        <p className="mt-6 rounded-2xl border border-dashed border-stone-2 bg-stone-4 p-10 text-center text-sm text-ink-soft/70">
-          No vendors match that search.
+      {result.matching === 0 ? (
+        <p className="mt-6 rounded-2xl border border-dashed border-stone-2 bg-stone-4 p-10 text-center text-sm text-ink-soft/80">
+          No vendors match that search. Try fewer words, or pick a type and a location above.
         </p>
       ) : (
-        <ul className="mt-5 grid gap-3 md:grid-cols-2">
+        <ul aria-busy={pending} className={`mt-5 grid grid-cols-1 gap-3 transition-opacity md:grid-cols-2 ${pending ? "opacity-60" : ""}`}>
           {visible.map((v) => {
             const thumb = v.cover_url ?? v.logo_url;
             return (
@@ -444,6 +377,38 @@ export default function VendorDirectoryList({
           })}
         </ul>
       )}
+
+      {result.pages > 1 && <Pager result={result} />}
     </>
+  );
+}
+
+const PAGER_LINK = "rounded-full border border-stone-2 bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:border-brand";
+
+/** Plain links, so every page has its own address and search engines can follow them. */
+function Pager({ result }: { result: DirectoryPage }) {
+  const { filters, pages, from, to, listed } = result;
+  const pageHref = (page: number) => `${directoryHref({ ...filters, page })}#results`;
+  return (
+    <nav aria-label="Pages" className="mt-8 flex flex-col items-center gap-3">
+      <p className="text-sm text-ink-soft/80">
+        Showing {from}&ndash;{to} of {listed}
+      </p>
+      <div className="flex items-center gap-3">
+        {filters.page > 1 && (
+          <Link href={pageHref(filters.page - 1)} rel="prev" className={PAGER_LINK}>
+            Previous
+          </Link>
+        )}
+        <span className="text-sm text-ink-soft">
+          Page {filters.page} of {pages}
+        </span>
+        {filters.page < pages && (
+          <Link href={pageHref(filters.page + 1)} rel="next" className={PAGER_LINK}>
+            Next {Math.min(DIRECTORY_PAGE_SIZE, listed - to)}
+          </Link>
+        )}
+      </div>
+    </nav>
   );
 }

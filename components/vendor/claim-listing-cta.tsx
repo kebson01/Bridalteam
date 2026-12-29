@@ -40,8 +40,10 @@ export default function ClaimListingCta({
 
   return (
     <section
+      // /for-vendors links here, so a vendor who finds their page lands on the claim box.
+      id="claim"
       aria-labelledby="claim-listing-heading"
-      className="mt-6 rounded-3xl border border-brand/30 bg-brand-wash/60 px-5 py-4 sm:px-6"
+      className="mt-6 scroll-mt-28 rounded-3xl border border-brand/30 bg-brand-wash/60 px-5 py-4 sm:px-6"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>

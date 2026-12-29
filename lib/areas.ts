@@ -458,3 +458,38 @@ export function areasPresent(
   }
   return AREAS.filter((a) => seen.has(a.id) && (!metro || a.metro === metro)).map((a) => a.id);
 }
+
+/**
+ * Every place name the maps above know, longest first, so a search for
+ * "palm beach gardens" finds the city before "palm beach" finds the county.
+ * "florida" and "statewide" are left out: they narrow nothing.
+ */
+const PLACE_NAMES: string[] = [
+  ...new Set([
+    ...Object.keys(CITY_AREA),
+    ...Object.keys(CITY_METRO),
+    ...Object.keys(REGION_SCOPE).filter((k) => REGION_SCOPE[k] !== null),
+    ...AREAS.map((a) => a.label.toLowerCase()),
+    ...METROS.map((m) => m.label.toLowerCase()),
+  ]),
+].sort((a, b) => b.length - a.length);
+
+export function placeNames(): readonly string[] {
+  return PLACE_NAMES;
+}
+
+/**
+ * Does a listing with this city cover the named place? True for the city
+ * itself, for a county or metro the city is in, and for a region-wide vendor
+ * whose region includes the place. False for a name the maps don't know.
+ */
+export function coversPlace(city: string | null | undefined, place: string): boolean {
+  const p = key(place);
+  if (key(city) === p) return true;
+  const area = AREAS.find((a) => a.label.toLowerCase() === p);
+  if (area) return matchesArea(city, area.id);
+  const metro = METROS.find((m) => m.label.toLowerCase() === p)?.id ?? (isRegionWide(p) ? regionScope(p) : null);
+  if (metro) return matchesMetro(city, metro);
+  const home = metroOf(p);
+  return home !== null && isRegionWide(city) && matchesMetro(city, home);
+}
