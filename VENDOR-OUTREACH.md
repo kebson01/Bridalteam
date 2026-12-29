@@ -235,7 +235,8 @@ delete it for good with the SQL in the templates section above.
 
 The wording lives in `lib/outreach/templates.ts`. Same honesty rules as the
 hand-written templates: no promised bookings, an easy way out, and nothing
-after the final note.
+after the final note. The emails say "we" and are signed by Bridal Team, with
+the logo, tagline, reply address and website, and never a person's name.
 
 **The final note** (added 2026-11-21) goes only to vendors whose follow-up
 left room for it (`vendor_outreach.final_allowed`). The first 137 follow-ups,
@@ -245,7 +246,7 @@ so those vendors never get one. Vendors emailed before then were also told
 
 **Vendors with no website** (added 2026-12-24) get the website-builder wording
 in place of their next follow-up or final note, never as an extra email. It's
-switched on per vendor with `vendor_outreach.pitch_website`. The email says "I
+switched on per vendor with `vendor_outreach.pitch_website`. The email says "We
 couldn't find a website for you", so search for the business first: a blank
 website on the listing only means we don't have one on file. It's used only
 while `OUTREACH_OFFER_PRO=true`, because publishing a website needs Pro.
@@ -312,10 +313,9 @@ chain domains are listed in `lib/work-email.ts`; rules are in
    | Variable | Value |
    |---|---|
    | `OUTREACH_SECRET` (encrypt) | 40+ random characters, e.g. from `openssl rand -base64 48` |
-   | `OUTREACH_FROM` | `Kebson at Bridal Team <kebson@outreach.bridalteam.com>` |
+   | `OUTREACH_FROM` | `Bridal Team <vendors@outreach.bridalteam.com>` |
    | `OUTREACH_REPLY_TO` | `vendors@bridalteam.com` |
    | `OUTREACH_MAILING_ADDRESS` | `Bridal Team, 2139 N University Dr #2055, Coral Springs, FL 33071, United States` |
-   | `OUTREACH_SENDER_NAME` | the first name that signs the emails |
    | `RESEND_WEBHOOK_SECRET` (encrypt) | `whsec_...` from step 5 |
    | `OUTREACH_ALERT_TO` | where a pause alert should go |
    | `OUTREACH_OFFER_PRO` | `true` to offer a free year of Pro, else leave unset |

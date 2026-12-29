@@ -9,14 +9,14 @@
  *   OUTREACH_SECRET               long random string. Authorises the daily run
  *                                 (Bearer token) and signs claim and unsubscribe
  *                                 links. Changing it invalidates links already sent.
- *   OUTREACH_FROM                 e.g. "Kebson at Bridal Team <kebson@outreach.bridalteam.com>".
+ *   OUTREACH_FROM                 e.g. "Bridal Team <vendors@outreach.bridalteam.com>".
  *                                 Must be on a domain verified in Resend. Use a
  *                                 subdomain, never bridalteam.com itself, so the
  *                                 campaign can't hurt signup and password emails.
  *   OUTREACH_REPLY_TO             where vendor replies land, e.g. vendors@bridalteam.com.
+ *                                 Also shown in the emails' signature.
  *   OUTREACH_MAILING_ADDRESS      the physical postal address CAN-SPAM requires in
  *                                 every message. One line.
- *   OUTREACH_SENDER_NAME          first name used to sign the emails (default "The Bridal Team").
  *   OUTREACH_RESEND_API_KEY       optional; falls back to RESEND_API_KEY.
  *   RESEND_WEBHOOK_SECRET         "whsec_..." from the Resend webhook, for bounces and complaints.
  *   OUTREACH_OFFER_PRO=true       optional: offer founding vendors a free year of Pro,
@@ -31,7 +31,6 @@ export interface OutreachConfig {
   from: string;
   replyTo: string;
   mailingAddress: string;
-  senderName: string;
   resendApiKey: string;
   webhookSecret: string | null;
   offerPro: boolean;
@@ -49,7 +48,6 @@ export function readOutreachConfig(): { config: OutreachConfig; missing: string[
     from: env("OUTREACH_FROM"),
     replyTo: env("OUTREACH_REPLY_TO"),
     mailingAddress: env("OUTREACH_MAILING_ADDRESS"),
-    senderName: env("OUTREACH_SENDER_NAME") || "The Bridal Team",
     resendApiKey: env("OUTREACH_RESEND_API_KEY") || env("RESEND_API_KEY"),
     webhookSecret: env("RESEND_WEBHOOK_SECRET") || null,
     offerPro: env("OUTREACH_OFFER_PRO") === "true",

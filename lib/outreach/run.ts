@@ -200,7 +200,7 @@ export async function runOutreach({ db, config, now = new Date(), send = sendVia
   }
 
   // 4. Send.
-  const settings = { senderName: config.senderName, mailingAddress: config.mailingAddress, offerPro: config.offerPro };
+  const settings = { contactEmail: config.replyTo, mailingAddress: config.mailingAddress, offerPro: config.offerPro };
   const deliver = async (v: VendorForEmail, kind: "first" | "followup" | "final"): Promise<SendResult> => {
     const links = { claimUrl: claimUrl(config.secret, v.orgId), unsubscribeUrl: unsubscribePageUrl(config.secret, v.orgId) };
     const website = pitchWebsite.has(v.orgId);

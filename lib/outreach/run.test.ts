@@ -50,10 +50,9 @@ function fakeDb(tables: Record<string, Row[]>) {
 const config: OutreachConfig = {
   enabled: true,
   secret: "s".repeat(40),
-  from: "Kebson at Bridal Team <kebson@outreach.bridalteam.com>",
+  from: "Bridal Team <vendors@outreach.bridalteam.com>",
   replyTo: "vendors@bridalteam.com",
   mailingAddress: "PO Box 1, Fort Lauderdale, FL 33301",
-  senderName: "Kebson",
   resendApiKey: "re_test",
   webhookSecret: null,
   offerPro: false,

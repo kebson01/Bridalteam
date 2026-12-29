@@ -7,10 +7,12 @@ import { TIERS } from "@/lib/tiers";
  *
  * Written to VENDOR-OUTREACH.md's rules: honest about reach (no promised
  * bookings), short, one clear action, and an easy way out. Plain text is the
- * main part; the HTML part is the same words with links, no images, no
- * tracking pixels of our own (Resend's open tracking is a setting on the
- * domain, off by default), so it reads like a note from a person rather than
- * a newsletter.
+ * main part; the HTML part is the same words with links and one image, the
+ * logo in the signature. No tracking pixels of our own (Resend's open tracking
+ * is a setting on the domain, off by default).
+ *
+ * The emails come from the business: "we", signed Bridal Team, and never a
+ * person's name.
  *
  * Every message carries what CAN-SPAM requires: who it's from, why they got
  * it, a working unsubscribe link and a physical postal address.
@@ -32,7 +34,8 @@ export interface EmailLinks {
 }
 
 export interface EmailSettings {
-  senderName: string;
+  /** Shown in the signature. The same address replies go to. */
+  contactEmail: string;
   mailingAddress: string;
   offerPro: boolean;
 }
@@ -56,8 +59,8 @@ const pageUrl = (v: VendorForEmail) => `${SITE_URL}/v/${v.orgId}`;
 
 /**
  * The "Find us on Bridal Team" badge (lib/vendor-badge.ts) is on the vendor
- * dashboard, so it's only theirs once the page is claimed. Described in words:
- * these emails carry no images.
+ * dashboard, so it's only theirs once the page is claimed. Described in words
+ * rather than shown.
  */
 const BADGE_LINE =
   `Once it's claimed, your dashboard also has a small "Find us on Bridal Team" badge you can paste ` +
@@ -103,13 +106,36 @@ function wrap(paragraphs: string[], foot: string): string {
 
 const link = (href: string, label: string) => `<a href="${esc(href)}" style="color:#d35400">${esc(label)}</a>`;
 
+const SIGNATURE_TAGLINE = "A fun, simple way to plan your wedding.";
+const LOGO_URL = "https://bridalteam.com/icon-192.png";
+
+/** Logo on the left, then the business name, tagline, email and website. */
+function signature(s: EmailSettings): { text: string; html: string } {
+  const serif = "font-family:Georgia,'Times New Roman',serif";
+  const sans = "font-family:Arial,Helvetica,sans-serif";
+  const a = "color:#c35004;text-decoration:underline";
+  return {
+    text: `Bridal Team\n${SIGNATURE_TAGLINE}\n${s.contactEmail} | bridalteam.com`,
+    html:
+      `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0 0;border-top:1px solid #222222"><tr>` +
+      `<td valign="middle" style="padding:16px 16px 0 0"><img src="${LOGO_URL}" width="76" height="76" alt="Bridal Team" style="display:block;width:76px;height:76px;border:0"></td>` +
+      `<td valign="middle" style="padding:16px 0 0"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-left:2px solid #ff8c1c;padding:2px 0 2px 16px">` +
+      `<div style="${serif};font-size:20px;line-height:26px;font-weight:bold;color:#222222">Bridal Team</div>` +
+      `<div style="${serif};font-size:15px;line-height:22px;font-style:italic;color:#555555">${SIGNATURE_TAGLINE}</div>` +
+      `<div style="${sans};font-size:14px;line-height:20px;padding-top:6px;color:#555555">` +
+      `<a href="mailto:${esc(s.contactEmail)}" style="${a}">${esc(s.contactEmail)}</a> &nbsp;|&nbsp; ` +
+      `<a href="${esc(SITE_URL)}" style="${a}">bridalteam.com</a></div>` +
+      `</td></tr></table></td></tr></table>`,
+  };
+}
+
 export function firstEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings): RenderedEmail {
   const name = v.businessName;
   const offer = proOffer(s);
   const foot = footer(v, l, s);
 
   const intro =
-    `I'm ${s.senderName}, and I run Bridal Team, a wedding planning site for couples in Florida. ` +
+    `We're Bridal Team, a wedding planning site for couples in Florida. ` +
     `${name} already has a free listing with us${describe(v)}.`;
   const listingText = v.published
     ? `Here's your page as couples see it: ${pageUrl(v)}`
@@ -118,7 +144,7 @@ export function firstEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings): 
     `Claiming it is free, needs no card and takes a couple of minutes. You can fix anything we got wrong ` +
     `and add a description and photos:`;
   const honest =
-    `To be straight with you: we're new, so I can't promise you bookings. What you get is a page you ` +
+    `To be straight with you: we're new, so we can't promise you bookings. What you get is a page you ` +
     `control, listed in our directory and visible to Google, at no cost.`;
   const out = `If you'd rather not be listed at all, use the link at the bottom and we'll take your page down.`;
 
@@ -131,7 +157,7 @@ export function firstEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings): 
     honest,
     ...(offer ? [offer] : []),
     out,
-    `${s.senderName}\nBridal Team · bridalteam.com`,
+    signature(s).text,
     foot.text,
   ].join("\n\n");
 
@@ -147,9 +173,8 @@ export function firstEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings): 
       esc(honest),
       ...(offer ? [esc(offer)] : []),
       esc(out),
-      `${esc(s.senderName)}<br>Bridal Team · ${link(SITE_URL, "bridalteam.com")}`,
     ],
-    foot.html,
+    signature(s).html + foot.html,
   );
 
   return { subject: `${name} is on Bridal Team. Want to claim it?`, text, html };
@@ -161,11 +186,11 @@ export function followUpEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings
   // Not "the last email": a final note follows 15 days later for anyone who
   // hasn't claimed. Vendors who were told this one was the last (before the
   // final note existed) never get it; see run.ts.
-  const body1 = `Just following up on my note last week. Your free page on Bridal Team is still waiting for you:`;
+  const body1 = `Just following up on our note last week. Your free page on Bridal Team is still waiting for you:`;
   const body2 =
     `Claiming it lets you correct your details, add photos and get a "Find us on Bridal Team" badge ` +
     `for your own website. It's free and needs no card.` +
-    (s.offerPro ? ` The free year of Pro I mentioned still stands.` : "");
+    (s.offerPro ? ` The free year of Pro we mentioned still stands.` : "");
   const body3 = `If it's not for you, no problem. Use the link at the bottom and you won't hear from us again.`;
 
   const text = [
@@ -173,7 +198,7 @@ export function followUpEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings
     `${body1}\n${l.claimUrl}`,
     body2,
     body3,
-    `${s.senderName}\nBridal Team · bridalteam.com`,
+    signature(s).text,
     foot.text,
   ].join("\n\n");
 
@@ -183,9 +208,8 @@ export function followUpEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings
       `${esc(body1)}<br>${link(l.claimUrl, `Claim ${name}'s page`)}`,
       esc(body2),
       esc(body3),
-      `${esc(s.senderName)}<br>Bridal Team · ${link(SITE_URL, "bridalteam.com")}`,
     ],
-    foot.html,
+    signature(s).html + foot.html,
   );
 
   return { subject: `Following up: ${name} on Bridal Team`, text, html };
@@ -195,19 +219,19 @@ export function followUpEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings
 export function finalEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings): RenderedEmail {
   const name = v.businessName;
   const foot = footer(v, l, s);
-  const body1 = `One last note about ${name}'s free page on Bridal Team, in case my earlier emails got buried. You can still claim it here:`;
+  const body1 = `One last note about ${name}'s free page on Bridal Team, in case our earlier emails got buried. You can still claim it here:`;
   const body2 =
     `It takes a couple of minutes and needs no card. Once it's yours you can fix your details and add ` +
     `photos and a description.` +
     (s.offerPro ? ` The free year of Pro comes with it.` : "");
-  const body3 = `Either way, this is the last email you'll get from me about it. Thanks for reading.`;
+  const body3 = `Either way, this is the last email you'll get from us about it. Thanks for reading.`;
 
   const text = [
     `Hi ${name} team,`,
     `${body1}\n${l.claimUrl}`,
     body2,
     body3,
-    `${s.senderName}\nBridal Team · bridalteam.com`,
+    signature(s).text,
     foot.text,
   ].join("\n\n");
 
@@ -217,9 +241,8 @@ export function finalEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings): 
       `${esc(body1)}<br>${link(l.claimUrl, `Claim ${name}'s page`)}`,
       esc(body2),
       esc(body3),
-      `${esc(s.senderName)}<br>Bridal Team · ${link(SITE_URL, "bridalteam.com")}`,
     ],
-    foot.html,
+    signature(s).html + foot.html,
   );
 
   return { subject: `Last note: ${name} on Bridal Team`, text, html };
@@ -233,16 +256,15 @@ function websiteEmail(v: VendorForEmail, l: EmailLinks, s: EmailSettings, subjec
   const ask = beforeLink[beforeLink.length - 1];
   return {
     subject,
-    text: [greeting, ...lead, `${ask}\n${l.claimUrl}`, ...afterLink, `${s.senderName}\nBridal Team · bridalteam.com`, foot.text].join("\n\n"),
+    text: [greeting, ...lead, `${ask}\n${l.claimUrl}`, ...afterLink, signature(s).text, foot.text].join("\n\n"),
     html: wrap(
       [
         esc(greeting),
         ...lead.map(esc),
         `${esc(ask)}<br>${link(l.claimUrl, `Claim ${v.businessName}'s page`)}`,
         ...afterLink.map(esc),
-        `${esc(s.senderName)}<br>Bridal Team · ${link(SITE_URL, "bridalteam.com")}`,
       ],
-      foot.html,
+      signature(s).html + foot.html,
     ),
   };
 }
@@ -260,8 +282,8 @@ export function websiteFollowUpEmail(v: VendorForEmail, l: EmailLinks, s: EmailS
     s,
     `A free website for ${v.businessName}`,
     [
-      `I wrote last week about your free page on Bridal Team. I didn't mention that it also comes with a website builder.`,
-      `I couldn't find a website for you. If you don't have one, you can claim your page, add a description and photos, ` +
+      `We wrote last week about your free page on Bridal Team. We didn't mention that it also comes with a website builder.`,
+      `We couldn't find a website for you. If you don't have one, you can claim your page, add a description and photos, ` +
         `and turn them into a website for your business at bridalteam.com/biz:`,
     ],
     [
@@ -288,7 +310,7 @@ export function websiteFinalEmail(v: VendorForEmail, l: EmailLinks, s: EmailSett
     [
       `It's free for the first year, with no card needed. After that, keeping the website online is ` +
         `$${TIERS.pro.priceMonthly} a month. Your Bridal Team page stays free either way.`,
-      `Either way, this is the last email you'll get from me about it. Thanks for reading.`,
+      `Either way, this is the last email you'll get from us about it. Thanks for reading.`,
     ],
   );
 }

@@ -44,7 +44,7 @@ describe("emails", () => {
     email: "hello@sunrise.example",
   };
   const links = { claimUrl: "https://bridalteam.com/claim/abc", unsubscribeUrl: "https://bridalteam.com/unsubscribe?o=1&s=2" };
-  const settings = { senderName: "Kebson", mailingAddress: "123 Main St #4, Fort Lauderdale, FL 33301", offerPro: false };
+  const settings = { contactEmail: "vendors@bridalteam.com", mailingAddress: "123 Main St #4, Fort Lauderdale, FL 33301", offerPro: false };
 
   it("carries everything CAN-SPAM requires, in both parts", () => {
     for (const e of [firstEmail, followUpEmail, finalEmail, websiteFollowUpEmail, websiteFinalEmail].map((t) => t(v, links, settings))) {
@@ -89,10 +89,22 @@ describe("emails", () => {
   it("mentions the website badge, in words rather than an image", () => {
     for (const e of [firstEmail(v, links, settings), followUpEmail(v, links, settings)]) {
       expect(e.text).toContain("Find us on Bridal Team");
-      expect(e.html).not.toContain("<img");
     }
-    // The final note is kept short and leaves the badge out, but still no images.
-    expect(finalEmail(v, links, settings).html).not.toContain("<img");
+  });
+
+  it("is signed by the business: logo, tagline, email and website, and no person", () => {
+    for (const offerPro of [false, true]) {
+      for (const e of [firstEmail, followUpEmail, finalEmail, websiteFollowUpEmail, websiteFinalEmail].map((t) => t(v, links, { ...settings, offerPro }))) {
+        expect(e.html.match(/<img/g)).toHaveLength(1);
+        for (const part of [e.text, e.html]) {
+          expect(part).toContain("A fun, simple way to plan your wedding.");
+          expect(part).toContain("vendors@bridalteam.com");
+          expect(part).not.toMatch(/The Bridal Team|Kebson|Tricia/);
+        }
+        expect(e.text).not.toMatch(/\b(I|I'm|my|me)\b/);
+        expect(e.html.indexOf("<img")).toBeLessThan(e.html.indexOf("Unsubscribe"));
+      }
+    }
   });
 
   it("offers the website builder with its price, and keeps the campaign's promise about the last email", () => {
@@ -267,7 +279,7 @@ describe("postal address line", () => {
   it("puts a single 'Bridal Team,' in every email footer", () => {
     const v: VendorForEmail = { businessName: "Acme", category: null, city: null, published: true, orgId: "o1", email: "a@acme.com" };
     const l = { claimUrl: "https://x/c", unsubscribeUrl: "https://x/u" };
-    const s = { senderName: "K", mailingAddress: "Bridal Team, 1 Main St", offerPro: false };
+    const s = { contactEmail: "vendors@bridalteam.com", mailingAddress: "Bridal Team, 1 Main St", offerPro: false };
     for (const e of [firstEmail(v, l, s), followUpEmail(v, l, s), finalEmail(v, l, s)]) {
       expect(e.text).not.toContain("Bridal Team, Bridal Team");
       expect(e.html).not.toContain("Bridal Team, Bridal Team");
