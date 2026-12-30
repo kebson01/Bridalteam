@@ -5,7 +5,7 @@
  * that still changes daily.
  */
 
-const VERSION = "v3";
+const VERSION = "v4";
 const STATIC_CACHE = `bt-static-${VERSION}`;
 const PAGE_CACHE = `bt-pages-${VERSION}`;
 const OFFLINE_URL = "/offline";

@@ -83,12 +83,11 @@ export const metadata: Metadata = {
     "apple-mobile-web-app-capable": "yes",
   },
   icons: {
-    icon: [
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
-    ],
+    // The tab icon. app/favicon.ico has the same art at small sizes, and the
+    // install icons come from app/manifest.ts.
+    icon: [{ url: "/tab-icon-192.png", sizes: "192x192", type: "image/png" }],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
-    other: [{ rel: "mask-icon", url: "/mask-icon.svg", color: "#f25e00" }],
+    other: [{ rel: "mask-icon", url: "/mask-icon.svg", color: "#f36705" }],
   },
 };
 
