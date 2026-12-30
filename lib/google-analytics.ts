@@ -62,6 +62,8 @@ export type GaEvent =
   | { name: "invite_sent"; params: { invites: number } }
   /** Someone joined a wedding from an invite, and as what (bridesmaid, partner...). */
   | { name: "invite_joined"; params: { invite_role: string } }
+  /** A link or button on a public page (lib/site-click.ts). */
+  | { name: "site_click"; params: { click_text: string } }
   /** A couple set up their wedding. */
   | { name: "couple_joined"; params: Record<string, never> };
 

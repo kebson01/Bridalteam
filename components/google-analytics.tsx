@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { trackingDisabled } from "@/lib/events";
-import { GOOGLE_TAG_ID, TEAM_MEASUREMENT_ID, googleTagScriptUrl, isTagManagerId } from "@/lib/google-analytics";
+import { GOOGLE_TAG_ID, TEAM_MEASUREMENT_ID, gaEvent, googleTagScriptUrl, isTagManagerId } from "@/lib/google-analytics";
+import { clickLabel, isPublicPage } from "@/lib/site-click";
 
 /**
  * Google Analytics via the Google tag, alongside (not instead of) the
@@ -49,6 +50,17 @@ export default function GoogleAnalytics() {
     const ids = new Set([GOOGLE_TAG_ID, TEAM_MEASUREMENT_ID, ...loaded].filter((k) => k.startsWith("G-")));
     for (const id of ids) w[`ga-disable-${id}`] = off;
   }, [pathname, enabled]);
+
+  useEffect(() => {
+    if (!enabled || !pathname || !isPublicPage(pathname)) return;
+    const onClick = (e: MouseEvent) => {
+      const label = clickLabel(e.target);
+      if (label) gaEvent({ name: "site_click", params: { click_text: label } });
+    };
+    // Capture, so a handler that stops the click doesn't hide it.
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [enabled, pathname]);
 
   if (!GOOGLE_TAG_ID || !enabled) return null;
 
