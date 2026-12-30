@@ -279,11 +279,11 @@ export default function SiteHeader() {
           <Image
             src="/brand/logo.svg"
             alt="Bridal Team"
-            width={168}
-            height={46}
+            width={173}
+            height={44}
             priority
             unoptimized
-            className="h-9 w-auto"
+            className="h-10 w-auto"
           />
         </Link>
 

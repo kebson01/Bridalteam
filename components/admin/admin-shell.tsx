@@ -143,7 +143,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
                 <Icon name={menuOpen ? "close" : "menu"} className="size-5" />
               </button>
               <Link href="/admin" className="flex items-center gap-3" aria-label="Admin dashboard">
-                <Image src="/brand/logo.svg" alt="Bridal Team" width={168} height={46} unoptimized className="h-8 w-auto" />
+                <Image src="/brand/logo.svg" alt="Bridal Team" width={173} height={44} unoptimized className="h-8 w-auto" />
               </Link>
               <span className="hidden items-center gap-2 rounded-full border border-brand/25 bg-brand-wash px-3 py-1 text-xs font-semibold text-brand-text sm:inline-flex">
                 <span className="size-2 rounded-full bg-brand" />
@@ -215,7 +215,7 @@ function SignIn({ onSignedIn }: { onSignedIn: () => void }) {
   return (
     <div className="bg-stone-4/60 px-4 py-20 sm:px-5">
       <div className="mx-auto max-w-md rounded-3xl border border-stone-2 bg-white p-8 shadow-card">
-        <Image src="/brand/logo.svg" alt="Bridal Team" width={168} height={46} unoptimized className="h-9 w-auto" />
+        <Image src="/brand/logo.svg" alt="Bridal Team" width={173} height={44} unoptimized className="h-9 w-auto" />
         <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-brand-text">Platform administration</p>
         <h1 className="mt-1.5 font-display text-3xl font-medium text-ink">Admin sign-in</h1>
         <p className="mt-2 text-sm text-ink-soft/70">Enter the admin username and password to continue.</p>

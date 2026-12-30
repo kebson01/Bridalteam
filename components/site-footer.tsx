@@ -40,10 +40,10 @@ export default function SiteFooter() {
           <Image
             src="/brand/logo.svg"
             alt="Bridal Team"
-            width={180}
-            height={49}
+            width={173}
+            height={44}
             unoptimized
-            className="h-7 w-auto brightness-0 invert"
+            className="h-8 w-auto brightness-0 invert"
           />
           <div className="flex gap-2">
             {SOCIAL.map((s) => (
