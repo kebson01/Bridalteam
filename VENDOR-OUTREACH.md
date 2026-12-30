@@ -236,7 +236,10 @@ delete it for good with the SQL in the templates section above.
 The wording lives in `lib/outreach/templates.ts`. Same honesty rules as the
 hand-written templates: no promised bookings, an easy way out, and nothing
 after the final note. The emails say "we" and are signed by Bridal Team, with
-the logo, tagline, reply address and website, and never a person's name.
+the logo, tagline, reply address, website and social links, and never a person's
+name. The signature's two pictures are `public/brand/email-logo.png` and
+`public/brand/email-name-vendors.png`. Emails already sent load them from there,
+so don't delete or rename them.
 
 **The final note** (added 2026-11-21) goes only to vendors whose follow-up
 left room for it (`vendor_outreach.final_allowed`). The first 137 follow-ups,

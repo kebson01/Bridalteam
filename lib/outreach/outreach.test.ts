@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it, expect } from "vitest";
 import { createHash, createHmac } from "node:crypto";
 import { claimToken, tokenHash, verifyUnsubscribe, unsubscribeSignature, bearerMatches } from "./tokens";
@@ -92,12 +94,14 @@ describe("emails", () => {
     }
   });
 
-  it("is signed by the business: logo, tagline, email and website, and no person", () => {
+  it("is signed by the business: logo, tagline, email, website and social links, and no person", () => {
     for (const offerPro of [false, true]) {
       for (const e of [firstEmail, followUpEmail, finalEmail, websiteFollowUpEmail, websiteFinalEmail].map((t) => t(v, links, { ...settings, offerPro }))) {
-        expect(e.html.match(/<img/g)).toHaveLength(1);
+        expect(e.html.match(/<img/g)).toHaveLength(2);
         for (const part of [e.text, e.html]) {
-          expect(part).toContain("A fun, simple way to plan your wedding.");
+          expect(part).toContain("Helping Florida couples find wedding vendors like you.");
+          expect(part).toContain("https://www.instagram.com/bridalteam");
+          expect(part).toContain("https://www.facebook.com/bridalteam");
           expect(part).toContain("vendors@bridalteam.com");
           expect(part).not.toMatch(/The Bridal Team|Kebson|Tricia/);
         }
@@ -105,6 +109,12 @@ describe("emails", () => {
         expect(e.html.indexOf("<img")).toBeLessThan(e.html.indexOf("Unsubscribe"));
       }
     }
+  });
+
+  it("points the signature's pictures at files that ship with the site", () => {
+    const srcs = [...firstEmail(v, links, settings).html.matchAll(/<img src="https:\/\/bridalteam\.com([^"]+)"/g)].map((m) => m[1]);
+    expect(srcs).toHaveLength(2);
+    for (const src of srcs) expect(existsSync(join(process.cwd(), "public", src))).toBe(true);
   });
 
   it("offers the website builder with its price, and keeps the campaign's promise about the last email", () => {

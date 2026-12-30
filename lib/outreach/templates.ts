@@ -7,8 +7,8 @@ import { TIERS } from "@/lib/tiers";
  *
  * Written to VENDOR-OUTREACH.md's rules: honest about reach (no promised
  * bookings), short, one clear action, and an easy way out. Plain text is the
- * main part; the HTML part is the same words with links and one image, the
- * logo in the signature. No tracking pixels of our own (Resend's open tracking
+ * main part; the HTML part is the same words with links and two images, the
+ * logo and name in the signature. No tracking pixels of our own (Resend's open tracking
  * is a setting on the domain, off by default).
  *
  * The emails come from the business: "we", signed Bridal Team, and never a
@@ -97,35 +97,45 @@ function footer(v: VendorForEmail, l: EmailLinks, s: EmailSettings): { text: str
 
 function wrap(paragraphs: string[], foot: string): string {
   return (
-    `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#222;max-width:560px">` +
+    `<div style="font-family:'Trebuchet MS',Arial,sans-serif;font-size:15px;line-height:1.55;color:#222;max-width:560px">` +
     paragraphs.map((p) => `<p style="margin:0 0 14px">${p}</p>`).join("") +
     foot +
     `</div>`
   );
 }
 
-const link = (href: string, label: string) => `<a href="${esc(href)}" style="color:#d35400">${esc(label)}</a>`;
+const link = (href: string, label: string) => `<a href="${esc(href)}" style="color:#c35004">${esc(label)}</a>`;
 
-const SIGNATURE_TAGLINE = "A fun, simple way to plan your wedding.";
-const LOGO_URL = "https://bridalteam.com/icon-192.png";
+const SIGNATURE_TAGLINE = "Helping Florida couples find wedding vendors like you.";
+// Written out rather than built from SITE_URL: a picture has to load from the
+// live site even when an email is rendered somewhere else.
+const LOGO_URL = "https://bridalteam.com/brand/email-logo.png";
+/** The name and tagline drawn in Jost, the site's heading font, which email programs can't load. */
+const NAME_URL = "https://bridalteam.com/brand/email-name-vendors.png";
+const INSTAGRAM_URL = "https://www.instagram.com/bridalteam";
+const FACEBOOK_URL = "https://www.facebook.com/bridalteam";
 
-/** Logo on the left, then the business name, tagline, email and website. */
+/**
+ * The same signature as the vendors@ inbox: logo and orange line on the left,
+ * then the name and tagline, email, website and social links. The pictures'
+ * alt text is styled, so it still reads as a signature with images blocked.
+ */
 function signature(s: EmailSettings): { text: string; html: string } {
-  const serif = "font-family:Georgia,'Times New Roman',serif";
-  const sans = "font-family:Arial,Helvetica,sans-serif";
-  const a = "color:#c35004;text-decoration:underline";
+  const sans = "font-family:'Trebuchet MS',Arial,sans-serif";
+  const a = (href: string, label: string) =>
+    `<a href="${esc(href)}" style="color:#222222;text-decoration:none;border-bottom:1px solid #f36705">${esc(label)}</a>`;
   return {
-    text: `Bridal Team\n${SIGNATURE_TAGLINE}\n${s.contactEmail} | bridalteam.com`,
+    text:
+      `Bridal Team\n${SIGNATURE_TAGLINE}\n${s.contactEmail} | bridalteam.com\n` +
+      `Instagram: ${INSTAGRAM_URL}\nFacebook: ${FACEBOOK_URL}`,
     html:
-      `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0 0;border-top:1px solid #222222"><tr>` +
-      `<td valign="middle" style="padding:16px 16px 0 0"><img src="${LOGO_URL}" width="76" height="76" alt="Bridal Team" style="display:block;width:76px;height:76px;border:0"></td>` +
-      `<td valign="middle" style="padding:16px 0 0"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-left:2px solid #ff8c1c;padding:2px 0 2px 16px">` +
-      `<div style="${serif};font-size:20px;line-height:26px;font-weight:bold;color:#222222">Bridal Team</div>` +
-      `<div style="${serif};font-size:15px;line-height:22px;font-style:italic;color:#555555">${SIGNATURE_TAGLINE}</div>` +
-      `<div style="${sans};font-size:14px;line-height:20px;padding-top:6px;color:#555555">` +
-      `<a href="mailto:${esc(s.contactEmail)}" style="${a}">${esc(s.contactEmail)}</a> &nbsp;|&nbsp; ` +
-      `<a href="${esc(SITE_URL)}" style="${a}">bridalteam.com</a></div>` +
-      `</td></tr></table></td></tr></table>`,
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0 0;width:100%"><tr>` +
+      `<td width="91" valign="middle" style="width:91px;padding:0 14px 0 0"><img src="${LOGO_URL}" width="91" height="112" alt="" style="display:block;width:91px;height:112px;border:0"></td>` +
+      `<td valign="middle" style="${sans};font-size:14px;line-height:24px;color:#222222">` +
+      `<img src="${NAME_URL}" width="399" alt="Bridal Team. ${SIGNATURE_TAGLINE}" style="display:block;width:100%;max-width:399px;height:auto;margin:0 0 4px;border:0;${sans};font-size:16px;line-height:22px;color:#222222">` +
+      `<div>${a(`mailto:${s.contactEmail}`, s.contactEmail)} &nbsp;|&nbsp; ${a(SITE_URL, "bridalteam.com")}</div>` +
+      `<div>${a(INSTAGRAM_URL, "Instagram")} &nbsp;|&nbsp; ${a(FACEBOOK_URL, "Facebook")}</div>` +
+      `</td></tr></table>`,
   };
 }
 
