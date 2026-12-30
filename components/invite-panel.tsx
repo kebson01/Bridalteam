@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { gaEvent } from "@/lib/google-analytics";
 import { inviteByEmail, type InviteState } from "@/app/w/[id]/team/actions";
 
 const ROLES: [string, string][] = [
@@ -32,6 +33,10 @@ export default function InvitePanel({ weddingId }: { weddingId: string }) {
     emailed: false,
   });
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (state.link) gaEvent({ name: "invite_sent", params: { invites: 1 } });
+  }, [state]);
 
   return (
     <div className="rounded-2xl border border-stone-2 bg-white p-6 shadow-card">

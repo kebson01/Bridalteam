@@ -48,7 +48,12 @@ export type GaEvent =
   | { name: "generate_lead"; params: { lead_source: "vendor_inquiry"; vendor_category?: string } }
   // Homepage steps. Never add the wedding date here.
   | { name: "date_picked"; params: Record<string, never> }
-  | { name: "timeline_save"; params: Record<string, never> };
+  | { name: "timeline_save"; params: Record<string, never> }
+  | { name: "guest_cost"; params: Record<string, never> }
+  /** A couple made invites: how many, never to whom. */
+  | { name: "invite_sent"; params: { invites: number } }
+  /** Someone joined a wedding from an invite. */
+  | { name: "invite_joined"; params: Record<string, never> };
 
 /**
  * Sends a GA4 event if the Google tag is on the page. A no-op when it isn't:

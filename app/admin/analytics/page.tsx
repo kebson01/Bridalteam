@@ -5,6 +5,8 @@ import { useAdmin } from "@/components/admin/admin-shell";
 import { Badge, Card, Empty, Icon, Kpi, Notice, PageHeader, PillSelect, btn, table } from "@/components/admin/ui";
 import { count, duration, pageLabel, pct, shortDay } from "@/lib/analytics-format";
 import type { HomeStats } from "@/lib/home-stats";
+import type { WeekRow, WeeklyReport } from "@/lib/weekly-report";
+import { INVITE_ROLE_LABELS } from "@/lib/invite-roles";
 import type { MarketplaceStats } from "@/lib/marketplace-stats";
 import { excludeAdminBrowserByDefault, setTrackingDisabled, trackingDisabled } from "@/lib/events";
 
@@ -44,6 +46,7 @@ type Summary = {
   vendors: { profile_views: number; website_clicks: number; top: { name: string; org_id: string; views: number; clicks: number }[] };
   marketplace?: MarketplaceStats | null;
   home?: HomeStats | null;
+  weekly?: WeeklyReport | null;
 };
 
 const RANGES: [number, string][] = [
@@ -156,6 +159,8 @@ export default function AdminAnalyticsPage() {
               ; page views go back further. {scope === "public" ? "Signed-in app pages (dashboard, wedding workspace, vendor tools) are left out." : "Includes signed-in app pages."}
             </p>
           </div>
+
+          <WeekByWeek report={data.weekly ?? null} />
 
           <HomePageSteps stats={data.home ?? null} />
 
@@ -319,6 +324,108 @@ export default function AdminAnalyticsPage() {
         )}
       </div>
     </div>
+  );
+}
+
+type WeekCols = readonly (readonly [label: string, key: Exclude<keyof WeekRow, "week">])[];
+
+const VISIT_COLS: WeekCols = [
+  ["All visits", "visits"],
+  ["Home page", "home_visits"],
+  ["Picked a date", "picked"],
+  ["Tapped save", "saved"],
+  ["Used guest slider", "guest_cost"],
+];
+const COUPLE_COLS: WeekCols = [
+  ["New couples", "couples"],
+  ["Invited someone", "couples_inviting"],
+  ["Came back", "came_back"],
+  ["Invites sent", "invites_sent"],
+  ["Invites joined", "invites_joined"],
+];
+/** The home page counts began partway through this week, so earlier weeks show a dash, not a zero. */
+const FIRST_COUNTED_WEEK = "2026-12-28";
+const COUNTED_LATER = new Set<string>(["home_visits", "picked", "saved", "guest_cost"]);
+
+function WeekTable({ weeks, cols }: { weeks: WeekRow[]; cols: WeekCols }) {
+  return (
+    <div className={table.wrap}>
+      <table className="w-full min-w-[620px] border-collapse text-left">
+        <thead>
+          <tr className={table.headRow}>
+            <th className={th}>Week of</th>
+            {cols.map(([label]) => (
+              <th key={label} className={`${th} text-right`}>
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className={table.body}>
+          {weeks.map((w) => (
+            <tr key={w.week} className={table.row}>
+              <td className={`${td} whitespace-nowrap`}>{shortDay(w.week)}</td>
+              {cols.map(([label, key]) => (
+                <td key={label} className={num}>
+                  {COUNTED_LATER.has(key) && w.week < FIRST_COUNTED_WEEK ? "–" : count(w[key])}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** The trend, one row a week, newest first (public.weekly_report). */
+function WeekByWeek({ report }: { report: WeeklyReport | null }) {
+  if (!report) return <Notice tone="error">Couldn&rsquo;t load the week by week numbers.</Notice>;
+  const roleName = (role: string) => INVITE_ROLE_LABELS.find(([value]) => value === role)?.[1] ?? role;
+  return (
+    <Card>
+      <Heading
+        title="Week by week"
+        note="Weeks run Monday to Sunday, newest first, and the top week isn't finished yet. A visit counts once, however many times someone taps. A dash means the count hadn't started. Invited someone and Came back are about the couples who joined that week. Came back means they used the site a day or more after setting up."
+      />
+      <WeekTable weeks={report.weeks} cols={VISIT_COLS} />
+
+      <h3 className="mt-6 font-display text-base font-medium text-ink">Couples and invites</h3>
+      <WeekTable weeks={report.weeks} cols={COUPLE_COLS} />
+
+      <h3 className="mt-6 font-display text-base font-medium text-ink">Which sources send people who pick a date</h3>
+      {report.sources.length === 0 ? (
+        <NothingYet />
+      ) : (
+        <div className={`${table.wrap} mt-2`}>
+          <table className={tight}>
+            <thead>
+              <tr className={table.headRow}>
+                <th className={th}>Source</th>
+                <th className={`${th} text-right`}>Visits</th>
+                <th className={`${th} text-right`}>Picked a date</th>
+                <th className={`${th} text-right`}>Signups</th>
+              </tr>
+            </thead>
+            <tbody className={table.body}>
+              {report.sources.map((s) => (
+                <tr key={s.source} className={table.row}>
+                  <td className={`${td} break-all`}>{s.source}</td>
+                  <td className={num}>{count(s.visits)}</td>
+                  <td className={num}>{count(s.picked)}</td>
+                  <td className={num}>{count(s.signups)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {report.joined_roles.length > 0 && (
+        <p className="mt-4 text-sm text-ink-soft">
+          Who joined from an invite: {report.joined_roles.map((r) => `${roleName(r.role)} (${r.count})`).join(", ")}
+        </p>
+      )}
+    </Card>
   );
 }
 

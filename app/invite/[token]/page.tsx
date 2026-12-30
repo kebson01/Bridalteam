@@ -57,5 +57,6 @@ export default async function InvitePage({
     );
   }
 
-  redirect(`/w/${weddingId}`);
+  // ?joined=1 lets the page tell Google Analytics once (components/invite-joined.tsx).
+  redirect(`/w/${weddingId}?joined=1`);
 }

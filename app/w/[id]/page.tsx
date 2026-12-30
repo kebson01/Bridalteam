@@ -9,6 +9,7 @@ import { TEMPLATE_TASK_COUNT } from "@/lib/plan-template";
 import { listGroups, listMyEvents } from "@/app/community/actions";
 import { seedExpertPlan, toggleTask } from "./actions";
 import GeneratePlanButton from "@/components/generate-plan-button";
+import InviteJoined from "@/components/invite-joined";
 import WeddingNav from "@/components/wedding-nav";
 import WeddingTools, { type ToolStats } from "@/components/wedding-tools";
 import { enabledTools } from "@/lib/wedding-tools";
@@ -253,6 +254,7 @@ export default async function WeddingOverviewPage({
   return (
     <div className="bg-stone-4/40">
       {/* Header band */}
+      <InviteJoined />
       <div className="border-b border-stone-2 bg-white">
         <div className="mx-auto max-w-6xl px-5 py-8">
           {showAllWeddings && (

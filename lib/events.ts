@@ -36,6 +36,8 @@ export const EVENT_NAMES = [
   "date_guessed",
   /** Homepage: "Save your timeline" tapped. */
   "timeline_save",
+  /** Homepage: someone moved the guest cost slider. */
+  "guest_cost",
 ] as const;
 
 export type EventName = (typeof EVENT_NAMES)[number];

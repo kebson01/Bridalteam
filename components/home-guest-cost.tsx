@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { track } from "@/lib/events";
+import { gaEvent } from "@/lib/google-analytics";
 import { CATERING_PER_GUEST } from "@/lib/home-start";
 
 /** The guest slider: what the food alone costs for a guest list this size. */
 export default function HomeGuestCost() {
   const id = useId();
   const [guests, setGuests] = useState(75);
+  const counted = useRef(false);
   return (
     <>
       <div className="mt-6 max-w-[460px]">
@@ -24,7 +27,13 @@ export default function HomeGuestCost() {
           max={250}
           step={5}
           value={guests}
-          onChange={(e) => setGuests(Number(e.target.value))}
+          onChange={(e) => {
+            setGuests(Number(e.target.value));
+            if (counted.current) return;
+            counted.current = true;
+            track("guest_cost", "/");
+            gaEvent({ name: "guest_cost", params: {} });
+          }}
           className="guest-range mt-1 h-9 w-full cursor-pointer"
         />
       </div>

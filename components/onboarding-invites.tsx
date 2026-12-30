@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { gaEvent } from "@/lib/google-analytics";
 import Link from "next/link";
 import { inviteTeam } from "@/app/onboarding/invite/actions";
 import { EMPTY_INVITE_TEAM_STATE, type InviteTeamState } from "@/lib/invite-team-state";
@@ -50,6 +51,11 @@ export default function OnboardingInvites({
 
   const created = state.outcomes.filter((o) => o.ok);
   const failed = state.outcomes.filter((o) => !o.ok);
+
+  useEffect(() => {
+    const invites = state.outcomes.filter((o) => o.ok && !o.resent).length;
+    if (invites > 0) gaEvent({ name: "invite_sent", params: { invites } });
+  }, [state]);
 
   // Show the links rather than bouncing them onward: the links ARE the
   // deliverable here, so this screen is the point of the step, not a receipt.
