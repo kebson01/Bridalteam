@@ -74,7 +74,7 @@ export function PlannerHeader() {
         ✦ Your AI planning team<span className="hidden sm:inline"> · Guidance any time</span>
       </span>
       <h1 className="mt-4 text-4xl font-medium leading-tight text-ink sm:text-5xl">
-        AI Wedding <span className="text-brand-text">Planner</span>
+        AI Wedding <span className="text-brand">Planner</span>
       </h1>
       <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-ink-soft/80">
         Ask anything about your big day and get real, tailored guidance in seconds: timelines, budgets, checklists and

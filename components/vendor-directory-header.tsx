@@ -8,7 +8,7 @@ export default function VendorDirectoryHeader({ count }: { count: number }) {
         </span>
       )}
       <h1 className="mt-4 text-4xl font-medium leading-tight text-ink sm:text-5xl">
-        Find your <span className="text-brand-text">dream wedding</span> team
+        Find your <span className="text-brand">dream wedding</span> team
       </h1>
       <p className="mt-3 text-[15px] leading-relaxed text-ink-soft/80">
         Browse venues, photographers, florists, DJs and more across Florida. See their work and packages, save your

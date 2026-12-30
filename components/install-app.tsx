@@ -181,7 +181,7 @@ export default function InstallApp() {
           <button
             type="button"
             onClick={install}
-            className="mt-3 w-full rounded-full bg-[#f25e00] px-4 py-2.5 text-center font-medium text-white transition-colors hover:bg-[#d95400] active:bg-[#c44c00]"
+            className="mt-3 w-full rounded-full bg-[#f36705] px-4 py-2.5 text-center font-medium text-white transition-colors hover:bg-[#d95400] active:bg-[#c44c00]"
           >
             Install app
           </button>

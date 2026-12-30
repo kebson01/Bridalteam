@@ -86,7 +86,7 @@ export default function ConnectYourAiPage() {
             ✦ Works with ChatGPT &amp; Claude
           </span>
           <h1 className="mt-4 text-4xl font-medium leading-tight text-ink sm:text-5xl">
-            Plan with the AI <span className="text-brand-text">you already use</span>
+            Plan with the AI <span className="text-brand">you already use</span>
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-ink-soft/80">
             Connect your favorite assistant to your Bridal Team wedding. Ask in your own words, and it updates your

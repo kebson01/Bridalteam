@@ -53,7 +53,7 @@ export function HomeHero({ vendorCount, showVendors }: { vendorCount: number; sh
           <h1 className="mt-5 text-4xl font-medium leading-[1.1] text-ink sm:text-6xl">
             Fun, simple
             <br />
-            <span className="text-brand-text">wedding planning.</span>
+            <span className="text-brand">wedding planning.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-[16px] leading-relaxed text-ink-soft/80 lg:mx-0">
             Organize details. Find ideas. Collaborate with your team. All in one place, now guided by AI every step of
@@ -197,7 +197,7 @@ export function WholeTeam() {
         <h2 className="mt-2 text-3xl font-medium leading-tight text-ink sm:text-4xl">
           One place. A whole team.
           <br />
-          <span className="text-brand-text">Everything you need to plan.</span>
+          <span className="text-brand">Everything you need to plan.</span>
         </h2>
       </div>
       <ul className="mt-8 grid gap-5 sm:grid-cols-2">
@@ -270,7 +270,7 @@ export function RealWeddings({ pool = [] }: { pool?: Moment[] }) {
         <div>
           <Eyebrow>Wedding moments</Eyebrow>
           <h2 className="mt-2 text-3xl font-medium leading-tight text-ink sm:text-4xl">
-            Moments worth <span className="text-brand-text">planning for</span>
+            Moments worth <span className="text-brand">planning for</span>
           </h2>
           <p className="mt-2 max-w-xl text-sm text-ink-soft/75">
             Real moments from the St. Charles and Paul weddings, shared by the couples, alongside ideas from our Inspiration feed.

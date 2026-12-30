@@ -21,7 +21,7 @@ export default function AIPlanner() {
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-brand" /> Live AI assistant
           </span>
           <h2 className="mt-4 text-3xl font-medium leading-tight text-ink sm:text-4xl">
-            Meet your 24/7 <span className="text-brand-text">planning team</span>
+            Meet your 24/7 <span className="text-brand">planning team</span>
           </h2>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-soft/80">
             Ask anything about your wedding and get real, tailored guidance in seconds: timelines, budgets, checklists

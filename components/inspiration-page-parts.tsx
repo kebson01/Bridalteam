@@ -9,7 +9,7 @@ export function InspirationHeader({ count }: { count: number }) {
         ✦ Ideas &amp; inspiration
       </span>
       <h1 className="mt-4 text-4xl font-medium leading-tight text-ink sm:text-5xl">
-        Find looks you&apos;ll <span className="text-brand-text">love</span>
+        Find looks you&apos;ll <span className="text-brand">love</span>
       </h1>
       <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-ink-soft/80">
         Filter by theme and color, tap any look to see it up close, and save your favorites to your wedding.

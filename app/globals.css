@@ -9,34 +9,35 @@
   --color-ink-deep: #010101;
   --color-ink-soft: #303030;
 
-  --color-brand: #ff8c1c;       /* $siteOrange  */
-  --color-brand-bright: #ff9000;/* $siteOrange4 */
-  --color-brand-amber: #f5ad00; /* $siteOrange5 */
-  --color-brand-dark: #f36705;  /* $siteDarkOrange1 */
-  --color-brand-deep: #ec5400;  /* $siteDarkOrange2 */
+  /*
+    One orange, from the December 2026 brand guide. The older names stay so
+    existing classes keep working; they are all the same color now.
+  */
+  --color-brand: #f36705;
+  --color-brand-bright: #f36705;
+  --color-brand-amber: #f36705;
+  --color-brand-dark: #f36705;
+  --color-brand-deep: #f36705;
 
   /*
-    Brand orange as TEXT on a light ground.
+    Brand orange as SMALL text on a light ground.
 
-    The palette above is tuned for fills — buttons, gradients, badges — where
-    contrast is measured against white type sitting on the orange. Used the other
-    way round, as orange type on white, $siteDarkOrange1 reaches only 3.11:1,
-    under the 4.5:1 WCAG AA minimum for text below 24px. This is the same hue
-    darkened until it clears that bar (4.7:1), so links and eyebrow labels stay
-    recognisably Bridal Team orange without failing contrast.
+    The brand orange on white is 3.1:1: enough for text of 24px and up
+    (WCAG AA asks 3:1), too little below that (4.5:1). This is the same hue
+    darkened until it clears that bar (4.7:1), for links and eyebrow labels.
 
-    Rule of thumb: brand as text -> --color-brand-text; brand behind white
-    text -> --color-brand-btn / --color-brand-btn-dark; brand as decoration
-    with no text on it -> --color-brand / --color-brand-dark.
+    Rule of thumb: headlines of 24px and up -> --color-brand; smaller text
+    -> --color-brand-text; behind white text -> --color-brand-btn.
   */
   --color-brand-text: #c35004;
 
   /*
-    Behind white text: buttons, badges, selected chips. White on --color-brand
-    is 2.3:1 and on --color-brand-dark 3.1:1; on these it is 4.6:1 and 5.4:1.
+    Behind white text: buttons, badges, selected chips. The owner chose the
+    brand orange here over a darker one (white on it is 3.1:1, so keep button
+    text bold and never smaller than it is now).
   */
-  --color-brand-btn: #c65104;
-  --color-brand-btn-dark: #b34a04;
+  --color-brand-btn: #f36705;
+  --color-brand-btn-dark: #f36705;
 
   /*
     The flat cream behind small callouts (the planner's sign-up nudge and

@@ -92,7 +92,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f25e00",
+  themeColor: "#f36705",
   // Installed apps should fill the display, including behind the notch.
   viewportFit: "cover",
 };

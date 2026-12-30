@@ -46,7 +46,7 @@ export default function AboutPage() {
             ["AI", "At the core"],
           ].map(([stat, label]) => (
             <div key={label} className="rounded-2xl border border-stone-2 bg-white p-6 text-center shadow-card">
-              <div className="text-2xl font-semibold text-brand-text">{stat}</div>
+              <div className="text-2xl font-semibold text-brand">{stat}</div>
               <div className="mt-1 text-sm uppercase tracking-wider text-ink-soft/70">{label}</div>
             </div>
           ))}
