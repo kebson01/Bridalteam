@@ -57,6 +57,13 @@ export default async function InvitePage({
     );
   }
 
-  // ?joined=1 lets the page tell Google Analytics once (components/invite-joined.tsx).
-  redirect(`/w/${weddingId}?joined=1`);
+  const { data: me } = await supabase
+    .from("wedding_members")
+    .select("role")
+    .eq("wedding_id", weddingId)
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  // ?joined lets the page tell Google Analytics once (components/arrival-counts.tsx).
+  redirect(`/w/${weddingId}?joined=${encodeURIComponent(me?.role ?? "other")}`);
 }

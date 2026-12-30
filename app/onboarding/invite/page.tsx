@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import PageHero from "@/components/page-hero";
+import ArrivalCounts from "@/components/arrival-counts";
 import OnboardingInvites from "@/components/onboarding-invites";
 import { supabaseServer } from "@/lib/supabase/server";
 
@@ -57,6 +58,7 @@ export default async function OnboardingInvitePage() {
         }
       />
       <section className="mx-auto max-w-xl px-5 py-12">
+        <ArrivalCounts />
         <OnboardingInvites weddingId={wedding.id} skipHref={`/w/${wedding.id}`} />
         <p className="mt-6 text-center text-xs leading-relaxed text-ink-soft/70">
           We&rsquo;ll give you a join link for each person to send however you

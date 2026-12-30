@@ -146,6 +146,6 @@ export async function createWorkspace(
   //
   // Planner companies have no wedding yet, so there is nobody to invite; they
   // keep going to their dashboard.
-  if (result?.wedding_id) redirect("/onboarding/invite");
+  if (result?.wedding_id) redirect("/onboarding/invite?new=1");
   redirect("/dashboard");
 }
