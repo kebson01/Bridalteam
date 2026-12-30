@@ -30,6 +30,12 @@ export const EVENT_NAMES = [
   "claim_open",
   /** A directory search found nobody. `path` ends in what was searched (emptySearchPath). */
   "search_empty",
+  /** Homepage: someone picked a wedding date. Never carries the date itself. */
+  "date_picked",
+  /** Homepage: "See what's first" tapped with no date, so the page guessed one. */
+  "date_guessed",
+  /** Homepage: "Save your timeline" tapped. */
+  "timeline_save",
 ] as const;
 
 export type EventName = (typeof EVENT_NAMES)[number];

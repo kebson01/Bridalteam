@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useAdmin } from "@/components/admin/admin-shell";
 import { Badge, Card, Empty, Icon, Kpi, Notice, PageHeader, PillSelect, btn, table } from "@/components/admin/ui";
 import { count, duration, pageLabel, pct, shortDay } from "@/lib/analytics-format";
+import type { HomeStats } from "@/lib/home-stats";
 import type { MarketplaceStats } from "@/lib/marketplace-stats";
 import { excludeAdminBrowserByDefault, setTrackingDisabled, trackingDisabled } from "@/lib/events";
 
@@ -42,6 +43,7 @@ type Summary = {
   sources: { source: string; visits: number; share: number; signups: number }[];
   vendors: { profile_views: number; website_clicks: number; top: { name: string; org_id: string; views: number; clicks: number }[] };
   marketplace?: MarketplaceStats | null;
+  home?: HomeStats | null;
 };
 
 const RANGES: [number, string][] = [
@@ -154,6 +156,8 @@ export default function AdminAnalyticsPage() {
               ; page views go back further. {scope === "public" ? "Signed-in app pages (dashboard, wedding workspace, vendor tools) are left out." : "Includes signed-in app pages."}
             </p>
           </div>
+
+          <HomePageSteps stats={data.home ?? null} />
 
           <Marketplace stats={data.marketplace ?? null} />
 
@@ -315,6 +319,33 @@ export default function AdminAnalyticsPage() {
         )}
       </div>
     </div>
+  );
+}
+
+/** What people do on the homepage (lib/home-stats.ts). */
+function HomePageSteps({ stats }: { stats: HomeStats | null }) {
+  if (!stats) return <Notice tone="error">Couldn&rsquo;t load the home page numbers.</Notice>;
+  const share = (n: number, of: number) => (of > 0 ? `${Math.round((n / of) * 100)}%` : "0%");
+  const sawTimeline = stats.picked + stats.guessed;
+  return (
+    <Card>
+      <Heading title="Home page" note="What people do on the home page. Counted once per visit, starting December 30, 2026." />
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        <Kpi label="Visited the home page" value={count(stats.visits)} icon="globe" />
+        <Kpi
+          label="Picked a date"
+          value={count(stats.picked)}
+          sub={`${share(stats.picked, stats.visits)} of visits · ${count(stats.guessed)} more looked without a date`}
+          icon="heart"
+        />
+        <Kpi
+          label="Tapped Save your timeline"
+          value={count(stats.saved)}
+          sub={`${share(stats.saved, sawTimeline)} of people who saw a timeline`}
+          icon="check"
+        />
+      </div>
+    </Card>
   );
 }
 

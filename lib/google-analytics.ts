@@ -45,7 +45,10 @@ export const GA_CONNECT_HOSTS = [
  */
 export type GaEvent =
   | { name: "sign_up"; params: { method: "email" } }
-  | { name: "generate_lead"; params: { lead_source: "vendor_inquiry"; vendor_category?: string } };
+  | { name: "generate_lead"; params: { lead_source: "vendor_inquiry"; vendor_category?: string } }
+  // Homepage steps. Never add the wedding date here.
+  | { name: "date_picked"; params: Record<string, never> }
+  | { name: "timeline_save"; params: Record<string, never> };
 
 /**
  * Sends a GA4 event if the Google tag is on the page. A no-op when it isn't:

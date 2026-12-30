@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { adminGuard } from "@/lib/admin-auth";
+import { homeStats } from "@/lib/home-stats";
 import { marketplaceStats } from "@/lib/marketplace-stats";
 
 export const runtime = "nodejs";
@@ -24,13 +25,14 @@ export async function GET(req: Request) {
   const days = DAYS.includes(requested) ? requested : 30;
   const scope = params.get("scope") === "all" ? "all" : "public";
 
-  const [{ data, error }, marketplace] = await Promise.all([
+  const [{ data, error }, marketplace, home] = await Promise.all([
     admin.rpc("analytics_summary", { p_days: days, p_scope: scope, p_tz: "America/New_York" }),
     marketplaceStats(admin, days),
+    homeStats(admin, days),
   ]);
   if (error) {
     console.error("analytics_summary failed:", error.code, error.message);
     return NextResponse.json({ error: "Couldn't load analytics." }, { status: 500 });
   }
-  return NextResponse.json({ ...data, marketplace }, { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ ...data, marketplace, home }, { headers: { "Cache-Control": "no-store" } });
 }

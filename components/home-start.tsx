@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { track } from "@/lib/events";
+import { gaEvent } from "@/lib/google-analytics";
 import { homeTimeline, localToday, longDate, usableWeddingDate, yearFrom } from "@/lib/home-start";
 
 /** White on the brand orange passes contrast only as large text, so this stays 19px bold. */
@@ -18,6 +20,7 @@ export default function HomeStart() {
   const [asked, setAsked] = useState(0);
   const [problem, setProblem] = useState(false);
   const timeline = useRef<HTMLElement>(null);
+  const counted = useRef(false);
 
   useEffect(() => setToday(localToday()), []);
 
@@ -38,7 +41,10 @@ export default function HomeStart() {
       return;
     }
     setProblem(false);
-    if (!date) setDate(yearFrom(now));
+    if (!date) {
+      setDate(yearFrom(now));
+      track("date_guessed", "/");
+    }
     setAsked((n) => n + 1);
   }
 
@@ -71,6 +77,11 @@ export default function HomeStart() {
                 onChange={(e) => {
                   setDate(e.target.value);
                   setProblem(false);
+                  if (!counted.current && usableWeddingDate(e.target.value, today || localToday())) {
+                    counted.current = true;
+                    track("date_picked", "/");
+                    gaEvent({ name: "date_picked", params: {} });
+                  }
                 }}
                 aria-invalid={problem || undefined}
                 aria-describedby={`${id}-note`}
@@ -149,6 +160,10 @@ export default function HomeStart() {
           <div className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center gap-x-7 gap-y-3 px-5">
             <Link
               href={`/auth/signup?next=${encodeURIComponent(`/onboarding?date=${date}`)}`}
+              onClick={() => {
+                track("timeline_save", "/");
+                gaEvent({ name: "timeline_save", params: {} });
+              }}
               className={MAIN_BUTTON}
             >
               Save your timeline
