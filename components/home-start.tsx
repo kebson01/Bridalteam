@@ -108,6 +108,7 @@ export default function HomeStart() {
               src="/media/home/friends-phone.webp"
               alt="Three friends laugh at something on a phone"
               fill
+              loading="eager"
               sizes="(max-width: 1024px) 42vw, 260px"
               className="object-cover object-[50%_25%]"
             />
