@@ -190,7 +190,7 @@ ${action}
             <td class="bt-pad" align="center" style="padding:34px 48px 30px 48px;">
               <span style="font-family:${FONT_DISPLAY};font-size:20px;font-weight:600;letter-spacing:0.5px;color:#ffffff;">Bridal Team</span>
               <p style="margin:12px auto 0 auto;max-width:360px;font-family:${FONT_BODY};font-size:13px;line-height:1.6;color:rgba(255,255,255,0.6);">
-                Fun, simple wedding planning, powered by AI.
+                Pick a date, set a budget and share the plan with the people helping you.
                 Organize details, find ideas, and collaborate with your team.
               </p>
 

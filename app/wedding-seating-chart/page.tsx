@@ -62,7 +62,7 @@ const FAQS = [
   },
   {
     q: "Is it free?",
-    a: "Yes. Bridal Team is free for couples, with no card required. Seating comes with the guest list, RSVPs, budget, wedding website and AI planner.",
+    a: "Yes. Bridal Team is free for couples, with no card required. Seating comes with the guest list, RSVPs, budget and wedding website.",
   },
 ];
 

@@ -15,6 +15,6 @@ describe("/connect-your-ai", () => {
 
   it("tells couples how to disconnect, where the app actually puts it", () => {
     render(<ConnectYourAiPage />);
-    expect(screen.getByText(/Website, then Design, then Your own AI/)).toBeInTheDocument();
+    expect(screen.getByText(/Website, then Design, then Your own assistant/)).toBeInTheDocument();
   });
 });

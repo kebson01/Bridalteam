@@ -66,7 +66,7 @@ describe("SiteBuilder", () => {
 
   it("adds a suggestion to the AI brief", async () => {
     render(<SiteBuilder {...props()} />);
-    await userEvent.click(screen.getByRole("tab", { name: /Bridal Team AI/ }));
+    await userEvent.click(screen.getByRole("tab", { name: /Describe it/ }));
     const brief = screen.getByLabelText("Describe the site you want");
     await userEvent.type(brief, "Sage and cream");
     await userEvent.click(screen.getByRole("button", { name: "Add an FAQ section" }));
@@ -97,9 +97,9 @@ describe("SiteBuilder", () => {
     expect(setWeddingWebsite).not.toHaveBeenCalled();
   });
 
-  it("leads 'Your own AI' with sign-in and keeps keys as an option", async () => {
+  it("leads 'Your own assistant' with sign-in and keeps keys as an option", async () => {
     render(<SiteBuilder {...props()} />);
-    await userEvent.click(screen.getByRole("tab", { name: /Your own AI/ }));
+    await userEvent.click(screen.getByRole("tab", { name: /Your own assistant/ }));
     expect(screen.getByText("Connect ChatGPT or Claude by signing in")).toBeInTheDocument();
     expect(screen.getByText("https://bridalteam.com/api/mcp/site")).toBeInTheDocument();
     expect(screen.getByText("Or connect with a key (website only)")).toBeInTheDocument();

@@ -51,7 +51,7 @@ export async function handleBizPost(req: Request, key: string | null): Promise<R
 
   if (!key || !BIZ_KEY_PATTERN.test(key)) {
     return json(
-      rpcError(null, JSONRPC_ERRORS.invalidRequest, "A Bridal Team website key is required. Create one in your vendor account under Website → Your own AI."),
+      rpcError(null, JSONRPC_ERRORS.invalidRequest, "A Bridal Team website key is required. Create one in your vendor account under Website → Your own assistant."),
       401,
       { "WWW-Authenticate": 'Bearer realm="bridalteam-biz"' },
     );

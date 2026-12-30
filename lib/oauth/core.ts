@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
  * ── The design in one paragraph ─────────────────────────────────────────────
  * The access token IS a site key. When the couple approves on /oauth/authorize
  * (signed in, choosing their wedding), we call create_site_key() as them —
- * the same RPC as the "Your own AI" button, with the same can_edit_wedding()
+ * the same RPC as the "Your own assistant" button, with the same can_edit_wedding()
  * check — and hand that key to the assistant through the standard
  * authorization-code + PKCE flow. So nothing about the MCP server, its
  * permissions or revocation changes: the connection shows up in the Website

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import PlannerChat from "@/components/planner-chat";
 import PlannerFeatures, { PlannerHeader } from "@/components/planner-features";
 import PlannerWeddingCard, { type PlannerWedding } from "@/components/planner-wedding-card";
@@ -7,20 +6,20 @@ import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
   path: "/planner",
-  title: "AI Wedding Planner",
+  title: "Ask a Wedding Planning Question",
   description:
-    "Chat with your AI planning assistant for timelines, budgets, checklists and vendor ideas tailored to your wedding.",
+    "Not sure what to book first, what it could cost or when to do it? Ask, and get an answer right away. Free to try.",
 });
 
 // Reads the visitor's session to show their wedding above the chat.
 export const dynamic = "force-dynamic";
 
 const PROMPTS = [
-  "Build a checklist for the next 3 months",
-  "Estimate a budget for 150 guests in Miami",
-  "What should I book first?",
-  "Ideas for a modern minimalist wedding",
-  "Help me write a day-of schedule",
+  "What should we do in the next 3 months?",
+  "What could 150 guests cost in Miami?",
+  "What should we book first?",
+  "What goes with a modern, simple wedding?",
+  "What should the schedule for the day look like?",
 ];
 
 /**
@@ -70,12 +69,6 @@ export default async function PlannerPage({ searchParams }: { searchParams: Prom
         <div className="mt-6">
           <PlannerChat quickPrompts={PROMPTS} heightClass="h-[32rem]" />
         </div>
-        <p className="mt-4 text-center text-sm text-ink-soft/75">
-          Rather use ChatGPT or Claude?{" "}
-          <Link href="/connect-your-ai" className="font-semibold text-brand-text hover:text-brand-deep">
-            Connect your own AI to your wedding →
-          </Link>
-        </p>
       </section>
       <PlannerFeatures />
     </>

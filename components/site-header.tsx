@@ -27,7 +27,7 @@ import NotificationsBell from "@/components/notifications-bell";
  */
 const NAV = [
   ...(SHOW_COMMUNITY ? [{ label: "Community", href: "/community" }] : []),
-  { label: "AI Planner", href: "/planner" },
+  { label: "Ask a Question", href: "/planner" },
   { label: "Inspiration", href: "/inspiration" },
   { label: "Real Weddings", href: "/real-weddings" },
   ...(SHOW_VENDOR_DIRECTORY ? [{ label: "Find Vendors", href: "/vendors" }] : []),

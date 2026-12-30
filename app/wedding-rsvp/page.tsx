@@ -46,7 +46,7 @@ const STEPS: Array<[string, string]> = [
 const FAQS = [
   {
     q: "Is it really free?",
-    a: "Yes. Bridal Team is free for couples, with no card required. The guest list and RSVPs come with the AI planner, budget, wedding website and the rest of the planning tools.",
+    a: "Yes. Bridal Team is free for couples, with no card required. The guest list and RSVPs come with the budget, wedding website and the rest of the planning tools.",
   },
   {
     q: "Do guests need an account to RSVP?",

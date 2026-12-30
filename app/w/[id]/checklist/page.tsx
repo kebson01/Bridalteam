@@ -167,7 +167,7 @@ export default async function WeddingPage({
                   weddingId={id}
                   className="w-full rounded-full bg-white px-7 py-3 text-sm font-semibold text-brand-text transition-transform hover:-translate-y-0.5 disabled:opacity-70 sm:w-auto"
                 >
-                  ✨ Build my plan with AI
+                  Build the plan
                 </GeneratePlanButton>
                 <form action={seedExpertPlan}>
                   <input type="hidden" name="wedding_id" value={id} />
@@ -192,7 +192,7 @@ export default async function WeddingPage({
                 href="/planner"
                 className="text-sm font-semibold text-brand-text hover:text-brand-deep"
               >
-                ✨ Ask AI for help
+                Ask a question
               </Link>
               {allTasks.length > 0 && (
                 <span className="text-sm text-ink-soft/70">{allTasks.length - done} left</span>

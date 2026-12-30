@@ -32,17 +32,17 @@ export function MoodBoardPromo() {
           <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
         </svg>
       </span>
-      <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">AI wedding planner</p>
+      <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">Got a question?</p>
       <h2 className="mx-auto mt-2 max-w-lg text-2xl font-medium leading-snug sm:text-3xl">Want a mood board for your day?</h2>
       <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-white/85">
-        Save the looks you love, then tell the AI planner your vibe. It pulls them into a board with a matching
-        palette and vendor ideas.
+        Save the looks you love, then tell us your vibe. You&rsquo;ll get a board with matching colors
+        and vendor ideas.
       </p>
       <Link
         href="/planner"
         className="mt-6 inline-flex rounded-full bg-white px-7 py-3 text-sm font-semibold text-brand-text shadow transition-transform hover:-translate-y-0.5"
       >
-        ✦ Generate my ideas
+        Get some ideas
       </Link>
       <p className="mt-3 text-xs text-white/70">Free to try</p>
     </div>

@@ -7,8 +7,7 @@ import InstallAppLink from "@/components/install-app-link";
 // One flat, wrapping row of links — no more three-column tower.
 const LINKS = [
   { label: "How it works", href: "/#how" },
-  { label: "AI Planner", href: "/planner" },
-  { label: "Use ChatGPT or Claude", href: "/connect-your-ai" },
+  { label: "Ask a Question", href: "/planner" },
   { label: "Wedding Website", href: "/wedding-website" },
   { label: "Budget Calculator", href: "/wedding-budget-calculator" },
   { label: "Guest List & RSVP", href: "/wedding-rsvp" },

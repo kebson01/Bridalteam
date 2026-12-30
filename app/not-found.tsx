@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 const SUGGESTIONS = [
   {
     href: "/planner",
-    label: "AI planner",
-    blurb: "Ask anything about your wedding and get a real answer in seconds.",
+    label: "Ask a question",
+    blurb: "Ask anything about your wedding and get an answer right away.",
   },
   {
     href: "/guides",

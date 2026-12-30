@@ -52,7 +52,7 @@ export default function BlogPage() {
             href="/planner"
             className="mt-4 inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-8 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
           >
-            Ask the AI planner
+            Ask a wedding question
           </Link>
         </div>
       </section>

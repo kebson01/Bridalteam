@@ -156,14 +156,14 @@ export default async function GuidePage({
             Turn this into your plan
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-white/85">
-            Tell the AI planner about your wedding and get a timeline, budget and
+            Tell us about your wedding and get a timeline, budget and
             checklist built around it.
           </p>
           <Link
             href="/planner"
             className="mt-5 inline-flex rounded-full bg-white px-7 py-3 text-sm font-semibold text-brand-text transition-transform hover:-translate-y-0.5"
           >
-            Try the AI planner
+            Ask a wedding question
           </Link>
         </div>
       </article>

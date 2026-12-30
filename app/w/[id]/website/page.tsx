@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = "force-dynamic";
-// The Bridal Team AI designer writes a whole page in one server action, and
+// The website designer writes a whole page in one server action, and
 // server actions run under the page that calls them: give it room.
 export const maxDuration = 180;
 
@@ -30,7 +30,7 @@ type Section = "design" | "settings";
 /**
  * The Website tab: one place for the couple's guest website.
  *
- *   Design   — build the page (themes, Bridal Team AI, pasted code, their own
+ *   Design   — build the page (themes, a described design, pasted code, their own
  *              AI over MCP), preview it and publish. Opens first.
  *   Settings — on/off, web address, welcome message, cover photo, registry.
  *

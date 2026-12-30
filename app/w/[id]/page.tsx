@@ -396,7 +396,7 @@ export default async function WeddingOverviewPage({
                               weddingId={id}
                               className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2 text-xs font-semibold text-white disabled:opacity-70"
                             >
-                              ✨ Build my plan with AI
+                              Build the plan
                             </GeneratePlanButton>
                             <form action={seedExpertPlan}>
                               <input type="hidden" name="wedding_id" value={id} />
@@ -496,7 +496,7 @@ export default async function WeddingOverviewPage({
               // button), matching the soft brand band used across the site.
               <section className="rounded-3xl border border-brand/15 bg-brand-soft p-6 shadow-card">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b34a04]">
-                  ✨ Bridal AI assistant
+                  Got a question?
                 </p>
                 <h2 className="mt-2 text-lg font-light text-ink">
                   Stuck on something? Ask about your {wedding.city ? `${wedding.city} ` : ""}wedding.
@@ -516,7 +516,7 @@ export default async function WeddingOverviewPage({
                   href={`/planner?w=${id}`}
                   className="mt-5 block rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark py-2.5 text-center text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
                 >
-                  Ask Bridal AI
+                  Ask a question
                 </Link>
               </section>
             )}

@@ -28,13 +28,13 @@ const TIPS: Record<string, FeatureTips> = {
     items: [
       { title: "Your next steps live here", body: "“Next up” shows your soonest tasks, and you can tick them off right on this page." },
       { title: "Only see what you need", body: "“+ Add tools” switches tools on or off. Removing one just hides it; nothing is deleted." },
-      { title: "Stuck on something?", body: "“Ask Bridal AI” can draft tasks, a budget or guest ideas, and add them to your plan when you say so." },
+      { title: "Stuck on something?", body: "“Ask a question” can draft tasks, a budget or guest ideas, and add them to your plan when you say so." },
     ],
   },
   checklist: {
     title: "Checklist",
     items: [
-      { title: "Don't start from a blank page", body: "“Build my plan with AI” or the expert checklist fills in every step, with deadlines worked out from your wedding date." },
+      { title: "Don't start from a blank page", body: "“Build the plan” or the expert checklist fills in every step, with deadlines worked out from your wedding date." },
       { title: "Watch the labels", body: "Tasks due within two weeks say “soon”, and late ones turn red with “overdue”." },
       { title: "Deleted something by mistake?", body: "It's in “Recently deleted” at the bottom, ready to restore." },
       { title: "Date changed?", body: "Change it on the Details tab and your deadlines can move by the same number of days." },
@@ -78,7 +78,7 @@ const TIPS: Record<string, FeatureTips> = {
   website: {
     title: "Website",
     items: [
-      { title: "Four ways to design", body: "Pick a theme, describe it to the Bridal Team AI, paste your own code, or connect ChatGPT or Claude." },
+      { title: "Four ways to design", body: "Pick a theme, describe what you want, paste your own code, or connect your own assistant." },
       { title: "Publish & go live", body: "Publishing switches your site on and gives it an address from your names; change the address in Settings." },
       { title: "Your details fill in themselves", body: "Names, date, countdown, venue and registry come from your account and stay up to date." },
       { title: "Nothing is lost", body: "Restore any earlier version from Version history, or keep a copy with “Download my site”." },
@@ -109,7 +109,7 @@ const TIPS: Record<string, FeatureTips> = {
   details: {
     title: "Details",
     items: [
-      { title: "Everything starts here", body: "Your date, venue, guest count and budget shape your checklist, budget and AI suggestions." },
+      { title: "Everything starts here", body: "Your date, venue, guest count and budget shape your checklist, budget and suggestions." },
       { title: "Moving the date?", body: "Leave “Also move your existing deadlines” ticked and every checklist date shifts with it." },
     ],
   },

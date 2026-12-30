@@ -55,10 +55,10 @@ export const LAUNCH_CITY = "Fort Lauderdale";
 export const LAUNCH_REGION = "FL";
 
 export const SITE_TAGLINE =
-  "Fun, simple wedding planning. Organize details. Find ideas. Collaborate with your team.";
+  "Pick a date, set a budget and share the plan with the people helping you.";
 
 export const SITE_DESCRIPTION =
-  "Organize details, find ideas, and collaborate with your team — now supercharged with AI. Plan your whole wedding in one place with Bridal Team.";
+  "Have you picked a date? Set a budget? If not, that's okay. You can do both here, then share the plan with the people helping you. It's free for couples.";
 
 /**
  * Per-route metadata builder. Sets a self-referencing canonical plus matching

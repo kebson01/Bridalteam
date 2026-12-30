@@ -183,7 +183,7 @@ export function createBizSiteTools(source: BizSiteSource): ToolRegistry {
         return await t.run(args);
       } catch (err) {
         if (err instanceof InvalidBizKeyError) {
-          return { error: "This Bridal Team website key isn't valid any more. Create a new one on the Website tab under Your own AI." };
+          return { error: "This Bridal Team website key isn't valid any more. Create a new one on the Website tab under Your own assistant." };
         }
         throw err;
       }

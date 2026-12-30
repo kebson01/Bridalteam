@@ -22,13 +22,17 @@ import { MCP_RESOURCE_PATH } from "@/lib/oauth/core";
  * Every claim here is something those tools actually do. Keep it that way.
  */
 
-export const metadata = pageMetadata({
+// Kept for couples who already use it, but unlinked and out of search at the owner's request.
+export const metadata = {
+  ...pageMetadata({
   path: "/connect-your-ai",
   title: "Plan Your Wedding with ChatGPT or Claude",
   ogTitle: "Connect ChatGPT or Claude to Bridal Team",
   description:
     "Connect ChatGPT, Claude or any MCP assistant to your Bridal Team wedding. Ask it to build your checklist, budget, guest list and seating, in your own words.",
-});
+  }),
+  robots: { index: false, follow: true },
+};
 
 const PLANNER_URL = `${SITE_URL}${MCP_RESOURCE_PATH}`;
 const PUBLIC_URL = `${SITE_URL}/api/mcp`;
@@ -61,7 +65,7 @@ const FAQS = [
   },
   {
     q: "How do I disconnect it?",
-    a: "Open your wedding, go to Website, then Design, then Your own AI, and remove the connection. It stops working right away.",
+    a: "Open your wedding, go to Website, then Design, then Your own assistant, and remove the connection. It stops working right away.",
   },
   {
     q: "Does it cost anything?",
@@ -194,7 +198,7 @@ export default function ConnectYourAiPage() {
             href="/planner"
             className="mt-3 inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-7 py-3 text-sm font-semibold text-white"
           >
-            ✦ Use the Bridal Team AI planner
+            ✦ Ask a wedding question
           </Link>
         </div>
       </section>

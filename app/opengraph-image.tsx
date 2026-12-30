@@ -6,7 +6,7 @@ import { SITE_TAGLINE } from "@/lib/site";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt =
-  "Bridal Team — fun, simple, AI-powered wedding planning";
+  "Bridal Team — Have you picked a date? Set a budget?";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -44,7 +44,7 @@ export default function OpengraphImage() {
             maxWidth: 940,
           }}
         >
-          AI-powered wedding planning
+          Have you picked a date? Set a budget?
         </div>
 
         <div

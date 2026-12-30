@@ -71,7 +71,7 @@ export default function PricingPage() {
       <PageHero
         eyebrow="Simple pricing"
         title="Free for couples"
-        subtitle="Plan your entire wedding with the full AI team — free, forever, no card required. Vendors grow their business with Pro and Featured plans."
+        subtitle="Couples can use every planning tool for free, and we don't ask for a card. Vendors can list for free or pick a paid plan."
       />
 
       {/* Couples */}
@@ -86,7 +86,7 @@ export default function PricingPage() {
             <span className="mb-1 text-sm text-white/60">forever</span>
           </div>
           <p className="mt-2 text-sm text-white/70">
-            The whole AI planning team — every feature, no paywall.
+            The checklist, budget, guest list, seating chart, wedding website and answers to your questions.
           </p>
           <Link
             href={SIGNUP_URL}

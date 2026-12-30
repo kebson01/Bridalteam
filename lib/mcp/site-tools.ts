@@ -5,7 +5,7 @@
  *
  * Kept apart from the public server (lib/mcp/tools.ts) on purpose: that one is
  * read-only, open and cacheable; this one writes, and every call carries a
- * secret. A 'site' key (made under "Your own AI") can read the wedding's site
+ * secret. A 'site' key (made under "Your own assistant") can read the wedding's site
  * details and write its site and registry — nothing else. A 'planner' key,
  * minted by OAuth sign-in, also gets lib/mcp/planner-tools.ts.
  *
@@ -272,7 +272,7 @@ export function createSiteTools(source: SiteKeySource): ToolRegistry {
         return await t.run(args);
       } catch (err) {
         if (err instanceof InvalidSiteKeyError) {
-          return { error: "This Bridal Team site key isn't valid any more. Create a new one under Website → Design → Your own AI." };
+          return { error: "This Bridal Team site key isn't valid any more. Create a new one under Website → Design → Your own assistant." };
         }
         throw err;
       }

@@ -53,7 +53,7 @@ const FAQS = [
   },
   {
     q: "Is it free?",
-    a: "Yes. Bridal Team is free for couples, with no card required. The checklist comes with the AI planner, budget, guest list and RSVPs, wedding website and seating chart.",
+    a: "Yes. Bridal Team is free for couples, with no card required. The checklist comes with the budget, guest list and RSVPs, wedding website and seating chart.",
   },
 ];
 

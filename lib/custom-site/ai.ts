@@ -63,7 +63,7 @@ export async function designSite(prompt: { system: string; user: string }): Prom
   { ok: true; html: string } | { ok: false; error: string }
 > {
   const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) return { ok: false, error: "The AI designer isn't available right now." };
+  if (!apiKey) return { ok: false, error: "The website designer isn't available right now." };
   try {
     const res = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
@@ -78,15 +78,15 @@ export async function designSite(prompt: { system: string; user: string }): Prom
     });
     if (!res.ok) {
       console.error(`Anthropic site design failed: ${res.status}`, (await res.text().catch(() => "")).slice(0, 400));
-      return { ok: false, error: "The AI designer is busy. Please try again in a minute." };
+      return { ok: false, error: "The website designer is busy. Please try again in a minute." };
     }
     const data = await res.json();
     const text: string = data?.content?.map((c: { text?: string }) => c.text ?? "").join("") ?? "";
     const html = extractHtml(text);
-    if (!html) return { ok: false, error: "The AI didn't return a usable page. Try rephrasing your request." };
+    if (!html) return { ok: false, error: "We didn't get a usable page. Try rephrasing your request." };
     return { ok: true, html };
   } catch (err) {
     console.error("Anthropic site design threw:", err);
-    return { ok: false, error: "The AI designer timed out. Please try again." };
+    return { ok: false, error: "The website designer timed out. Please try again." };
   }
 }

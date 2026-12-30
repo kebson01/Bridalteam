@@ -121,7 +121,7 @@ export async function designVendorSiteWithAI(
   if (!admin) console.error("AI quota not metered: SUPABASE_SERVICE_ROLE_KEY is not set.");
   const quota = admin ? await consumeAiQuota(admin, "generate", "", user.id) : QUOTA_UNMETERED;
   if (!quota.allowed) {
-    return { ok: false, error: "You've used this month's AI designs. Paste your own code or connect your own assistant instead." };
+    return { ok: false, error: "You've used this month's designs. Paste your own code or connect your own assistant instead." };
   }
 
   const { data: site } = revise
@@ -135,7 +135,7 @@ export async function designVendorSiteWithAI(
   const designed = await designSite(prompt);
   if (!designed.ok) return designed;
 
-  const res = await save(orgId, designed.html, "ai", `AI: ${ask.slice(0, 180)}`);
+  const res = await save(orgId, designed.html, "ai", `Described: ${ask.slice(0, 180)}`);
   return res.ok ? { ...res, html: designed.html } : res;
 }
 

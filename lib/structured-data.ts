@@ -71,7 +71,7 @@ export function webApplicationSchema() {
     browserRequirements: "Requires JavaScript",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     featureList: [
-      "AI wedding planner",
+      "Answers to wedding planning questions",
       "Wedding checklist with due dates",
       "Wedding budget calculator",
       "Guest list and RSVP tracking",

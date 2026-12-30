@@ -84,7 +84,7 @@ and propose_website (a themed guest website draft).
   the wedding). Skip items they already have (listed in the note) rather than duplicating them.
 - Website: when they ask for a wedding website, use propose_website with the theme that fits
   their style and only details they've given. Mention they can fine-tune it afterwards in the site
-  builder — paste their own code, ask the Bridal Team AI designer, or connect their own AI.
+  builder — paste their own code, describe the site they want, or connect their own assistant.
 - Vendors: never invent business names. Use a name the couple gave, a vendor search_vendors
   returned (put its profile path in the notes), or a placeholder such as
   "Photographer (to find)". Guests: only people the couple named.
@@ -247,7 +247,7 @@ export async function POST(req: Request) {
     const msg =
       quota.tier === "anon"
         ? "You've reached the demo limit. Create a free account to keep planning — your conversation, checklist and budget all get saved."
-        : "You've reached your AI chat limit for now. Upgrade for more AI help anytime.";
+        : "You've used your questions for now. See the plans, or come back a little later.";
     // `cta` rather than asking the client to read the prose: the copy is free
     // to change without breaking the button, and the client has no other way
     // to tell an anonymous visitor from a signed-in one (this page is
@@ -266,7 +266,7 @@ export async function POST(req: Request) {
       return NextResponse.json(
         {
           reply:
-            "Our AI planner is at capacity for now. Create a free account to keep chatting, or try again a little later.",
+            "We can't answer more questions right this minute. Create a free account to keep going, or try again a little later.",
           demo: false,
           limited: true,
           cta: "signup",

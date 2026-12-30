@@ -49,7 +49,7 @@ export async function applyProposal(
       p_wid: weddingId,
       p_html: buildTemplateSite(proposal.items[0]),
       p_source: "template",
-      p_note: `AI planner: ${proposal.items[0].theme} theme`,
+      p_note: `Suggested: ${proposal.items[0].theme} theme`,
     });
     if (error) {
       console.error("applyProposal website failed:", error.code, error.message);

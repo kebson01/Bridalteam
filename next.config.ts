@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
       // query string carries over, so ?next= still works.
       { source: "/signup", destination: "/auth/signup", permanent: true },
       { source: "/login", destination: "/auth/login", permanent: true },
+      // Article retired at the owner's request; old Facebook posts still link to it.
+      { source: "/blog/how-ai-helps-plan-a-wedding", destination: "/blog/planning-together-as-a-team", permanent: false },
     ];
   },
   images: {

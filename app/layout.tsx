@@ -44,7 +44,7 @@ const raleway = Raleway({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Bridal Team — Fun, Simple, AI-Powered Wedding Planning",
+    default: "Bridal Team — Plan Your Wedding in One Place",
     // Page-level titles that set only a string get the brand appended.
     template: "%s — Bridal Team",
   },
@@ -56,13 +56,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: "Bridal Team — Fun, Simple, AI-Powered Wedding Planning",
+    title: "Bridal Team — Plan Your Wedding in One Place",
     description: SITE_DESCRIPTION,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bridal Team — Fun, Simple, AI-Powered Wedding Planning",
+    title: "Bridal Team — Plan Your Wedding in One Place",
     description: SITE_DESCRIPTION,
   },
   robots: {

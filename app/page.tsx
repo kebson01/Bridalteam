@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     url: "/",
-    title: "Bridal Team — Fun, Simple, AI-Powered Wedding Planning",
+    title: "Bridal Team — Plan Your Wedding in One Place",
     description: SITE_DESCRIPTION,
     locale: "en_US",
   },
@@ -103,7 +103,7 @@ export default async function Home() {
   return (
     <>
       <JsonLd data={webApplicationSchema()} />
-      <HomeHero vendorCount={vendors.count} showVendors={SHOW_VENDOR_DIRECTORY} />
+      <HomeHero />
       <HowItWorks />
       <AIPlanner />
       <WholeTeam />

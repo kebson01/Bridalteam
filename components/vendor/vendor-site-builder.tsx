@@ -31,9 +31,9 @@ type Tab = "themes" | "ai" | "code" | "own";
 
 const TABS: { id: Tab; label: string; hint: string }[] = [
   { id: "themes", label: "Themes", hint: "One tap" },
-  { id: "ai", label: "Bridal Team AI", hint: "Describe it" },
+  { id: "ai", label: "Describe it", hint: "In your words" },
   { id: "code", label: "Paste code", hint: "HTML, CSS & JS" },
-  { id: "own", label: "Your own AI", hint: "Claude, ChatGPT…" },
+  { id: "own", label: "Your own assistant", hint: "Connect it" },
 ];
 
 const AI_IDEAS = [
@@ -43,7 +43,7 @@ const AI_IDEAS = [
   "Use a dark, moody look",
 ];
 
-const SOURCE_LABEL: Record<string, string> = { paste: "Code editor", template: "Theme", ai: "Bridal Team AI", mcp: "Your AI" };
+const SOURCE_LABEL: Record<string, string> = { paste: "Code editor", template: "Theme", ai: "Described", mcp: "Your assistant" };
 
 const btn =
   "rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white transition-opacity disabled:opacity-50";
@@ -255,7 +255,7 @@ export default function VendorSiteBuilder(props: VendorSiteBuilderProps) {
 
         {!planOk && (
           <p className="rounded-lg bg-brand-wash px-4 py-3 text-sm text-ink-soft">
-            Design your website now. Publishing it, and the Bridal Team AI designer, are part of Pro and Featured.{" "}
+            Design your website now. Publishing it, and the website designer, are part of Pro and Featured.{" "}
             {/* A full page load, so the workspace opens on the Plan tab. */}
             <a href="/vendor?tab=plan" className="font-semibold text-brand-text hover:underline">
               See plans
@@ -366,12 +366,12 @@ export default function VendorSiteBuilder(props: VendorSiteBuilderProps) {
                 <div>
                   {!props.aiOn && (
                     <p className="mb-3 rounded-lg bg-stone-4 px-3 py-2 text-xs text-ink-soft/80">
-                      The AI designer isn&rsquo;t switched on yet. Themes, pasted code and your own AI all work.
+                      The website designer isn&rsquo;t switched on yet. Themes, pasted code and your own assistant all work.
                     </p>
                   )}
                   {props.aiOn && !planOk && (
                     <p className="mb-3 rounded-lg bg-brand-wash px-3 py-2 text-xs text-ink-soft">
-                      The AI designer is part of Pro and Featured.
+                      The website designer is part of Pro and Featured.
                     </p>
                   )}
                   <label className="block text-sm font-medium text-ink" htmlFor="biz-site-ask">
@@ -422,7 +422,7 @@ export default function VendorSiteBuilder(props: VendorSiteBuilderProps) {
                     disabled={busy !== null || !props.aiOn || !planOk || ask.trim().length < 3}
                     onClick={() =>
                       run("ai", () => designVendorSiteWithAI(orgId, ask, revise && hasDraft), (r) =>
-                        savedDraft(r.html, r.savedAt, "ai", "Your AI-designed draft is ready. It's in the preview."),
+                        savedDraft(r.html, r.savedAt, "ai", "Your new draft is ready. It's in the preview."),
                       )
                     }
                   >
@@ -478,7 +478,7 @@ export default function VendorSiteBuilder(props: VendorSiteBuilderProps) {
                 <div className="space-y-4 text-sm">
                   {!props.mcpOn && (
                     <p className="rounded-lg bg-stone-4 px-3 py-2 text-xs text-ink-soft/80">
-                      Connecting your own AI is coming soon. You can create a key now; it will work as soon as it&rsquo;s switched on.
+                      Connecting your own assistant is coming soon. You can create a key now; it will work as soon as it&rsquo;s switched on.
                     </p>
                   )}
                   <p className="text-xs leading-relaxed text-ink-soft/80">
@@ -671,7 +671,7 @@ export default function VendorSiteBuilder(props: VendorSiteBuilderProps) {
             <div className="flex h-[28rem] flex-col items-center justify-center gap-2 px-6 text-center">
               <p className="text-lg font-medium text-ink">Your website shows up here</p>
               <p className="max-w-sm text-sm text-ink-soft/70">
-                Pick a theme to start in one tap, describe a design to our AI, paste your own code or connect your own AI. Visitors see
+                Pick a theme to start in one tap, describe the design you want, paste your own code or connect your own assistant. Visitors see
                 nothing until you publish.
               </p>
             </div>

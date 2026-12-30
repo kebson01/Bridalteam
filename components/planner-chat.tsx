@@ -20,7 +20,7 @@ interface Msg {
 const STARTER: Msg = {
   role: "assistant",
   content:
-    "Hi! I'm your Bridal Team planning assistant. Tell me about your wedding — a date, a city, a guest count, a vibe — and I'll help with timelines, budgets, checklists and vendor ideas. What are we planning?",
+    "Hi. What are you stuck on? It helps to know your date, your city and about how many guests you're having.",
 };
 
 /**
@@ -252,9 +252,9 @@ export default function PlannerChat({
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" /></svg>
           </span>
           <span className="leading-tight">
-            <span className="block text-sm font-semibold text-ink">Bridal Team AI planner</span>
+            <span className="block text-sm font-semibold text-ink">Ask Bridal Team</span>
             <span className="flex items-center gap-1 text-[11px] text-ink-soft/70">
-              <span className="h-1.5 w-1.5 rounded-full bg-green-500" /> Ready to help, any time
+              Answers are automated. Check important details.
             </span>
           </span>
         </div>
@@ -273,7 +273,7 @@ export default function PlannerChat({
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-wash text-brand-text">
                     <svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" /></svg>
                   </span>
-                  Bridal Team AI
+                  Bridal Team
                 </span>
               )}
               <div
@@ -340,12 +340,12 @@ export default function PlannerChat({
             <p className="text-sm font-semibold text-ink">
               {cta === "signup"
                 ? "That\u2019s the end of the demo"
-                : "You\u2019ve used your AI chats for now"}
+                : "You\u2019ve used your questions for now"}
             </p>
             <p className="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-ink-soft">
               {cta === "signup"
                 ? "Create a free account to keep planning \u2014 your conversation, checklist, budget and guest list all get saved, and you can invite your partner."
-                : "Upgrade for more AI help, or come back a little later."}
+                : "See the plans, or come back a little later."}
             </p>
             <Link
               href={cta === "signup" ? SIGNUP_URL : "/pricing"}
@@ -392,8 +392,7 @@ export default function PlannerChat({
 
         {demoNotice && (
           <p className="px-3 pb-1 pt-2 text-center text-[11px] text-stone-1">
-            Demo mode — add an <code>ANTHROPIC_API_KEY</code> to power replies with
-            live Claude AI.
+            Demo mode: these are sample answers.
           </p>
         )}
       </div>

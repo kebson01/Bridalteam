@@ -206,28 +206,6 @@ export const POSTS: Post[] = [
       { p: "Delegating isn’t offloading stress onto others — it’s refusing to be the only person who knows everything. The couples who enjoy the process are the ones who built a plan their team could run without them, so the final weeks are shared, not shouldered alone." },
     ],
   },
-  {
-    slug: "how-ai-helps-plan-a-wedding",
-    title: "5 ways AI makes wedding planning easier",
-    category: "AI",
-    readMinutes: 4,
-    date: "2026-03-23",
-    excerpt:
-      "Not magic — just a faster way through the busywork, so you spend your time on the decisions that are actually yours to make.",
-    body: [
-      { p: "AI won’t choose your venue or feel your excitement. What it does well is the busywork — the drafting, the estimating, the first-pass structure — so you spend your energy on the decisions that genuinely need a human. Here’s where it actually helps." },
-      { h2: "1. A timeline built around your date" },
-      { p: "Instead of a generic checklist, AI can generate a month-by-month plan tuned to your specific date, guest count, and priorities — then adjust it when something changes. It’s a starting draft you edit, not a template you fight." },
-      { h2: "2. A realistic budget in seconds" },
-      { p: "Give it a headcount and a region and it returns a category breakdown you can adjust, rather than a blank spreadsheet. You still make the trade-offs; it just removes the intimidating first step." },
-      { h2: "3. Vendor questions you didn’t know to ask" },
-      { p: "AI can tell you what to ask a caterer, what a photography contract should cover, and which vendors to book first — the institutional knowledge that usually only comes from having done this before." },
-      { h2: "4. Ideas when you’re stuck" },
-      { p: "Describe a vibe and get a palette, a mood direction, or a day-of schedule to react to. Reacting to a draft is far easier than starting from nothing." },
-      { h2: "5. Keeping the plan moving" },
-      { p: "The quiet value is momentum: turning a vague worry into a concrete next step, and keeping the whole plan in one place so nothing slips. Used well, AI isn’t a gimmick bolted onto planning — it’s the assistant that handles the busywork so the day stays yours." },
-    ],
-  },
 ];
 
 export function getPost(slug: string): Post | undefined {

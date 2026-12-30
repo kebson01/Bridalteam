@@ -63,11 +63,11 @@ export default async function VendorsPage({ searchParams }: { searchParams: Sear
               <h2 className="text-lg font-medium text-ink">Vendors are joining now</h2>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft/75">
                 We&rsquo;re building the directory with real, bookable vendors. In the
-                meantime, let the AI planner suggest what to book and when.
+                meantime, you can ask what to book and when.
               </p>
               <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Link href="/planner" className="inline-flex rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-sm font-semibold text-white">
-                  Ask the AI planner
+                  Ask a wedding question
                 </Link>
                 <Link href="/for-vendors" className="inline-flex rounded-full border border-stone-2 px-6 py-3 text-sm font-semibold text-ink-soft hover:border-brand">
                   Are you a vendor? List your business

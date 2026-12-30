@@ -59,7 +59,7 @@ export default async function DetailsPage({
 
       <div className="mx-auto max-w-4xl px-5 py-10">
         <p className="mb-6 max-w-2xl text-sm leading-relaxed text-ink-soft/80">
-          These are the details your plan, budget and AI suggestions are built from. Change anything
+          These are the details your plan, budget and suggestions are built from. Change anything
           here and it flows through the rest of your workspace.
         </p>
         <DetailsForm wedding={wedding as WeddingDetails} datedTaskCount={datedTaskCount ?? 0} />

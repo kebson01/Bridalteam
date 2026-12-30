@@ -220,19 +220,19 @@ export function PlannerPromo() {
             <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
           </svg>
         </span>
-        <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">AI wedding planner</p>
+        <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">Got a question?</p>
         <h2 className="mx-auto mt-2 max-w-lg text-2xl font-medium leading-snug sm:text-3xl">
-          Rather have a plan built for your day?
+          Want a plan for your own date?
         </h2>
         <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-white/90">
-          Tell the AI planner your date, guest count and style, and it builds a month-by-month timeline and the order
+          Tell us your date, guest count and style, and you&rsquo;ll get a month-by-month timeline and the order
           to book your vendors.
         </p>
         <Link
           href="/planner"
           className="mt-6 inline-flex rounded-full bg-white px-7 py-3 text-sm font-semibold text-brand-text shadow transition-transform hover:-translate-y-0.5"
         >
-          ✦ Try the AI planner
+          Ask a wedding question
         </Link>
         <p className="mt-3 text-xs text-white/75">Free to try</p>
       </div>

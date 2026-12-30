@@ -72,7 +72,7 @@ export async function handleSitePost(req: Request, key: string | null): Promise<
 
   if (!key || !KEY_PATTERN.test(key)) {
     return json(
-      rpcError(null, JSONRPC_ERRORS.invalidRequest, "A Bridal Team site key is required. Create one in your dashboard under Website → Design → Your own AI."),
+      rpcError(null, JSONRPC_ERRORS.invalidRequest, "A Bridal Team site key is required. Create one in your dashboard under Website → Design → Your own assistant."),
       401,
       { "WWW-Authenticate": wwwAuthenticate() },
     );

@@ -25,9 +25,9 @@ type Tab = "themes" | "ai" | "code" | "own";
 
 const TABS: { id: Tab; label: string; hint: string }[] = [
   { id: "themes", label: "Themes", hint: "One tap" },
-  { id: "ai", label: "Bridal Team AI", hint: "Describe it" },
+  { id: "ai", label: "Describe it", hint: "In your words" },
   { id: "code", label: "Paste code", hint: "HTML, CSS & JS" },
-  { id: "own", label: "Your own AI", hint: "Claude, ChatGPT…" },
+  { id: "own", label: "Your own assistant", hint: "Connect it" },
 ];
 
 /** One-tap additions to the AI brief. */
@@ -36,8 +36,8 @@ const AI_IDEAS = ["Add an FAQ section", "Add a travel & hotels section", "Make i
 const SOURCE_LABEL: Record<string, string> = {
   paste: "Code editor",
   template: "Theme",
-  ai: "Bridal Team AI",
-  mcp: "Your AI",
+  ai: "Described",
+  mcp: "Your assistant",
 };
 
 const btn =
@@ -348,7 +348,7 @@ export default function SiteBuilder(props: SiteBuilderProps) {
                     />
                   </label>
                   <p className="mt-2 text-xs text-ink-soft/70">
-                    Want a schedule, travel notes or FAQ? Ask the AI planner to &ldquo;make my wedding website&rdquo; and
+                    Want a schedule, travel notes or FAQ? Go to Ask a Question and say &ldquo;make my wedding website&rdquo; and
                     tell it the details.
                   </p>
                   <button
@@ -370,7 +370,7 @@ export default function SiteBuilder(props: SiteBuilderProps) {
                 <div>
                   {!props.aiOn && (
                     <p className="mb-3 rounded-lg bg-stone-4 px-3 py-2 text-xs text-ink-soft/80">
-                      The AI designer isn&rsquo;t switched on yet. Themes, pasted code and your own AI all work.
+                      The website designer isn&rsquo;t switched on yet. Themes, pasted code and your own assistant all work.
                     </p>
                   )}
                   <label className="block text-sm font-medium text-ink" htmlFor="site-ask">
@@ -421,13 +421,13 @@ export default function SiteBuilder(props: SiteBuilderProps) {
                     disabled={busy !== null || !props.aiOn || ask.trim().length < 3}
                     onClick={() =>
                       run("ai", () => designSiteWithAI(weddingId, ask, revise && hasDraft), (r) =>
-                        savedDraft(r.html, r.savedAt, "ai", "Your AI-designed draft is ready. It's in the preview."),
+                        savedDraft(r.html, r.savedAt, "ai", "Your new draft is ready. It's in the preview."),
                       )
                     }
                   >
                     {busy === "ai" ? "Designing… (about a minute)" : revise && hasDraft ? "Update my draft" : "Design my site"}
                   </button>
-                  <p className="mt-2 text-center text-xs text-ink-soft/70">Each design uses one AI generation from your plan.</p>
+                  <p className="mt-2 text-center text-xs text-ink-soft/70">Each design uses one design from your plan.</p>
                 </div>
               )}
 
@@ -483,7 +483,7 @@ export default function SiteBuilder(props: SiteBuilderProps) {
                 <div className="space-y-4 text-sm">
                   {!props.mcpOn && (
                     <p className="rounded-lg bg-stone-4 px-3 py-2 text-xs text-ink-soft/80">
-                      Connecting your own AI is coming soon. You can create a key now; it will work as soon as it&rsquo;s
+                      Connecting your own assistant is coming soon. You can create a key now; it will work as soon as it&rsquo;s
                       switched on.
                     </p>
                   )}
@@ -747,7 +747,7 @@ export default function SiteBuilder(props: SiteBuilderProps) {
             <div className="flex h-[28rem] flex-col items-center justify-center gap-2 px-6 text-center">
               <p className="font-display text-lg font-semibold text-ink">Your draft shows up here</p>
               <p className="max-w-sm text-sm text-ink-soft/70">
-                Pick a theme, describe a design to our AI, paste your code or connect your own AI. Guests see nothing until
+                Pick a theme, describe the design you want, paste your code or connect your own assistant. Guests see nothing until
                 you publish.
               </p>
             </div>

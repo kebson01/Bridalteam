@@ -45,7 +45,7 @@ const STEPS: Array<[string, string]> = [
 const FAQS = [
   {
     q: "Is the wedding website really free?",
-    a: "Yes. Bridal Team is free for couples, with no card required, and the wedding website is included along with the AI planner, guest list, budget and the rest of the planning tools.",
+    a: "Yes. Bridal Team is free for couples, with no card required, and the wedding website is included along with the guest list, budget and the rest of the planning tools.",
   },
   {
     q: "How do guests RSVP?",
@@ -94,7 +94,7 @@ export default function WeddingWebsitePage() {
             </h2>
             <p className="mt-4 max-w-lg leading-relaxed text-ink-soft/85">
               Your wedding website sits right next to the rest of your plan: the guest list,
-              the budget, the timeline and the AI planner. Invitations, RSVPs and your site all
+              the budget and the timeline. Invitations, RSVPs and your site all
               draw from the same guest list, so nothing needs to be copied between tools.
             </p>
             <Link
@@ -210,7 +210,7 @@ export default function WeddingWebsitePage() {
           </Link>
           , or ask the{" "}
           <Link href="/planner" className="text-brand-text underline">
-            free AI wedding planner
+            free question page
           </Link>{" "}
           anything.
         </p>

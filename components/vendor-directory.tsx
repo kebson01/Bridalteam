@@ -49,7 +49,7 @@ export default function VendorDirectory({ venues }: { venues: Partial<Venue>[] }
           href="/planner"
           className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-6 py-3 text-center text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
         >
-          Match me with AI
+          Ask who to book first
         </Link>
       </div>
 
@@ -145,7 +145,7 @@ export default function VendorDirectory({ venues }: { venues: Partial<Venue>[] }
                   href="/planner"
                   className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-text hover:text-brand-deep"
                 >
-                  Ask AI about this venue <span aria-hidden>→</span>
+                  Ask about this venue <span aria-hidden>→</span>
                 </Link>
               </div>
             </article>

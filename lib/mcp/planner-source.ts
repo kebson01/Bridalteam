@@ -24,7 +24,7 @@ export interface PlannerSource {
   seat(attendeeId: string, table: string | null, seat: number | null): Promise<boolean>;
 }
 
-/** A key that's valid but only for the website (made with "Your own AI"). */
+/** A key that's valid but only for the website (made with "Your own assistant"). */
 export class WebsiteOnlyKeyError extends Error {}
 
 /** No such row in this wedding (or it belongs to another wedding). */

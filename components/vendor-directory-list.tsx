@@ -110,11 +110,11 @@ export default function VendorDirectoryList({ result }: { result: DirectoryPage 
             <span aria-hidden>✦</span> Not sure who to book first?
           </span>
           <span className="mt-1 block text-sm leading-relaxed text-ink-soft">
-            Tell the AI planner your style, guest count and venue, and it will suggest which vendors to book and when.
+            Tell us your style, guest count and venue, and you&rsquo;ll see which vendors to book and when.
           </span>
         </span>
         <span className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white sm:self-auto">
-          ✦ Match me with AI
+          Ask who to book first
         </span>
       </Link>
 

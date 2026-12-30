@@ -140,8 +140,8 @@ export const WEDDING_TOOLS: WeddingTool[] = [
   },
   {
     key: "ai",
-    name: "Bridal AI Assistant",
-    nav: "AI Planner",
+    name: "Ask a Question",
+    nav: "Ask a Question",
     blurb: "Ask anything — and have it add the checklist, budget, vendors or guests it suggests in one tap.",
     category: "planning",
     // ?w= connects the chat to this wedding, so it can add what it suggests.

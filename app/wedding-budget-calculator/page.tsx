@@ -115,7 +115,7 @@ export default function WeddingBudgetCalculatorPage() {
           </Link>
           , or ask the{" "}
           <Link href="/planner" className="text-brand-text underline">
-            free AI wedding planner
+            free question page
           </Link>{" "}
           how to split your budget.
         </p>
