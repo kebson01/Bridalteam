@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { trackingDisabled } from "@/lib/events";
-import { GOOGLE_TAG_ID, googleTagScriptUrl, isTagManagerId } from "@/lib/google-analytics";
+import { GOOGLE_TAG_ID, TEAM_MEASUREMENT_ID, googleTagScriptUrl, isTagManagerId } from "@/lib/google-analytics";
 
 /**
  * Google Analytics via the Google tag, alongside (not instead of) the
@@ -46,19 +46,25 @@ export default function GoogleAnalytics() {
     const off = !!pathname?.startsWith("/admin") || trackingDisabled();
     const w = window as unknown as Record<string, unknown>;
     const loaded = Object.keys((w.google_tag_manager as object | undefined) ?? {});
-    const ids = new Set([GOOGLE_TAG_ID, ...loaded].filter((k) => k.startsWith("G-")));
+    const ids = new Set([GOOGLE_TAG_ID, TEAM_MEASUREMENT_ID, ...loaded].filter((k) => k.startsWith("G-")));
     for (const id of ids) w[`ga-disable-${id}`] = off;
   }, [pathname, enabled]);
 
   if (!GOOGLE_TAG_ID || !enabled) return null;
 
-  const init = isTagManagerId(GOOGLE_TAG_ID)
-    ? `gtag('js', new Date());`
-    : `gtag('js', new Date());
-gtag('config', ${JSON.stringify(GOOGLE_TAG_ID)}, {
+  // A bare G- tag and the team's own property are configured here; a container
+  // configures its own. gtag events go to every id configured on the page.
+  const isContainer = isTagManagerId(GOOGLE_TAG_ID);
+  const configured = new Set(isContainer ? [TEAM_MEASUREMENT_ID] : [GOOGLE_TAG_ID, TEAM_MEASUREMENT_ID]);
+  const init = [
+    `gtag('js', new Date());`,
+    ...[...configured].map(
+      (id) => `gtag('config', ${JSON.stringify(id)}, {
   allow_google_signals: false,
   allow_ad_personalization_signals: false
-});`;
+});`,
+    ),
+  ].join("\n");
 
   return (
     <>
@@ -70,6 +76,8 @@ function gtag(){dataLayer.push(arguments);}
 ${init}`}
       </Script>
       <Script src={googleTagScriptUrl(GOOGLE_TAG_ID)} strategy="afterInteractive" />
+      {/* gtm.js alone doesn't run gtag('config'), so a container needs gtag.js too. */}
+      {isContainer && <Script src={googleTagScriptUrl(TEAM_MEASUREMENT_ID)} strategy="afterInteractive" />}
     </>
   );
 }

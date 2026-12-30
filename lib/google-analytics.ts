@@ -17,6 +17,14 @@ export function parseGoogleTagId(raw: string | undefined): string | undefined {
 
 export const GOOGLE_TAG_ID = parseGoogleTagId(process.env.NEXT_PUBLIC_GOOGLE_TAG_ID);
 
+/**
+ * The Analytics property owned by accounts@bridalteam.com, where Tee's weekly
+ * report lives. Sent every hit in addition to GOOGLE_TAG_ID, whose property
+ * belongs to another Google account. Measurement ids are public, not secrets.
+ * Only used when GOOGLE_TAG_ID is on, so dev and previews stay untracked.
+ */
+export const TEAM_MEASUREMENT_ID = "G-S0XXQ5PJW4";
+
 export function isTagManagerId(id: string): boolean {
   return id.startsWith("GTM-");
 }

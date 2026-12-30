@@ -5,7 +5,11 @@ let pathname = "/";
 let gaId: string | undefined = "G-TEST1234";
 vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
 vi.mock("next/script", () => ({
-  default: (p: { src?: string; id?: string }) => <i data-testid="script" data-src={p.src ?? p.id} />,
+  default: (p: { src?: string; id?: string; children?: string }) => (
+    <i data-testid="script" data-src={p.src ?? p.id}>
+      {p.children}
+    </i>
+  ),
 }));
 vi.mock("@/lib/google-analytics", async (orig) => ({
   ...(await orig<typeof import("@/lib/google-analytics")>()),
@@ -41,7 +45,14 @@ describe("GoogleAnalytics", () => {
     expect(scripts(container)).toEqual([
       "google-tag-init",
       "https://www.googletagmanager.com/gtm.js?id=GTM-N4VPMPR9",
+      "https://www.googletagmanager.com/gtag/js?id=G-S0XXQ5PJW4",
     ]);
+  });
+
+  it("reports to the main property and the team's own one", () => {
+    const { container } = render(<GoogleAnalytics />);
+    expect(container.textContent).toContain(`gtag('config', "G-TEST1234"`);
+    expect(container.textContent).toContain(`gtag('config', "G-S0XXQ5PJW4"`);
   });
 
   it("renders nothing without a measurement id", () => {
