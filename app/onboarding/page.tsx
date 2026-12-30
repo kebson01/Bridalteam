@@ -5,6 +5,7 @@ import OnboardingForm from "@/components/onboarding-form";
 import ResumePendingNext from "@/components/resume-pending-next";
 import ClaimableListingPrompt from "@/components/claimable-listing-prompt";
 import { listClaimableForMe } from "@/app/onboarding/claim-actions";
+import { parseIsoDate } from "@/lib/checklist";
 import { supabaseServer } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -17,9 +18,11 @@ export const dynamic = "force-dynamic";
 export default async function OnboardingPage({
   searchParams,
 }: {
-  searchParams: Promise<{ type?: string }>;
+  searchParams: Promise<{ type?: string; date?: string }>;
 }) {
-  const { type } = await searchParams;
+  const { type, date } = await searchParams;
+  // Carried from the homepage timeline ("Save your timeline").
+  const initialDate = date && parseIsoDate(date) !== null ? date : undefined;
   const initialType =
     type === "vendor"
       ? "vendor"
@@ -33,7 +36,9 @@ export default async function OnboardingPage({
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) redirect("/auth/login?next=/onboarding");
+  if (!user) {
+    redirect(`/auth/login?next=${encodeURIComponent(initialDate ? `/onboarding?date=${initialDate}` : "/onboarding")}`);
+  }
 
   // Already set up? Don't make them do it twice.
   const { data: existing } = await supabase.from("org_members").select("org_id").limit(1);
@@ -59,7 +64,7 @@ export default async function OnboardingPage({
       />
       <section className="mx-auto max-w-2xl px-5 py-16">
         <ClaimableListingPrompt listings={claimable} />
-        <OnboardingForm initialType={initialType} />
+        <OnboardingForm initialType={initialType} initialDate={initialDate} />
       </section>
     </>
   );

@@ -17,8 +17,11 @@ export type OnboardingType = "couple" | "planner_company" | "vendor" | "explorer
 
 export default function OnboardingForm({
   initialType = "couple",
+  initialDate,
 }: {
   initialType?: OnboardingType;
+  /** "YYYY-MM-DD", when the visitor already picked a date on the homepage. */
+  initialDate?: string;
 }) {
   const [accountType, setAccountType] = useState<OnboardingType>(initialType);
   const [state, formAction, pending] = useActionState<OnboardingState, FormData>(
@@ -151,7 +154,7 @@ export default function OnboardingForm({
             <span className="text-sm font-medium text-ink-soft">
               Wedding date <span className={OPTIONAL}>optional</span>
             </span>
-            <input type="date" name="event_date" disabled={pending} className={INPUT} />
+            <input type="date" name="event_date" defaultValue={initialDate} disabled={pending} className={INPUT} />
             <span className="mt-1.5 block text-xs text-ink-soft/70">
               No date yet? Leave it blank — we&rsquo;ll plan backwards from one later.
             </span>

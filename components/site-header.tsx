@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { SHOW_COMMUNITY, SHOW_VENDOR_DIRECTORY } from "@/lib/flags";
+import { HEADER_SOCIAL } from "@/lib/social-profiles";
 import { SIGNUP_URL, LOGIN_URL } from "@/lib/config";
 import { supabaseBrowser } from "@/lib/supabase/browser";
 import NotificationsBell from "@/components/notifications-bell";
@@ -27,15 +28,13 @@ import NotificationsBell from "@/components/notifications-bell";
  */
 const NAV = [
   ...(SHOW_COMMUNITY ? [{ label: "Community", href: "/community" }] : []),
-  { label: "Ask a Question", href: "/planner" },
-  { label: "Inspiration", href: "/inspiration" },
-  { label: "Real Weddings", href: "/real-weddings" },
-  ...(SHOW_VENDOR_DIRECTORY ? [{ label: "Find Vendors", href: "/vendors" }] : []),
-  { label: "Guides", href: "/guides" },
-  // Couples use everything free, so a Pricing tab only ever answered a
-  // question they didn't have. Vendors are the ones who pay; they get a way in
-  // here, and /for-vendors links on to the plans. Pricing stays in the footer.
-  { label: "List your business", href: "/for-vendors" },
+  { label: "Timeline", href: "/wedding-checklist" },
+  { label: "Budget", href: "/wedding-budget-calculator" },
+  { label: "Ideas", href: "/inspiration" },
+  // "Vendor" is a word many couples haven't met yet, so the menu doesn't use it.
+  ...(SHOW_VENDOR_DIRECTORY ? [{ label: "Who to hire", href: "/vendors" }] : []),
+  // Questions, real weddings, guides, pricing and the vendor sign-up are in
+  // the footer: the owner wants this menu to hold only what a couple plans with.
 ];
 
 type Viewer = { id: string; name: string; firstName: string; avatar: string; email: string };
@@ -274,7 +273,7 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-stone-2/70 bg-white/85 backdrop-blur-md print:hidden">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 lg:gap-6">
         <Link href="/" className="flex items-center" aria-label="Bridal Team home">
           <Image
             src="/brand/logo.svg"
@@ -283,11 +282,11 @@ export default function SiteHeader() {
             height={44}
             priority
             unoptimized
-            className="h-10 w-auto"
+            className="h-9 w-auto sm:h-10"
           />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {NAV.map((item) => (
             <Link
               key={item.href}
@@ -304,7 +303,7 @@ export default function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-3 whitespace-nowrap lg:flex">
+        <div className="ml-auto hidden shrink-0 items-center gap-3 whitespace-nowrap lg:flex">
           {signedIn ? (
             <>
               <Link
@@ -324,21 +323,30 @@ export default function SiteHeader() {
               >
                 Log in
               </Link>
-              <Link
-                href={SIGNUP_URL}
-                className="rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgba(243,103,5,0.7)] transition-transform hover:-translate-y-0.5"
-              >
-                Start free
-              </Link>
             </>
           )}
         </div>
 
-        {signedIn && viewer && (
-          <div className="ml-auto mr-1 lg:hidden">
-            <NotificationsBell userId={viewer.id} />
-          </div>
-        )}
+        <div className="ml-auto flex shrink-0 items-center lg:-mr-2.5 lg:ml-0">
+          {signedIn && viewer && (
+            <div className="mr-1 lg:hidden">
+              <NotificationsBell userId={viewer.id} />
+            </div>
+          )}
+          {HEADER_SOCIAL.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Bridal Team on ${s.label}`}
+              className="flex h-11 w-10 items-center justify-center text-ink transition-colors hover:text-brand-text lg:w-11"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d={s.d} />
+              </svg>
+            </a>
+          ))}
         <button
           type="button"
           aria-label="Toggle menu"
@@ -350,6 +358,7 @@ export default function SiteHeader() {
             <path d="M0,0h23v2.6H0V0 M0,6.4h23v2.6H0V6.4 M0,12.8h23v2.6H0V12.8z" />
           </svg>
         </button>
+        </div>
       </div>
 
       {open && (
