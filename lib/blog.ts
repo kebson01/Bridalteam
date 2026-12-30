@@ -22,6 +22,53 @@ export interface Post {
 
 export const POSTS: Post[] = [
   {
+    slug: "florida-marriage-license",
+    title: "How to get a marriage license in Florida",
+    category: "Florida",
+    readMinutes: 4,
+    date: "2026-12-29",
+    excerpt:
+      "What it costs, what to bring, how the 3-day wait works, and the 60-day deadline couples miss.",
+    body: [
+      { p: "You need a marriage license before your ceremony, and in Florida you both have to go and get it together. It's a short errand if you bring the right things. The part that causes trouble is timing: the license has a waiting period at the start and an expiration date at the end." },
+      { h2: "The short version" },
+      { ul: [
+        "Apply together, in person, at a county clerk's office. Any Florida county works, and you can marry in a different Florida county.",
+        "Plan on about $86. In Broward and Miami-Dade, a premarital course brings it down to $61.",
+        "If you live in Florida, the license starts 3 days after you apply, unless you took the course.",
+        "Hold the ceremony within 60 days of the date the license is issued.",
+        "Your officiant returns the signed license to the clerk within 10 days after the ceremony.",
+      ] },
+      { h2: "When to apply" },
+      { p: "Three to four weeks before the wedding is a comfortable time. That clears the 3-day wait and leaves plenty of the 60 days. Don't apply three months early, because the license will expire before the wedding." },
+      { p: "Here's an example. Your wedding is Saturday, March 20th. Apply in the last week of February or the first week of March, and you have time to fix a missing document without a panic." },
+      { h2: "What to bring" },
+      { ul: [
+        "A valid government photo ID for each of you, such as a driver's license or passport. The name on it is the name that goes on the license.",
+        "Your Social Security numbers. You need the number, not the card. If you aren't a U.S. citizen, ask the clerk which ID number to use.",
+        "If either of you was married before, the exact date the last marriage ended.",
+        "A way to pay. Broward takes cards, cash, cashier's checks and money orders, but no personal checks.",
+        "Your course certificate, if you took the premarital course. Broward asks for the original.",
+      ] },
+      { p: "Many clerks let you fill in the application online first, which makes the visit shorter. You still both go in person to finish it." },
+      { h2: "How to skip the 3-day wait" },
+      { p: "Take a premarital preparation course of at least 4 hours from a provider registered with the county. Bring the certificate when you apply. The wait goes away and the fee drops, by $25 in Broward and Miami-Dade. Check that the provider is on your county's list before you pay for a course." },
+      { p: "If you both live outside Florida, the 3-day wait doesn't apply. Bring photo ID with your out-of-state address. This matters for destination weddings, since you can apply the same week you arrive." },
+      { h2: "Broward, Miami-Dade and Palm Beach" },
+      { ul: [
+        "Broward: walk in at the clerk's marriage license offices, no appointment needed.",
+        "Miami-Dade: fill in the online application first, then go in together.",
+        "Palm Beach: start online, then make an appointment.",
+      ] },
+      { p: "Hours and fees change, so check the clerk's website the week you plan to go." },
+      { h2: "After the ceremony" },
+      { p: "Your officiant signs the license and gets the original back to the clerk within 10 days. Before the wedding, agree on who is dropping it off or mailing it. It's an easy thing to forget once everyone is on the dance floor." },
+      { p: "If one of you is changing your name, order a certified copy of the recorded license. You'll be asked for it." },
+      { h2: "Put it on your calendar now" },
+      { p: "Add two dates to your plan: the day you'll apply, and the day the license expires. The free Bridal Team checklist already has the license on it and works out the due date from your wedding date." },
+    ],
+  },
+  {
     slug: "12-month-wedding-timeline",
     title: "The 12-month wedding timeline that actually works",
     category: "Planning",
