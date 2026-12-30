@@ -9,6 +9,7 @@ vi.mock("@/lib/email", async (original) => ({ ...(await original<typeof import("
 
 import { recordClaimCompleted, REQUESTS_PER_DAY, REQUESTS_PER_LISTING, submitClaimRequest } from "./claim-request";
 import { PUBLIC_DAILY_CAP, resendExpiredClaimLink } from "./claim-link";
+import { FOUNDING_VENDOR_NOTE } from "./outreach/config";
 import { claimToken, tokenHash } from "./outreach/tokens";
 
 const ORG = "org-1";
@@ -21,6 +22,7 @@ function world(over: Partial<FakeTables> = {}, claim: Record<string, unknown> = 
     vendor_profiles: [{ org_id: ORG, business_name: "Her <Florist>", website: "https://www.herflorist.com/", phone: "555", status: "published" }],
     vendor_claims: [{ id: "c1", org_id: ORG, contact_email: null, claimed_at: null, expires_at: future(), token_hash: "old", ...claim }],
     org_members: [],
+    organizations: [],
     outreach_suppressions: [],
     outreach_events: [],
     vendor_claim_requests: [],
@@ -126,6 +128,21 @@ describe("recordClaimCompleted", () => {
     expect(sendEmail.mock.calls[0][0].subject).toMatch(/Claimed automatically/);
     await recordClaimCompleted(fakeSupabase(t), ORG, "user-1");
     expect(sendEmail).toHaveBeenCalledTimes(1);
+  });
+
+  it("starts a founding vendor's free year on the day they claim, and leaves other plans alone", async () => {
+    const early = past();
+    const t = world({ organizations: [
+      { id: ORG, comp_plan: "pro", comp_note: FOUNDING_VENDOR_NOTE, comp_expires_at: early },
+      { id: "org-2", comp_plan: "pro", comp_note: FOUNDING_VENDOR_NOTE, comp_expires_at: early },
+      { id: "org-3", comp_plan: "pro", comp_note: "Friend of the team", comp_expires_at: early },
+    ] });
+    await recordClaimCompleted(fakeSupabase(t), ORG, "user-1");
+    await recordClaimCompleted(fakeSupabase(t), "org-3", "user-3");
+    const days = (new Date(String(t.organizations[0].comp_expires_at)).getTime() - Date.now()) / 864e5;
+    expect(Math.round(days)).toBe(365);
+    expect(t.organizations[1].comp_expires_at).toBe(early);
+    expect(t.organizations[2].comp_expires_at).toBe(early);
   });
 
   it("does nothing for a claim that didn't come from a request", async () => {

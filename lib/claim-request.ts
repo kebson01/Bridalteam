@@ -1,3 +1,4 @@
+import { FOUNDING_VENDOR_NOTE } from "@/lib/outreach/config";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { deliverClaimLink, isSuppressed, linkSentToday, publicCapReached } from "@/lib/claim-link";
 import { emailLayout, escapeHtml, sendEmail } from "@/lib/email";
@@ -156,12 +157,29 @@ export async function submitClaimRequest(
 }
 
 /**
+ * Starts a founding vendor's free year of Pro on the day they claim.
+ *
+ * The campaign grants Pro with its first email, so the listing can take
+ * inquiries before anyone claims it, but the emails promise a year for
+ * claiming. Without this, a vendor who claims two months later gets ten.
+ */
+async function startFoundingYear(admin: SupabaseClient, orgId: string): Promise<void> {
+  const { error } = await admin
+    .from("organizations")
+    .update({ comp_expires_at: new Date(Date.now() + 365 * 864e5).toISOString() })
+    .eq("id", orgId)
+    .eq("comp_note", FOUNDING_VENDOR_NOTE);
+  if (error) console.error("startFoundingYear failed:", error.code, error.message);
+}
+
+/**
  * Called after a listing is claimed: closes the request behind it and, when the
  * link went out without a person looking, tells the team so a wrong claim can
  * be undone. Never throws; the claim has already happened.
  */
 export async function recordClaimCompleted(admin: SupabaseClient | null, orgId: string, userId: string): Promise<void> {
   if (!admin) return;
+  await startFoundingYear(admin, orgId);
   try {
     const { data: request } = await admin
       .from("vendor_claim_requests")

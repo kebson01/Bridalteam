@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { OutreachConfig } from "@/lib/outreach/config";
+import { FOUNDING_VENDOR_NOTE, type OutreachConfig } from "@/lib/outreach/config";
 import { claimToken, claimUrl, tokenHash, unsubscribeOneClickUrl, unsubscribePageUrl } from "@/lib/outreach/tokens";
 import { finalEmail, firstEmail, followUpEmail, websiteFinalEmail, websiteFollowUpEmail, type VendorForEmail } from "@/lib/outreach/templates";
 import { planToday, pauseReason, warmupCap, type Candidate, type FinalDue, type FollowUpDue } from "@/lib/outreach/plan";
@@ -305,10 +305,11 @@ export async function runOutreach({ db, config, now = new Date(), send = sendVia
     }
 
     if (config.offerPro) {
-      // The founding-vendor offer: Pro for a year from the first email.
+      // The founding-vendor offer: Pro from the first email. The year starts
+      // again on the day they claim (lib/claim-request.ts).
       await db
         .from("organizations")
-        .update({ comp_plan: "pro", comp_expires_at: new Date(now.getTime() + 365 * DAY_MS).toISOString(), comp_note: "Founding vendor (email campaign)" })
+        .update({ comp_plan: "pro", comp_expires_at: new Date(now.getTime() + 365 * DAY_MS).toISOString(), comp_note: FOUNDING_VENDOR_NOTE })
         .eq("id", c.orgId)
         .is("comp_plan", null);
     }

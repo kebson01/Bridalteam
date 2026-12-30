@@ -25,6 +25,9 @@
  *   OUTREACH_ALERT_TO             optional address to email if the campaign pauses itself.
  */
 
+/** Marks an organization whose free year of Pro came from the campaign. Rows already hold this text, so don't reword it. */
+export const FOUNDING_VENDOR_NOTE = "Founding vendor (email campaign)";
+
 export interface OutreachConfig {
   enabled: boolean;
   secret: string;
