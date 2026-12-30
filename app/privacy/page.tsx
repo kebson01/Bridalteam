@@ -142,8 +142,11 @@ export default function PrivacyPage() {
             which pages they use. Google Analytics sets its own cookies (named{" "}
             <code>_ga</code>) and receives the pages you view, your browser and device type, and
             your approximate location, which Google derives from your IP address. It is also told
-            when a visit leads to creating an account or sending a vendor an inquiry (and that
-            vendor&rsquo;s category), so we can see which pages and campaigns lead to sign-ups.
+            which links and buttons are clicked on our public pages, when someone uses the home
+            page planning tools (never the date chosen), and when a visit leads to creating an
+            account, setting up a wedding, inviting someone, joining from an invite (and in which
+            role) or sending a vendor an inquiry (and that vendor&rsquo;s category), so we can see
+            which pages and campaigns lead to sign-ups.
             We have turned off Google signals and ad personalisation, so this data is not used to
             show you ads, and we do not send Google your name, email, account id or the content of
             any message. Google processes it under{" "}
@@ -158,7 +161,8 @@ export default function PrivacyPage() {
           </P>
           <P>
             Separately, we also count how the site is used &mdash; which pages are visited, how long they stay
-            on screen, which page people go to next, how many tried the AI planner and how many
+            on screen, which page people go to next, which links and buttons are clicked on our
+            public pages, how many tried the AI planner and how many
             went on to create an account. Those records are kept on our own servers and contain{" "}
             <Lead>no IP address, no account id, no cookie and no fingerprint.</Lead> To tell one
             visit from another, your browser keeps a random visit number in session storage for

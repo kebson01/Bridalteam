@@ -17,6 +17,13 @@ export function isPublicPage(pathname: string): boolean {
   return PUBLIC_SECTIONS.has(pathname.split("/")[1] ?? "");
 }
 
+/** Tidied and shortened, or null when empty or holding an email address or phone number. Also run on the server. */
+export function cleanLabel(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const label = value.replace(/\s+/g, " ").trim().slice(0, 60);
+  return !label || label.includes("@") || /\d[\d\s().-]{6,}\d/.test(label) ? null : label;
+}
+
 /** The words on a clicked link or button, or null when there's nothing safe to say. */
 export function clickLabel(target: EventTarget | null): string | null {
   if (!(target instanceof Element)) return null;
@@ -26,8 +33,5 @@ export function clickLabel(target: EventTarget | null): string | null {
   if (href.startsWith("mailto:")) return "Email link";
   if (href.startsWith("tel:")) return "Phone link";
   const words = el.getAttribute("aria-label") || el.textContent || el.querySelector("img")?.getAttribute("alt") || "";
-  const label = words.replace(/\s+/g, " ").trim().slice(0, 60);
-  // An email address or a phone number is somebody's personal data.
-  if (!label || label.includes("@") || /\d[\d\s().-]{6,}\d/.test(label)) return null;
-  return label;
+  return cleanLabel(words);
 }

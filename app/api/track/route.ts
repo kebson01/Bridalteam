@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { clientIp } from "@/lib/ai-quota";
 import { isEventName, cleanPath, cleanVisitId, cleanDuration, MAX_FIELD } from "@/lib/events";
+import { cleanLabel, isPublicPage } from "@/lib/site-click";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -71,7 +72,7 @@ export async function POST(req: Request) {
     if (!ua || BOT_RE.test(ua)) return new NextResponse(null, { status: 204 });
     if (rateLimited(clientIp(req))) return new NextResponse(null, { status: 204 });
 
-    const body = (await req.json()) as { name?: unknown; path?: unknown; source?: unknown; visit_id?: unknown; duration_ms?: unknown };
+    const body = (await req.json()) as { name?: unknown; path?: unknown; source?: unknown; visit_id?: unknown; duration_ms?: unknown; label?: unknown };
     // Allowlisted, so a caller cannot invent event names and turn the table
     // into a junk drawer that quietly costs money to store.
     if (!isEventName(body.name)) return new NextResponse(null, { status: 204 });
@@ -99,12 +100,16 @@ export async function POST(req: Request) {
     // rate-limit window and then discarded.
     const duration = body.name === "page_leave" ? cleanDuration(body.duration_ms) : undefined;
     if (body.name === "page_leave" && duration === undefined) return new NextResponse(null, { status: 204 });
+    // The words clicked, public pages only: re-checked here, not just in the browser.
+    const label = body.name === "site_click" && path && isPublicPage(path) ? cleanLabel(body.label) : null;
+    if (body.name === "site_click" && !label) return new NextResponse(null, { status: 204 });
     const { error } = await admin.from("page_events").insert({
       name: body.name,
       path: path ?? null,
       source: source ?? null,
       visit_id: cleanVisitId(body.visit_id) ?? null,
       duration_ms: duration ?? null,
+      ...(label ? { label } : {}),
     });
     if (error) console.error("track insert failed:", error.code, error.message);
   } catch (err) {

@@ -5,6 +5,9 @@ import { useAdmin } from "@/components/admin/admin-shell";
 import { Badge, Card, Empty, Icon, Kpi, Notice, PageHeader, PillSelect, btn, table } from "@/components/admin/ui";
 import { count, duration, pageLabel, pct, shortDay } from "@/lib/analytics-format";
 import type { HomeStats } from "@/lib/home-stats";
+import { CLICKS_SINCE_LABEL, type ClickRow } from "@/lib/click-stats";
+import { growthAdvice, INDUSTRY_NOTES, type Advice, type GrowthSignals } from "@/lib/growth-advice";
+import { plainSummary } from "@/lib/plain-summary";
 import type { WeekRow, WeeklyReport } from "@/lib/weekly-report";
 import { INVITE_ROLE_LABELS } from "@/lib/invite-roles";
 import type { MarketplaceStats } from "@/lib/marketplace-stats";
@@ -47,6 +50,8 @@ type Summary = {
   marketplace?: MarketplaceStats | null;
   home?: HomeStats | null;
   weekly?: WeeklyReport | null;
+  clicks?: ClickRow[] | null;
+  growth?: GrowthSignals | null;
 };
 
 const RANGES: [number, string][] = [
@@ -139,6 +144,8 @@ export default function AdminAnalyticsPage() {
 
       {t && data && (
         <>
+          <InPlainWords data={data} />
+
           {/* Headline numbers */}
           <div className="space-y-3">
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -324,6 +331,118 @@ export default function AdminAnalyticsPage() {
         )}
       </div>
     </div>
+  );
+}
+
+function AdviceList({ items, none }: { items: Advice[]; none: string }) {
+  if (items.length === 0) return <p className="mt-3 text-base text-ink-soft">{none}</p>;
+  return (
+    <ol className="mt-3 list-decimal space-y-4 pl-5 marker:text-ink-soft">
+      {items.map((a) => (
+        <li key={a.action} className="text-base leading-relaxed text-ink">
+          <span className="font-medium">{a.action}</span>
+          <span className="mt-1 block text-sm leading-relaxed text-ink-soft">
+            Why: {a.why}
+            {a.early && " Early sign."}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** The answer before the numbers: likes, losses, clicks, and what to do (lib/plain-summary.ts). */
+function InPlainWords({ data }: { data: Summary }) {
+  const { liked, lost } = plainSummary(data);
+  const advice = data.growth ? growthAdvice(data.growth, data.top_pages) : null;
+  const clicks = data.clicks;
+  const box = "rounded-2xl border border-stone-2 bg-white p-5 sm:p-6";
+  const title = "font-display text-xl font-medium text-ink";
+  const empty = "mt-3 text-base text-ink-soft";
+  const list = (rows: { page: string; text: string }[]) => (
+    <ul className="mt-3 space-y-3">
+      {rows.map((r) => (
+        <li key={r.page} className="text-base leading-relaxed text-ink-soft">
+          <span className="block font-medium text-ink">{r.page}</span>
+          {r.text}
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <section aria-label="What the numbers mean" className="space-y-4">
+      {!advice ? (
+        <Notice tone="error">Couldn&rsquo;t work out the advice. The numbers below are still right.</Notice>
+      ) : advice.story.length === 0 ? (
+        <div className={box}>
+          <h2 className={title}>What should we do next?</h2>
+          <p className={empty}>There aren&rsquo;t enough visits yet to say. Pick a longer time at the top.</p>
+        </div>
+      ) : (
+        <>
+          <div className={box}>
+            <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">{advice.story[0]}</h2>
+            <p className="mt-2 max-w-3xl text-base leading-relaxed text-ink-soft">{advice.story.slice(1).join(" ")}</p>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-2">
+            <div className={box}>
+              <h2 className={title}>Do this next</h2>
+              <AdviceList items={advice.start} none="Nothing stands out yet. Pick a longer time at the top." />
+            </div>
+            <div className={box}>
+              <h2 className={title}>Stop doing this</h2>
+              <AdviceList items={advice.stop} none="Nothing to stop right now." />
+            </div>
+          </div>
+        </>
+      )}
+      <div className="grid gap-4 lg:grid-cols-3">
+        <div className={box}>
+          <h2 className={title}>What do people like?</h2>
+          {liked.length ? list(liked) : <p className={empty}>No page has held people for 20 seconds yet.</p>}
+        </div>
+        <div className={box}>
+          <h2 className={title}>Where do we lose them?</h2>
+          {lost.length ? list(lost) : <p className={empty}>No page stands out yet.</p>}
+        </div>
+        <div className={box}>
+          <h2 className={title}>What do they click?</h2>
+          {!clicks ? (
+            <p className={empty}>The clicks couldn&rsquo;t be loaded.</p>
+          ) : clicks.length === 0 ? (
+            <p className={empty}>No clicks yet. Counting started {CLICKS_SINCE_LABEL}.</p>
+          ) : (
+            <ul className="mt-3 space-y-2">
+              {clicks.map((c) => (
+                <li key={c.label} className="flex justify-between gap-4 text-base text-ink">
+                  <span className="min-w-0 break-words">{c.label}</span>
+                  <span className="shrink-0 tabular-nums text-ink-soft">{count(c.visits)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+      <div className={box}>
+        <h2 className={title}>What people in weddings are asking for</h2>
+        <p className="mt-1 text-sm text-ink-soft">From outside studies, not our numbers. Try one at a time.</p>
+        <ul className="mt-3 grid gap-4 lg:grid-cols-3">
+          {INDUSTRY_NOTES.map((n) => (
+            <li key={n.idea} className="text-base leading-relaxed text-ink-soft">
+              <span className="block font-medium text-ink">{n.idea}</span>
+              {n.fact}{" "}
+              <a href={n.url} target="_blank" rel="noopener noreferrer" className="text-sm text-brand-text underline">
+                {n.source}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p className="max-w-3xl text-sm leading-relaxed text-ink-soft">
+        Based on {count(data.totals.visits)} visits. &ldquo;Early sign&rdquo; means fewer than 100 visits are behind it, so try it and check again. Visits before December 30, 2026 saw
+        the old home page, and some visits may be our own.
+      </p>
+    </section>
   );
 }
 

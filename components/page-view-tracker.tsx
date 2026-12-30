@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { track, excludeAdminBrowserByDefault } from "@/lib/events";
+import { gaEvent } from "@/lib/google-analytics";
+import { clickLabel, isPublicPage } from "@/lib/site-click";
 import { readAttribution, readReferrer } from "@/lib/attribution";
 
 /**
@@ -65,6 +67,19 @@ export default function PageViewTracker() {
     // organic search result, a link someone shared) so those aren't "(none)".
     const source = attribution?.utm_source ?? attribution?.referrer_host ?? readReferrer();
     track("page_view", pathname, source);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!pathname || !isPublicPage(pathname)) return;
+    const onClick = (e: MouseEvent) => {
+      const label = clickLabel(e.target);
+      if (!label) return;
+      track("site_click", pathname, undefined, undefined, label);
+      gaEvent({ name: "site_click", params: { click_text: label } });
+    };
+    // Capture, so a handler that stops the click doesn't hide it.
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
   }, [pathname]);
 
   useEffect(() => {

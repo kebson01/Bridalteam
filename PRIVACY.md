@@ -93,8 +93,11 @@ core features.
 
 We use Google Analytics to measure site traffic. It sets its own `_ga` cookies
 and receives pages viewed, browser/device type and approximate location (derived
-from IP), plus a signal when a visit leads to creating an account or sending a
-vendor inquiry (with the vendor's category). Google signals and ad
+from IP), which links and buttons are clicked on public pages, use of the home
+page planning tools (never the date chosen), and a signal when a visit leads to
+creating an account, setting up a wedding, inviting someone, joining from an
+invite (and in which role) or sending a vendor inquiry (with the vendor's
+category). Google signals and ad
 personalisation are off, and we send Google no name, email, account id or
 message content. Opt out with Google's opt-out add-on
 (https://tools.google.com/dlpage/gaoptout) or by blocking google-analytics.com

@@ -38,6 +38,8 @@ export const EVENT_NAMES = [
   "timeline_save",
   /** Homepage: someone moved the guest cost slider. */
   "guest_cost",
+  /** A link or button on a public page. `label` is the words on it (lib/site-click.ts). */
+  "site_click",
 ] as const;
 
 export type EventName = (typeof EVENT_NAMES)[number];
@@ -206,11 +208,11 @@ export function cleanDuration(value: unknown): number | undefined {
  * which is exactly when the last event of a visit fires, and exactly when a
  * normal fetch gets cancelled.
  */
-export function track(name: EventName, path?: string, source?: string, durationMs?: number): void {
+export function track(name: EventName, path?: string, source?: string, durationMs?: number, label?: string): void {
   if (typeof window === "undefined") return;
   try {
     if (trackingDisabled()) return;
-    const body = JSON.stringify({ name, path, source, visit_id: visitId(), duration_ms: durationMs });
+    const body = JSON.stringify({ name, path, source, visit_id: visitId(), duration_ms: durationMs, label });
     if (navigator.sendBeacon) {
       navigator.sendBeacon("/api/track", new Blob([body], { type: "application/json" }));
       return;
