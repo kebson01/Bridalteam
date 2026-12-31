@@ -44,7 +44,8 @@ One folder per post, named `YYYY-MM-DD-<noon|eve>-short-name`, holding a
   posts get more engagement. Up to 10 `.png` or `.jpg` files, each under 4 MB
   (ideally under 1 MB). Paths are relative to the post's folder, so an image
   can sit in the folder itself or be reused from elsewhere in `marketing/`.
-  Zapier fetches them from `main`, so they must be merged before the post is
+  Zapier fetches them from the website: run
+  `node scripts/facebook-queue.mjs photos`, then merge and deploy before the post is
   due.
 - **No `link` field.** Facebook drops the link preview from posts with
   photos, so put the tagged URL at the end of the message.

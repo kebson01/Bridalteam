@@ -34,8 +34,9 @@ Use the write action **Create Page Post** with:
 The response is `{"results": [{"id": "<pageid>_<postid>"}]}`; that `id` is
 the post id. Pass it to `facebook-queue.mjs done`.
 
-Image URLs point at `main` on raw.githubusercontent.com, so the images must be
-merged before the post is due. Zapier needs each image under 4 MB, ideally
+The repository is private, so image URLs point at `https://bridalteam.com/social/`.
+Run `node scripts/facebook-queue.mjs photos` after adding posts, merge, and let
+the website deploy before the post is due. Zapier needs each image under 4 MB, ideally
 under 1 MB for PNGs.
 
 ## When it fails
@@ -44,7 +45,7 @@ under 1 MB for PNGs.
 |---|---|
 | No connection, expired or invalid token | Owner reconnects Facebook in Zapier (`manage_zapier_connections` gives the link) |
 | Page not in the list | Owner reconnects and ticks the Bridal Team Page when Facebook asks which Pages to share |
-| Image couldn't be fetched | Check the URL opens in a browser; the image may not be on `main` yet |
+| Image couldn't be fetched | Check the URL opens in a browser; the website may not have deployed it yet |
 | Task limit reached | The Zapier plan is out of tasks for the month: tell the owner, and leave the queue as is |
 
 ## Usage

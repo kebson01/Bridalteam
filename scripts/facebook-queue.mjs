@@ -6,13 +6,14 @@
 // recording it as posted so it never goes out twice.
 //
 //   node scripts/facebook-queue.mjs check             list the queue, fail on any broken post
+//   node scripts/facebook-queue.mjs photos            copy queued photos to public/social/ (add "paused" for paused/)
 //   node scripts/facebook-queue.mjs next              print the oldest due post as JSON, or null
 //   node scripts/facebook-queue.mjs done <name> <id>  record a post as published and move it to posted/
 //   node scripts/facebook-queue.mjs skip <name> <why> take a post out without publishing it, into skipped/
 //
 // Only Node built-ins, so it runs without `npm ci`.
 
-import { readdir, readFile, writeFile, rename, mkdir, stat } from "node:fs/promises";
+import { readdir, readFile, writeFile, rename, mkdir, stat, copyFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
@@ -23,9 +24,12 @@ export const QUEUE_DIR = path.join(root, "marketing", "facebook", "queue");
 export const POSTED_DIR = path.join(root, "marketing", "facebook", "posted");
 export const SKIPPED_DIR = path.join(root, "marketing", "facebook", "skipped");
 
-// Zapier fetches images from a public URL. The repository is public and the
-// queue is posted from main, so an image's URL is its path on main.
-const RAW_BASE = "https://raw.githubusercontent.com/kebson01/bridalteam/main/";
+// Zapier fetches images from a public URL. The repository is private, so each
+// photo needs a copy in public/social/, which the website serves. The copy keeps
+// the photo's path under marketing/, and `photos` makes it.
+const MARKETING_DIR = path.join(root, "marketing");
+const PUBLIC_DIR = path.join(root, "public", "social");
+const PUBLIC_BASE = "https://bridalteam.com/social/";
 
 // Zapier's Facebook Pages limits: 10 photos per post, 4 MB per photo.
 const MAX_IMAGES = 10;
@@ -87,7 +91,30 @@ export async function parsePost(raw, postDir) {
 
 /** The public URL Zapier fetches an image from. */
 export function publicImageUrl(absPath) {
-  return RAW_BASE + path.relative(root, absPath).split(path.sep).map(encodeURIComponent).join("/");
+  const rel = path.relative(MARKETING_DIR, absPath);
+  if (rel.startsWith("..")) throw new Error(`photo is outside marketing/: ${absPath}`);
+  return PUBLIC_BASE + rel.split(path.sep).map(encodeURIComponent).join("/");
+}
+
+/** Where a photo's public copy lives in the repository. */
+export function publicCopyPath(absPath) {
+  return path.join(PUBLIC_DIR, path.relative(MARKETING_DIR, absPath));
+}
+
+/** Copies every photo used in a folder of posts into public/social/. */
+export async function copyPhotos(queueDir = QUEUE_DIR) {
+  const copied = new Set();
+  for (const { name, post, error } of await readQueue(queueDir)) {
+    if (!post) throw new Error(`${name}: ${error}`);
+    for (const image of post.imagePaths) {
+      publicImageUrl(image); // throws if the photo is outside marketing/
+      const target = publicCopyPath(image);
+      await mkdir(path.dirname(target), { recursive: true });
+      await copyFile(image, target);
+      copied.add(target);
+    }
+  }
+  return copied.size;
 }
 
 /** Reads the queue: one entry per folder, oldest publish_at first, broken ones first of all. */
@@ -172,6 +199,9 @@ async function main() {
       if (error) {
         console.error(`✗ ${name}: ${error}`);
         broken++;
+      } else if (post.imagePaths.some((image) => !existsSync(publicCopyPath(image)))) {
+        console.error(`✗ ${name}: photo has no public copy; run: node scripts/facebook-queue.mjs photos`);
+        broken++;
       } else {
         const when = post.publishAt <= now ? "due now" : `waiting until ${post.publishAt.toISOString()}`;
         console.log(`${post.publishAt <= now ? "✓" : "…"} ${name}: ${when}`);
@@ -180,6 +210,10 @@ async function main() {
     if (broken) process.exit(1);
   } else if (command === "next") {
     console.log(JSON.stringify(await nextDue(), null, 2));
+  } else if (command === "photos") {
+    // Takes a folder name so photos can go live before paused posts return.
+    const count = await copyPhotos(args[0] === "paused" ? path.join(MARKETING_DIR, "facebook", "paused") : QUEUE_DIR);
+    console.log(`Copied ${count} photos to public/social/.`);
   } else if (command === "done") {
     const [name, postId] = args;
     console.log(JSON.stringify(await markDone(name, postId), null, 2));
@@ -187,7 +221,7 @@ async function main() {
     const [name, ...why] = args;
     console.log(JSON.stringify(await markSkipped(name, why.join(" ")), null, 2));
   } else {
-    console.error("usage: node scripts/facebook-queue.mjs check | next | done <name> <post_id> | skip <name> <reason>");
+    console.error("usage: node scripts/facebook-queue.mjs check | photos [paused] | next | done <name> <post_id> | skip <name> <reason>");
     process.exit(1);
   }
 }

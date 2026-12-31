@@ -4,13 +4,13 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { markDone, markSkipped, nextDue, parsePost, publicImageUrl, readQueue } from "./facebook-queue.mjs";
 
-// parsePost only accepts images inside the repository, so the fixtures live
-// in a temp folder under it rather than in the system temp directory.
+// Photos must be under marketing/, so the fixtures live in a temp folder there
+// rather than in the system temp directory.
 let dir: string;
 let image: string;
 
 beforeAll(async () => {
-  dir = await mkdtemp(path.join(__dirname, ".fb-test-"));
+  dir = await mkdtemp(path.join(__dirname, "..", "marketing", ".fb-test-"));
   image = path.join(dir, "a.png");
   await writeFile(image, Buffer.from([0x89, 0x50, 0x4e, 0x47]));
 });
@@ -54,7 +54,7 @@ describe("parsePost", () => {
 describe("publicImageUrl", () => {
   it("points at the file on main", () => {
     expect(publicImageUrl(path.join(__dirname, "..", "marketing", "a b.png"))).toBe(
-      "https://raw.githubusercontent.com/kebson01/bridalteam/main/marketing/a%20b.png",
+      "https://bridalteam.com/social/a%20b.png",
     );
   });
 });
@@ -85,7 +85,7 @@ describe("nextDue", () => {
     ]);
     const next = await nextDue(new Date("2026-11-03T00:00:00Z"), queue);
     expect(next).toMatchObject({ name: "a-first", message: "Hello" });
-    expect(next?.image_urls[0]).toMatch(/^https:\/\/raw\.githubusercontent\.com\/kebson01\/bridalteam\/main\/scripts\/\.fb-test-.*\/a\.png$/);
+    expect(next?.image_urls[0]).toMatch(/^https:\/\/bridalteam\.com\/social\/\.fb-test-.*\/a\.png$/);
   });
 
   it("skips broken posts and returns null when nothing is due", async () => {
