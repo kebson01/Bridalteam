@@ -1,5 +1,11 @@
 # Facebook queue
 
+> **PAUSED on 2026-12-31, at the owner's (Tee's) request.** No Facebook or
+> Instagram posts go out while the site is being rebuilt. The 24 approved posts
+> for 2027-01-01 to 2027-01-15 are in `marketing/facebook/paused/`. Do not plan,
+> add or publish posts until Tee says to start again. To restart, move the
+> folders back here and give each one a new `publish_at`.
+
 Posts waiting to go out on the Bridal Team Facebook Page. The
 `bridalteam:facebook-posting` skill plans them a month at a time and
 publishes them through the Zapier connector, one post per run, on a
