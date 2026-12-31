@@ -2,11 +2,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useAdmin } from "@/components/admin/admin-shell";
+import { GrowthPlan } from "@/components/admin/growth-plan";
 import { Badge, Card, Empty, Icon, Kpi, Notice, PageHeader, PillSelect, btn, table } from "@/components/admin/ui";
 import { count, duration, pageLabel, pct, shortDay } from "@/lib/analytics-format";
 import type { HomeStats } from "@/lib/home-stats";
 import { CLICKS_SINCE_LABEL, type ClickRow } from "@/lib/click-stats";
-import { growthAdvice, INDUSTRY_NOTES, type Advice, type GrowthSignals } from "@/lib/growth-advice";
+import type { GrowthSignals } from "@/lib/growth-advice";
+import type { StepRecord } from "@/lib/growth-plan";
 import { plainSummary } from "@/lib/plain-summary";
 import type { WeekRow, WeeklyReport } from "@/lib/weekly-report";
 import { INVITE_ROLE_LABELS } from "@/lib/invite-roles";
@@ -52,6 +54,7 @@ type Summary = {
   weekly?: WeeklyReport | null;
   clicks?: ClickRow[] | null;
   growth?: GrowthSignals | null;
+  plan?: StepRecord[] | null;
 };
 
 const RANGES: [number, string][] = [
@@ -115,28 +118,7 @@ export default function AdminAnalyticsPage() {
 
   return (
     <div className="space-y-8">
-      <PageHeader
-        eyebrow="Insights"
-        title="Analytics"
-        subtitle="Visits, page views, time on site, where people land, go next and leave, where they came from, and how many sign up."
-        actions={
-          <>
-            {loading && <span className="text-xs text-ink-soft/70">Loading…</span>}
-            {/* Filters: above everything they control. */}
-            <PillSelect aria-label="Date range" value={days} onChange={(e) => setDays(Number(e.target.value))} className="w-36">
-              {RANGES.map(([d, label]) => (
-                <option key={d} value={d}>
-                  {label}
-                </option>
-              ))}
-            </PillSelect>
-            <PillSelect aria-label="Pages included" value={scope} onChange={(e) => setScope(e.target.value as "public" | "all")} className="w-44">
-              <option value="public">Website</option>
-              <option value="all">Website + app</option>
-            </PillSelect>
-          </>
-        }
-      />
+      <PageHeader eyebrow="Insights" title="Analytics" subtitle="What we’re trying to do, what to do next, and the numbers behind it." />
 
       {error && <Notice tone="error">{error}</Notice>}
 
@@ -144,145 +126,190 @@ export default function AdminAnalyticsPage() {
 
       {t && data && (
         <>
-          <InPlainWords data={data} />
+          <GrowthPlan initial={data.plan ?? null} growth={data.growth ?? null} />
 
-          {/* Headline numbers */}
-          <div className="space-y-3">
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-              <Kpi label="Visits" value={count(t.visits)} sub={`${t.pages_per_visit || 0} pages per visit`} icon="globe" />
-              <Kpi label="Page views" value={count(t.page_views)} icon="sites" />
-              <Kpi label="Avg. time per visit" value={duration(t.avg_visit_seconds)} icon="refresh" />
-              <Kpi label="Left after one page" value={pct(t.bounce_rate)} sub="bounce rate" icon="external" />
-              <Kpi label="New accounts" value={count(t.new_accounts)} sub={`${count(t.new_weddings)} weddings · ${count(t.new_vendor_accounts)} vendors`} icon="heart" />
-              <Kpi label="Visits that signed up" value={count(t.signup_visits)} sub={`${pct(t.visit_to_signup)} of visits`} icon="check" />
-              <Kpi label="AI planner messages" value={count(t.planner_messages)} icon="send" />
-              <Kpi label="Vendor website clicks" value={count(data.vendors.website_clicks)} sub={`${count(data.vendors.profile_views)} profile views`} icon="store" />
+          <details className="group">
+            <summary className="flex cursor-pointer list-none items-center gap-2 rounded-2xl border border-stone-2 bg-white p-5 text-base font-medium text-ink [&::-webkit-details-marker]:hidden">
+              Open all the numbers
+              <Icon name="chevron" className="size-5 text-brand-text transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="mt-6 space-y-8">
+              <div className="flex flex-wrap items-center gap-3">
+                {loading && <span className="text-xs text-ink-soft/70">Loading…</span>}
+                <PillSelect aria-label="Date range" value={days} onChange={(e) => setDays(Number(e.target.value))} className="w-36">
+                  {RANGES.map(([d, label]) => (
+                    <option key={d} value={d}>
+                      {label}
+                    </option>
+                  ))}
+                </PillSelect>
+                <PillSelect aria-label="Pages included" value={scope} onChange={(e) => setScope(e.target.value as "public" | "all")} className="w-44">
+                  <option value="public">Website</option>
+                  <option value="all">Website + app</option>
+                </PillSelect>
+              </div>
+
+              <InPlainWords data={data} />
+
+              {/* Headline numbers */}
+              <div className="space-y-3">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+                  <Kpi label="Visits" value={count(t.visits)} sub={`${t.pages_per_visit || 0} pages per visit`} icon="globe" />
+                  <Kpi label="Page views" value={count(t.page_views)} icon="sites" />
+                  <Kpi label="Avg. time per visit" value={duration(t.avg_visit_seconds)} icon="refresh" />
+                  <Kpi label="Left after one page" value={pct(t.bounce_rate)} sub="bounce rate" icon="external" />
+                  <Kpi
+                    label="New accounts"
+                    value={count(t.new_accounts)}
+                    sub={`${count(t.new_weddings)} weddings · ${count(t.new_vendor_accounts)} vendors`}
+                    icon="heart"
+                  />
+                  <Kpi label="Visits that signed up" value={count(t.signup_visits)} sub={`${pct(t.visit_to_signup)} of visits`} icon="check" />
+                  <Kpi label="AI planner messages" value={count(t.planner_messages)} icon="send" />
+                  <Kpi
+                    label="Vendor website clicks"
+                    value={count(data.vendors.website_clicks)}
+                    sub={`${count(data.vendors.profile_views)} profile views`}
+                    icon="store"
+                  />
+                </div>
+
+                <p className="max-w-3xl text-xs leading-relaxed text-ink-soft/70">
+                  A visit is one browser tab until it closes or sits idle for 30 minutes; someone who comes back later counts as a new visit. Visits and time on
+                  site are counted from{" "}
+                  {t.visits_tracked_since
+                    ? new Date(t.visits_tracked_since).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+                    : "the next visit"}
+                  ; page views go back further.{" "}
+                  {scope === "public" ? "Signed-in app pages (dashboard, wedding workspace, vendor tools) are left out." : "Includes signed-in app pages."}
+                </p>
+              </div>
+
+              <WeekByWeek report={data.weekly ?? null} />
+
+              <HomePageSteps stats={data.home ?? null} />
+
+              <Marketplace stats={data.marketplace ?? null} />
+
+              <DailyChart daily={data.daily} />
+
+              <div className="grid gap-6 lg:grid-cols-2">
+                <Card>
+                  <Heading title="Most visited pages" note="Share of all page views, and average time on the page." />
+                  <ShareTable
+                    rows={data.top_pages}
+                    cols={[
+                      ["Views", (r) => count(r.views as number)],
+                      ["Share", (r) => pct(r.share as number)],
+                      ["Avg. time", (r) => duration(r.avg_seconds as number | null)],
+                    ]}
+                    shareKey="share"
+                  />
+                </Card>
+
+                <Card>
+                  <Heading title="Where visits start" note="The first page of each visit, how many left without a second page, and how many signed up." />
+                  <ShareTable
+                    rows={data.entry_pages}
+                    cols={[
+                      ["Visits", (r) => count(r.visits as number)],
+                      ["Left at once", (r) => pct(r.bounce_rate as number)],
+                      ["Signups", (r) => count(r.signups as number)],
+                    ]}
+                    shareKey="share"
+                  />
+                </Card>
+
+                <Card>
+                  <Heading title="Where people go next" note="The most common clicks from one page to another." />
+                  {data.flows.length === 0 ? (
+                    <NothingYet />
+                  ) : (
+                    <div className={table.wrap}>
+                      <table className={tight}>
+                        <thead>
+                          <tr className={table.headRow}>
+                            <th className={th}>From</th>
+                            <th className={th}>To</th>
+                            <th className={`${th} text-right`}>Times</th>
+                          </tr>
+                        </thead>
+                        <tbody className={table.body}>
+                          {data.flows.map((f) => (
+                            <tr key={`${f.from}>${f.to}`} className={table.row}>
+                              <td className={`${td} break-all`}>{pageLabel(f.from)}</td>
+                              <td className={`${td} break-all`}>
+                                <span className="text-brand-text">→</span> {pageLabel(f.to)}
+                              </td>
+                              <td className={num}>{count(f.count)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </Card>
+
+                <Card>
+                  <Heading title="Where visits end" note="The last page people saw before leaving." />
+                  <ShareTable
+                    rows={data.exit_pages}
+                    cols={[
+                      ["Visits", (r) => count(r.visits as number)],
+                      ["Share", (r) => pct(r.share as number)],
+                    ]}
+                    shareKey="share"
+                  />
+                </Card>
+
+                <Card>
+                  <Heading title="Where visitors come from" note="Campaign tag (utm_source) or the referring website; (direct) means typed in or bookmarked." />
+                  <ShareTable
+                    rows={data.sources.map((s) => ({ ...s, path: s.source }))}
+                    cols={[
+                      ["Visits", (r) => count(r.visits as number)],
+                      ["Share", (r) => pct(r.share as number)],
+                      ["Signups", (r) => count(r.signups as number)],
+                    ]}
+                    shareKey="share"
+                    raw
+                  />
+                </Card>
+
+                <Card>
+                  <Heading title="Most viewed vendors" note="Profile views and clicks through to the vendor's own website." />
+                  {data.vendors.top.length === 0 ? (
+                    <NothingYet />
+                  ) : (
+                    <div className={table.wrap}>
+                      <table className={tight}>
+                        <thead>
+                          <tr className={table.headRow}>
+                            <th className={th}>Vendor</th>
+                            <th className={`${th} text-right`}>Views</th>
+                            <th className={`${th} text-right`}>Clicks</th>
+                          </tr>
+                        </thead>
+                        <tbody className={table.body}>
+                          {data.vendors.top.map((v) => (
+                            <tr key={v.org_id} className={table.row}>
+                              <td className={td}>
+                                <a href={`/v/${v.org_id}`} target="_blank" rel="noreferrer" className="font-medium text-ink hover:text-brand-text">
+                                  {v.name}
+                                </a>
+                              </td>
+                              <td className={num}>{count(v.views)}</td>
+                              <td className={num}>{count(v.clicks)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </Card>
+              </div>
             </div>
-
-            <p className="max-w-3xl text-xs leading-relaxed text-ink-soft/70">
-              A visit is one browser tab until it closes or sits idle for 30 minutes; someone who comes back later counts as a
-              new visit. Visits and time on site are counted from{" "}
-              {t.visits_tracked_since ? new Date(t.visits_tracked_since).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "the next visit"}
-              ; page views go back further. {scope === "public" ? "Signed-in app pages (dashboard, wedding workspace, vendor tools) are left out." : "Includes signed-in app pages."}
-            </p>
-          </div>
-
-          <WeekByWeek report={data.weekly ?? null} />
-
-          <HomePageSteps stats={data.home ?? null} />
-
-          <Marketplace stats={data.marketplace ?? null} />
-
-          <DailyChart daily={data.daily} />
-
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Card>
-              <Heading title="Most visited pages" note="Share of all page views, and average time on the page." />
-              <ShareTable
-                rows={data.top_pages}
-                cols={[
-                  ["Views", (r) => count(r.views as number)],
-                  ["Share", (r) => pct(r.share as number)],
-                  ["Avg. time", (r) => duration(r.avg_seconds as number | null)],
-                ]}
-                shareKey="share"
-              />
-            </Card>
-
-            <Card>
-              <Heading title="Where visits start" note="The first page of each visit, how many left without a second page, and how many signed up." />
-              <ShareTable
-                rows={data.entry_pages}
-                cols={[
-                  ["Visits", (r) => count(r.visits as number)],
-                  ["Left at once", (r) => pct(r.bounce_rate as number)],
-                  ["Signups", (r) => count(r.signups as number)],
-                ]}
-                shareKey="share"
-              />
-            </Card>
-
-            <Card>
-              <Heading title="Where people go next" note="The most common clicks from one page to another." />
-              {data.flows.length === 0 ? (
-                <NothingYet />
-              ) : (
-                <div className={table.wrap}>
-                  <table className={tight}>
-                    <thead>
-                      <tr className={table.headRow}>
-                        <th className={th}>From</th>
-                        <th className={th}>To</th>
-                        <th className={`${th} text-right`}>Times</th>
-                      </tr>
-                    </thead>
-                    <tbody className={table.body}>
-                      {data.flows.map((f) => (
-                        <tr key={`${f.from}>${f.to}`} className={table.row}>
-                          <td className={`${td} break-all`}>{pageLabel(f.from)}</td>
-                          <td className={`${td} break-all`}>
-                            <span className="text-brand-text">→</span> {pageLabel(f.to)}
-                          </td>
-                          <td className={num}>{count(f.count)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </Card>
-
-            <Card>
-              <Heading title="Where visits end" note="The last page people saw before leaving." />
-              <ShareTable rows={data.exit_pages} cols={[["Visits", (r) => count(r.visits as number)], ["Share", (r) => pct(r.share as number)]]} shareKey="share" />
-            </Card>
-
-            <Card>
-              <Heading title="Where visitors come from" note="Campaign tag (utm_source) or the referring website; (direct) means typed in or bookmarked." />
-              <ShareTable
-                rows={data.sources.map((s) => ({ ...s, path: s.source }))}
-                cols={[
-                  ["Visits", (r) => count(r.visits as number)],
-                  ["Share", (r) => pct(r.share as number)],
-                  ["Signups", (r) => count(r.signups as number)],
-                ]}
-                shareKey="share"
-                raw
-              />
-            </Card>
-
-            <Card>
-              <Heading title="Most viewed vendors" note="Profile views and clicks through to the vendor's own website." />
-              {data.vendors.top.length === 0 ? (
-                <NothingYet />
-              ) : (
-                <div className={table.wrap}>
-                  <table className={tight}>
-                    <thead>
-                      <tr className={table.headRow}>
-                        <th className={th}>Vendor</th>
-                        <th className={`${th} text-right`}>Views</th>
-                        <th className={`${th} text-right`}>Clicks</th>
-                      </tr>
-                    </thead>
-                    <tbody className={table.body}>
-                      {data.vendors.top.map((v) => (
-                        <tr key={v.org_id} className={table.row}>
-                          <td className={td}>
-                            <a href={`/v/${v.org_id}`} target="_blank" rel="noreferrer" className="font-medium text-ink hover:text-brand-text">
-                              {v.name}
-                            </a>
-                          </td>
-                          <td className={num}>{count(v.views)}</td>
-                          <td className={num}>{count(v.clicks)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </Card>
-          </div>
+          </details>
         </>
       )}
 
@@ -334,27 +361,9 @@ export default function AdminAnalyticsPage() {
   );
 }
 
-function AdviceList({ items, none }: { items: Advice[]; none: string }) {
-  if (items.length === 0) return <p className="mt-3 text-base text-ink-soft">{none}</p>;
-  return (
-    <ol className="mt-3 list-decimal space-y-4 pl-5 marker:text-ink-soft">
-      {items.map((a) => (
-        <li key={a.action} className="text-base leading-relaxed text-ink">
-          <span className="font-medium">{a.action}</span>
-          <span className="mt-1 block text-sm leading-relaxed text-ink-soft">
-            Why: {a.why}
-            {a.early && " Early sign."}
-          </span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-/** The answer before the numbers: likes, losses, clicks, and what to do (lib/plain-summary.ts). */
+/** The numbers in words: likes, losses and clicks (lib/plain-summary.ts). */
 function InPlainWords({ data }: { data: Summary }) {
   const { liked, lost } = plainSummary(data);
-  const advice = data.growth ? growthAdvice(data.growth, data.top_pages) : null;
   const clicks = data.clicks;
   const box = "rounded-2xl border border-stone-2 bg-white p-5 sm:p-6";
   const title = "font-display text-xl font-medium text-ink";
@@ -371,31 +380,6 @@ function InPlainWords({ data }: { data: Summary }) {
   );
   return (
     <section aria-label="What the numbers mean" className="space-y-4">
-      {!advice ? (
-        <Notice tone="error">Couldn&rsquo;t work out the advice. The numbers below are still right.</Notice>
-      ) : advice.story.length === 0 ? (
-        <div className={box}>
-          <h2 className={title}>What should we do next?</h2>
-          <p className={empty}>There aren&rsquo;t enough visits yet to say. Pick a longer time at the top.</p>
-        </div>
-      ) : (
-        <>
-          <div className={box}>
-            <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">{advice.story[0]}</h2>
-            <p className="mt-2 max-w-3xl text-base leading-relaxed text-ink-soft">{advice.story.slice(1).join(" ")}</p>
-          </div>
-          <div className="grid gap-4 lg:grid-cols-2">
-            <div className={box}>
-              <h2 className={title}>Do this next</h2>
-              <AdviceList items={advice.start} none="Nothing stands out yet. Pick a longer time at the top." />
-            </div>
-            <div className={box}>
-              <h2 className={title}>Stop doing this</h2>
-              <AdviceList items={advice.stop} none="Nothing to stop right now." />
-            </div>
-          </div>
-        </>
-      )}
       <div className="grid gap-4 lg:grid-cols-3">
         <div className={box}>
           <h2 className={title}>What do people like?</h2>
@@ -423,24 +407,8 @@ function InPlainWords({ data }: { data: Summary }) {
           )}
         </div>
       </div>
-      <div className={box}>
-        <h2 className={title}>What people in weddings are asking for</h2>
-        <p className="mt-1 text-sm text-ink-soft">From outside studies, not our numbers. Try one at a time.</p>
-        <ul className="mt-3 grid gap-4 lg:grid-cols-3">
-          {INDUSTRY_NOTES.map((n) => (
-            <li key={n.idea} className="text-base leading-relaxed text-ink-soft">
-              <span className="block font-medium text-ink">{n.idea}</span>
-              {n.fact}{" "}
-              <a href={n.url} target="_blank" rel="noopener noreferrer" className="text-sm text-brand-text underline">
-                {n.source}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
       <p className="max-w-3xl text-sm leading-relaxed text-ink-soft">
-        Based on {count(data.totals.visits)} visits. &ldquo;Early sign&rdquo; means fewer than 100 visits are behind it, so try it and check again. Visits before December 30, 2026 saw
-        the old home page, and some visits may be our own.
+        Based on {count(data.totals.visits)} visits. Visits before December 30, 2026 saw the old home page, and some visits may be our own.
       </p>
     </section>
   );
@@ -540,9 +508,7 @@ function WeekByWeek({ report }: { report: WeeklyReport | null }) {
         </div>
       )}
       {report.joined_roles.length > 0 && (
-        <p className="mt-4 text-sm text-ink-soft">
-          Who joined from an invite: {report.joined_roles.map((r) => `${roleName(r.role)} (${r.count})`).join(", ")}
-        </p>
+        <p className="mt-4 text-sm text-ink-soft">Who joined from an invite: {report.joined_roles.map((r) => `${roleName(r.role)} (${r.count})`).join(", ")}</p>
       )}
     </Card>
   );
@@ -586,7 +552,12 @@ function Marketplace({ stats }: { stats: MarketplaceStats | null }) {
         note="Are couples reaching vendors, and are vendors claiming their pages? Contact clicks, opened claim forms and empty searches are counted from the day this section was added."
       />
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-        <Kpi label="Contact clicks" value={count(phone + email + website)} sub={`${count(phone)} phone · ${count(email)} email · ${count(website)} website`} icon="heart" />
+        <Kpi
+          label="Contact clicks"
+          value={count(phone + email + website)}
+          sub={`${count(phone)} phone · ${count(email)} email · ${count(website)} website`}
+          icon="heart"
+        />
         <Kpi label="Inquiries sent" value={count(stats.inquiries)} icon="send" />
         <Kpi label="Searches with no results" value={count(stats.emptySearchTotal)} icon="external" />
         <Kpi label="Claim forms opened" value={count(stats.claimsOpened)} icon="store" />
@@ -594,9 +565,7 @@ function Marketplace({ stats }: { stats: MarketplaceStats | null }) {
         <Kpi label="Claims finished" value={count(stats.claimsFinished)} icon="check" />
       </div>
       {stats.emptySearches.length > 0 && (
-        <p className="mt-4 text-sm text-ink-soft">
-          Most often searched and not found: {stats.emptySearches.map((s) => `${s.query} (${s.count})`).join(", ")}
-        </p>
+        <p className="mt-4 text-sm text-ink-soft">Most often searched and not found: {stats.emptySearches.map((s) => `${s.query} (${s.count})`).join(", ")}</p>
       )}
     </Card>
   );
@@ -614,50 +583,43 @@ function Heading({ title, note }: { title: string; note: string }) {
 const NothingYet = () => <Empty>Nothing yet for this period.</Empty>;
 
 /** A table whose first column carries a thin bar showing each row's share. */
-function ShareTable({
-  rows,
-  cols,
-  shareKey,
-  raw = false,
-}: {
-  rows: Row[];
-  cols: [string, (r: Row) => string][];
-  shareKey: string;
-  raw?: boolean;
-}) {
+function ShareTable({ rows, cols, shareKey, raw = false }: { rows: Row[]; cols: [string, (r: Row) => string][]; shareKey: string; raw?: boolean }) {
   if (rows.length === 0) return <NothingYet />;
   const max = Math.max(...rows.map((r) => Number(r[shareKey]) || 0), 0.0001);
   return (
     <div className={table.wrap}>
-    <table className={tight}>
-      <thead>
-        <tr className={table.headRow}>
-          <th className={th}>{raw ? "Source" : "Page"}</th>
-          {cols.map(([label]) => (
-            <th key={label} className={`${th} text-right`}>
-              {label}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody className={table.body}>
-        {rows.map((r, i) => (
-          <tr key={`${r.path}-${i}`} className={table.row}>
-            <td className={td}>
-              <div className="break-all">{raw ? String(r.path) : pageLabel(r.path as string)}</div>
-              <div className="mt-1.5 h-1.5 rounded-full bg-stone-4" aria-hidden>
-                <div className="h-1.5 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark" style={{ width: `${((Number(r[shareKey]) || 0) / max) * 100}%` }} />
-              </div>
-            </td>
-            {cols.map(([label, fmt]) => (
-              <td key={label} className={num}>
-                {fmt(r)}
-              </td>
+      <table className={tight}>
+        <thead>
+          <tr className={table.headRow}>
+            <th className={th}>{raw ? "Source" : "Page"}</th>
+            {cols.map(([label]) => (
+              <th key={label} className={`${th} text-right`}>
+                {label}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody className={table.body}>
+          {rows.map((r, i) => (
+            <tr key={`${r.path}-${i}`} className={table.row}>
+              <td className={td}>
+                <div className="break-all">{raw ? String(r.path) : pageLabel(r.path as string)}</div>
+                <div className="mt-1.5 h-1.5 rounded-full bg-stone-4" aria-hidden>
+                  <div
+                    className="h-1.5 rounded-full bg-gradient-to-r from-brand-btn to-brand-btn-dark"
+                    style={{ width: `${((Number(r[shareKey]) || 0) / max) * 100}%` }}
+                  />
+                </div>
+              </td>
+              {cols.map(([label, fmt]) => (
+                <td key={label} className={num}>
+                  {fmt(r)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
